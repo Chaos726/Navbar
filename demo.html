@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>融资智能助手 · 助手中台原型演示</title>
+<style>
+/* ================= 基础 ================= */
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --line:#E6E8EB; --line2:#EFF1F4;
+  --ink:#1D2129; --sub:#5B6470; --faint:#8B95A1;
+  --brand:#6B4EFF; --brand-soft:#F1EDFF; --brand-ink:#4B2FD6;
+  --ok:#00B42A; --ok-soft:#E8F8EA; --warn:#FF7D00; --warn-soft:#FFF4E8;
+  --bad:#F53F3F; --bad-soft:#FFECEC; --info:#2D7FF9; --info-soft:#EAF2FF;
+  --shadow:0 1px 2px rgba(29,33,41,.04),0 6px 20px rgba(29,33,41,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+h1,h2,h3,h4{font-weight:600}
+
+/* ================= 顶栏 ================= */
+.appbar{
+  height:56px; background:#fff; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:16px; padding:0 18px;
+  position:sticky; top:0; z-index:30;
+}
+.brand{display:flex; align-items:center; gap:10px; flex:none}
+.gb{
+  width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#6B4EFF,#9B5CFF);
+  color:#fff; display:grid;place-items:center; font-size:14px;font-weight:700;
+}
+.brand b{font-size:15px}
+.brand em{font-style:normal;font-size:11.5px;color:var(--faint);margin-left:2px}
+.crumb{font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.crumb span.dot{width:5px;height:5px;border-radius:50%;background:var(--line);display:inline-block}
+.tools{margin-left:auto;display:flex;align-items:center;gap:12px}
+.switch{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);cursor:pointer;user-select:none}
+.switch input{appearance:none;width:34px;height:19px;border-radius:10px;background:#D6DAE0;position:relative;transition:.2s;cursor:pointer;margin:0}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked{background:var(--brand)}
+.switch input:checked::after{left:17px}
+.role{
+  height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);
+  font-size:12.5px;padding:0 8px;cursor:pointer;outline:none;
+}
+.role:focus{border-color:var(--brand)}
+
+/* ================= 布局 ================= */
+.shell{display:flex; align-items:flex-start; min-height:calc(100vh - 56px)}
+.rail{
+  width:236px; flex:none; border-right:1px solid var(--line); background:#FAFBFC;
+  height:calc(100vh - 56px); position:sticky; top:56px; overflow:auto; padding:12px 10px 24px;
+}
+.nav-title{font-size:11px;color:var(--faint);letter-spacing:.06em;padding:6px 10px 8px}
+.nav-item{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:transparent;
+  padding:9px 10px;border-radius:9px;color:var(--ink);font-size:13.5px;cursor:pointer;
+}
+.nav-item:hover{background:#F0F2F5}
+.nav-item.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.nav-item .ic{width:18px;height:18px;display:grid;place-items:center;font-size:14px}
+.nav-item .tag{margin-left:auto;font-size:11px;color:#fff;background:var(--bad);border-radius:9px;padding:1px 6px}
+.nav-item.on .tag{background:var(--brand);color:#fff}
+.cust-head{
+  margin-top:14px;padding:10px 10px 6px;font-size:11px;color:var(--faint);letter-spacing:.06em;
+  border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;
+}
+.cust{
+  width:100%;text-align:left;border:1px solid transparent;background:#fff;border-radius:10px;
+  padding:9px 10px;margin-bottom:7px;cursor:pointer;box-shadow:0 1px 2px rgba(29,33,41,.04);
+}
+.cust:hover{border-color:#DDE1E6}
+.cust.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.cust .n{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.cust .m{font-size:11.5px;color:var(--faint);margin-top:2px}
+.cust .st{margin-top:6px;display:flex;align-items:center;gap:6px}
+.mini-bar{height:4px;border-radius:2px;background:#EDEFF2;flex:1;overflow:hidden}
+.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#8A6BFF,#6B4EFF);border-radius:2px}
+.mini-bar span{font-size:10.5px;color:var(--faint);flex:none}
+
+main{flex:1;min-width:0;padding:20px 24px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ================= 通用组件 ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:16px 18px}
+.sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec-head h3{font-size:15px;margin:0}
+.sec-head .hint{font-size:12px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border-radius:20px;padding:2px 9px;line-height:1.7;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:#0E8A22}
+.b-warn{background:var(--warn-soft);color:#C05A00}
+.b-bad{background:var(--bad-soft);color:#C42B2B}
+.b-info{background:var(--info-soft);color:#1B62C4}
+.b-brand{background:var(--brand-soft);color:var(--brand-ink)}
+.b-gray{background:#F2F4F6;color:var(--sub)}
+.btn{
+  height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  color:var(--ink);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:.15s;
+}
+.btn:hover{border-color:#CBD2DA;background:#FAFBFC}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn-primary:hover{background:#5A3DE8;border-color:#5A3DE8}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--brand-ink);padding:0 8px}
+.btn-ghost:hover{background:var(--brand-soft)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-sm{height:28px;font-size:12px;padding:0 10px;border-radius:7px}
+.row{display:flex;gap:12px;align-items:center}
+.grow{flex:1}
+.muted{color:var(--sub)}
+.faint{color:var(--faint)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ================= 状态机 ================= */
+.flow{display:flex;gap:0;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;box-shadow:var(--shadow)}
+.flow::-webkit-scrollbar{display:none}
+.fstep{
+  flex:1;min-width:84px;padding:8px 8px;border-radius:9px;position:relative;text-align:left;
+  border:0;background:transparent;cursor:default;color:var(--faint);
+}
+.fstep .idx{font-size:10.5px;opacity:.8}
+.fstep .t{font-size:12px;font-weight:600;color:var(--sub);margin-top:2px}
+.fstep .s{font-size:10.5px;margin-top:1px}
+.fstep.done{color:#0E8A22}
+.fstep.done .t{color:#0E8A22}
+.fstep.done .idx::before{content:"✓ ";font-weight:700}
+.fstep.now{background:var(--brand-soft);box-shadow:inset 0 0 0 1px #DCD3FF}
+.fstep.now .t{color:var(--brand-ink)}
+.fstep.now .idx{color:var(--brand-ink)}
+.fstep.wait .t{color:#B4BBC4}
+.flow-sep{width:1px;background:var(--line2);flex:none;margin:6px 0}
+
+/* ================= 工作台 ================= */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1.35fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.kpi{padding:14px 16px}
+.kpi .lab{font-size:12px;color:var(--faint)}
+.kpi .val{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.kpi .val small{font-size:13px;font-weight:600;margin-left:2px;color:var(--sub)}
+.kpi .delta{font-size:11.5px;margin-top:4px}
+.up{color:#0E8A22}.down{color:#C42B2B}
+
+.todo{
+  display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--line2);
+}
+.todo:last-child{border-bottom:0}
+.todo .tx{flex:1;min-width:0}
+.todo .tx b{font-size:13.5px}
+.todo .tx p{margin:2px 0 0;font-size:12px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo .who{font-size:11.5px;color:var(--faint);flex:none}
+
+/* 漏斗 */
+.funnel{display:flex;flex-direction:column;gap:9px}
+.fn{display:flex;align-items:center;gap:10px}
+.fn .n{width:64px;font-size:12px;color:var(--sub);flex:none}
+.fn .bar{height:22px;border-radius:6px;background:linear-gradient(90deg,#7C5CFF,#A98BFF);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11.5px;font-weight:600}
+.fn .bar.l2{background:linear-gradient(90deg,#8F76FF,#BCA6FF)}
+.fn .bar.l3{background:linear-gradient(90deg,#A48FFF,#CBBDFF)}
+.fn .bar.l4{background:linear-gradient(90deg,#B9AAFF,#DDD5FF);color:#5A3DE8}
+.fn .bar.l5{background:linear-gradient(90deg,#D7CEFF,#EDE9FF);color:#5A3DE8}
+
+/* ================= 对话 ================= */
+.chat-wrap{display:grid;grid-template-columns:1fr 300px;gap:14px}
+.chat-card{display:flex;flex-direction:column;height:min(660px,calc(100vh - 168px))}
+.chat-top{padding:12px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.chat-top .avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6B4EFF,#9B5CFF);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.chat-top b{font-size:13.5px}
+.chat-top .sub{font-size:11.5px;color:var(--faint)}
+.chat-body{flex:1;overflow:auto;padding:16px;background:#FAFBFC;display:flex;flex-direction:column;gap:14px}
+.day{text-align:center;font-size:11px;color:var(--faint)}
+.msg{display:flex;gap:9px;max-width:86%}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .av{width:28px;height:28px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700}
+.msg.bot .av{background:linear-gradient(135deg,#6B4EFF,#9B5CFF);color:#fff}
+.msg.me .av{background:#DCE3EC;color:#42546A}
+.bubble{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:13.5px;
+  box-shadow:0 1px 2px rgba(29,33,41,.04);white-space:pre-wrap;
+}
+.msg.me .bubble{background:#EAF0FF;border-color:#D6E2FF}
+.bubble .bt{font-weight:600;display:block;margin-bottom:4px}
+.mini-table{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:8px;background:#fff}
+.mini-table .h{display:grid;grid-template-columns:1fr 88px;gap:8px;padding:7px 10px;background:#F7F8FA;font-size:11.5px;color:var(--faint)}
+.mini-table .r{display:grid;grid-template-columns:1fr 88px;gap:8px;padding:8px 10px;border-top:1px solid var(--line2);font-size:12.5px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-top:1px solid var(--line2);background:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;font-size:12px;padding:4px 11px;cursor:pointer;color:var(--sub)}
+.chip:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;height:36px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:13px;outline:none;background:#fff;color:var(--ink)}
+.composer input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.typing{display:flex;gap:4px;align-items:center;color:var(--faint);font-size:12px}
+
+.side-card{padding:14px}
+.doc-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:12.5px}
+.doc-item:last-child{border-bottom:0}
+.doc-item .box{width:16px;height:16px;border-radius:4px;border:1px solid #D6DAE0;display:grid;place-items:center;font-size:10px;color:#fff;flex:none}
+.doc-item.have .box{background:var(--ok);border-color:var(--ok)}
+.doc-item.have .tx{color:var(--sub)}
+.doc-item.miss .box{background:#FFF;border-style:dashed}
+.doc-item .st{margin-left:auto;font-size:10.5px}
+.doc-item.have .st{color:#0E8A22}
+.doc-item.miss .st{color:#C05A00}
+.progress{height:6px;border-radius:3px;background:#EDEFF2;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#8A6BFF,#6B4EFF);transition:width .4s}
+
+/* ================= 预审报告 ================= */
+.rep-head{display:flex;align-items:flex-start;gap:16px;padding:18px;flex-wrap:wrap}
+.score{
+  width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;text-align:center;
+  background:conic-gradient(var(--brand) 0 68%, #EDEFF2 68% 100%);
+}
+.score .in{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.score .in b{font-size:22px;line-height:1}
+.score .in span{font-size:10px;color:var(--faint);display:block;margin-top:2px}
+.field-grid{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:1440px){.field-grid{grid-template-columns:1fr 1fr;gap:0 26px}}
+.field{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line2)}
+.field .k{width:112px;flex:none;font-size:12.5px;color:var(--sub)}
+.field .v{flex:1;font-size:13px;min-width:0;line-height:1.5}
+.field .conf{width:86px;flex:none}
+.conf-bar{height:5px;border-radius:3px;background:#EDEFF2;overflow:hidden}
+.conf-bar i{display:block;height:100%;border-radius:3px}
+.c-high i{background:linear-gradient(90deg,#4FD06A,#00B42A)}
+.c-mid i{background:linear-gradient(90deg,#FFB65A,#FF7D00)}
+.c-low i{background:linear-gradient(90deg,#FF8A8A,#F53F3F)}
+.field .cp{font-size:10.5px;color:var(--faint);text-align:right;margin-top:2px}
+
+.risk{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;background:#fff}
+.risk .rh{display:flex;align-items:center;gap:8px}
+.risk .rh b{font-size:13px}
+.risk p{margin:6px 0 0;font-size:12.5px;color:var(--sub)}
+.risk.mid{border-left:3px solid var(--warn)}
+.risk.high{border-left:3px solid var(--bad)}
+.risk.low{border-left:3px solid var(--info)}
+
+/* ================= 银行 ================= */
+.bank{display:grid;grid-template-columns:170px 1fr 132px;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line2)}
+.bank:last-child{border-bottom:0}
+.bank .logo{display:flex;align-items:center;gap:9px}
+.bank .lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.bank .nm b{font-size:13.5px;display:block}
+.bank .nm span{font-size:11.5px;color:var(--faint)}
+.bank .cond{font-size:12.5px;color:var(--sub)}
+.bank .cond em{font-style:normal;color:var(--ink);font-weight:600}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rule{font-size:10.5px;border-radius:5px;padding:1px 7px;background:#F2F4F6;color:var(--sub)}
+.rule.ok{background:var(--ok-soft);color:#0E8A22}
+.rule.no{background:var(--bad-soft);color:#C42B2B}
+
+/* ================= 看板 ================= */
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:8px 4px 0}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .col i{width:100%;max-width:46px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#9B7BFF,#6B4EFF);display:block}
+.bars .col span{font-size:11px;color:var(--faint)}
+.bars .col b{font-size:11.5px;color:var(--sub)}
+.timeline{padding-left:4px}
+.tl{display:flex;gap:10px;padding:8px 0;border-left:2px solid var(--line2);padding-left:14px;position:relative;margin-left:6px}
+.tl::before{content:"";position:absolute;left:-6px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.tl.g::before{background:var(--ok)}
+.tl.r::before{background:var(--bad)}
+.tl .tm{font-size:11px;color:var(--faint);width:60px;flex:none}
+.tl .tx{font-size:12.5px;color:var(--sub)}
+
+/* ================= 提示 / 弹层 ================= */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:#1D2129;color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.2);max-width:70vw;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.guard{
+  display:none;align-items:center;gap:10px;background:var(--bad-soft);border:1px solid #FFD3D3;color:#C42B2B;
+  border-radius:10px;padding:10px 14px;font-size:12.5px;margin:0 12px 10px;
+}
+.guard.show{display:flex}
+.guard b{flex:none}
+
+/* 脱敏 */
+.masked{background:linear-gradient(90deg,#F1EDFF,#F1EDFF);border-radius:3px;padding:0 3px;letter-spacing:.5px}
+
+@media (max-width:1180px){
+  .chat-wrap{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .rail{display:none}
+  main{padding:14px}
+  .field-grid{grid-template-columns:1fr}
+  .bank{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <div class="gb">和</div>
+    <div>
+      <b>融资智能助手</b><em>WorkBuddy · 企业微信</em>
+    </div>
+  </div>
+  <div class="crumb">
+    <span id="crumbCust">张建国 · 厂房抵押贷 800 万</span>
+    <span class="dot"></span>
+    <span id="crumbStage">当前：AI 预审</span>
+  </div>
+  <div class="tools">
+    <label class="switch">脱敏视图 <input type="checkbox" id="maskSw"></label>
+    <select class="role" id="roleSel">
+      <option>融资顾问</option>
+      <option>预审风控岗</option>
+      <option>运营内勤</option>
+      <option>管理层</option>
+    </select>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="nav-title">工作台</div>
+    <button class="nav-item on" data-view="desk"><span class="ic">◧</span>我的工作台<span class="tag">4</span></button>
+    <button class="nav-item" data-view="chat"><span class="ic">✳</span>AI 助手对话</button>
+    <button class="nav-item" data-view="report"><span class="ic">▤</span>预审报告<span class="tag">1</span></button>
+    <button class="nav-item" data-view="bank"><span class="ic">▦</span>银行产品库</button>
+    <button class="nav-item" data-view="board"><span class="ic">◔</span>管理看板</button>
+
+    <div class="cust-head">
+      <span>客户漏斗</span>
+      <span style="color:var(--brand-ink);cursor:pointer" id="newCust">+ 新建</span>
+    </div>
+    <div id="custList"></div>
+  </aside>
+
+  <main><div class="wrap" id="main"></div></main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================
+   数据层（全部为示例数据，不对应真实客户）
+   ========================================================== */
+const FLOW = [
+  {k:'step', t:'建档', s:'资料清单'},
+  {k:'docs', t:'收资料', s:'企微回传'},
+  {k:'ocr',  t:'OCR 校验', s:'完整性'},
+  {k:'pre',  t:'AI 预审', s:'尽调报告'},
+  {k:'rev',  t:'人工复核', s:'风控签发'},
+  {k:'bank', t:'银行匹配', s:'标准化递交'},
+  {k:'post', t:'进度跟踪', s:'归档'}
+];
+
+const CUSTS = [
+  {
+    id:'c1', name:'张建国', biz:'厂房抵押贷 800 万', step:3, docsHave:8, docsTotal:10,
+    credit:'A-', industry:'精密制造', city:'杭州',
+    idno:'330184198603124219', card:'6222 0212 3456 5678', phone:'13812346688'
+  },
+  {
+    id:'c2', name:'李明', biz:'经营贷 120 万', step:1, docsHave:5, docsTotal:9,
+    credit:'B+', industry:'服装批发', city:'上海',
+    idno:'310110199204174417', card:'6217 0012 8899 2210', phone:'13917887744'
+  },
+  {
+    id:'c3', name:'王某 · 科技企业', biz:'科创贷 300 万', step:5, docsHave:9, docsTotal:9,
+    credit:'A', industry:'软件服务', city:'苏州',
+    idno:'320501198906278823', card:'6228 4801 2233 9931', phone:'13764445522'
+  }
+];
+
+const DOCS = [
+  {n:'营业执照', have:true},
+  {n:'法人身份证正反面', have:true},
+  {n:'公司章程', have:true},
+  {n:'企业征信报告', have:true},
+  {n:'法人个人征信报告', have:true},
+  {n:'近 12 个月银行流水', have:true},
+  {n:'近两年财务报表', have:true},
+  {n:'不动产权证', have:true},
+  {n:'抵押物评估报告', have:false},
+  {n:'近 3 个月上下游合同', have:false}
+];
+
+const FIELDS = [
+  {k:'企业名称', v:'杭州和初精密制造有限公司', c:98},
+  {k:'统一社会信用代码', v:'9133 0106 MA2•••X7Q1', c:97},
+  {k:'注册资本', v:'1,200 万元（实缴 800 万）', c:96},
+  {k:'法定代表人', v:'张建国', c:99},
+  {k:'近 12 月流水合计', v:'3,860 万元 · 月均 322 万', c:88, note:'流水口径含非经营性入账 12%'},
+  {k:'资产负债率', v:'62.4%', c:76, note:'低置信 · 报表脱敏区遮挡，建议人工核'},
+  {k:'征信逾期记录', v:'近 24 个月 1 次（≤30 天）', c:74, note:'低置信 · 页码重叠，建议人工核'},
+  {k:'抵押物信息', v:'厂房 3,200 ㎡ / 估值 1,050 万', c:91, note:'估值按区域单价估算，缺评估报告'}
+];
+
+const RISKS = [
+  {lv:'high', t:'抵押物评估报告缺失', d:'估值由产权证面积×区域单价估算，与实际评估可能有 ±15% 偏差，递交前必须补齐。', act:'需补件'},
+  {lv:'mid',  t:'资产负债率 62.4% 高于同类均值', d:'同类制造业均值 58%，取自脱敏报表，已标黄转人工复核确认口径。', act:'转人工'},
+  {lv:'mid',  t:'征信查询机构数偏多（近 6 月 9 家）', d:'未触发多数银行红线，但会影响部分银行准入评分，建议优先匹配宽松准入产品。', act:'提示'},
+  {lv:'low',  t:'近 24 个月 1 次轻微逾期', d:'金额 2,600 元、逾期 8 天，已在报告附说明；对工行、宁波银行无影响。', act:'已说明'}
+];
+
+const BANKS = [
+  {
+    code:'ICBC', color:'#C7000B', name:'工商银行', prod:'厂房抵押贷',
+    limit:'≤ 1,000 万', rate:'抵押率 70%', fit:'部分满足',
+    cond:'需评估报告（当前缺失）、企业征信无当前逾期',
+    rules:[['额度覆盖 800 万','ok'],['抵押率 70% ≥ 需求','ok'],['缺评估报告','no'],['征信无当前逾期','ok']]
+  },
+  {
+    code:'CCB', color:'#0B4DA2', name:'建设银行', prod:'小微抵押贷',
+    limit:'≤ 800 万', rate:'抵押率 65%', fit:'不满足',
+    cond:'近 24 个月征信不得有逾期记录',
+    rules:[['额度刚好 800 万','ok'],['24 月内有逾期 1 次','no'],['抵押率 65%','warn'],['需评估报告','no']]
+  },
+  {
+    code:'NBCB', color:'#E60012', name:'宁波银行', prod:'抵押 + 二押组合',
+    limit:'≤ 500 万（可二押）', rate:'抵押率 75%', fit:'可匹配（额度不足）',
+    cond:'接受二押，额度按评估值 75% 计，需补评估报告',
+    rules:[['二押可接受','ok'],['额度 500 万 < 需求','warn'],['评估报告待补','warn'],['征信宽松','ok']]
+  }
+];
+
+/* ==========================================================
+   状态
+   ========================================================== */
+const state = {
+  view:'desk',
+  cust:0,
+  mask:false,
+  role:'融资顾问',
+  docs:DOCS.map(d=>d.have),
+  preDone:true,
+  reportOpen:true,
+  signed:false,
+  submitted:false,
+  bankPick:null,
+  chatLog:[],
+  guardMsg:''
+};
+state.chatLog = [
+  {who:'bot', html:'我是融资智能助手，接入 WorkBuddy。<br>可以直接问我：<b>某个客户还缺什么资料、预审结论、可匹配哪家银行、进度到哪一步</b>。'},
+  {who:'me', html:'张总那笔厂房抵押贷，还缺什么资料？'},
+  {who:'bot', html:'已收 <b>8</b> 项，还差 <b>2</b> 项：<div class="mini-table"><div class="h"><span>待补资料</span><span>责任方</span></div><div class="r"><span>抵押物评估报告</span><span>评估机构</span></div><div class="r"><span>近 3 个月上下游合同</span><span>客户</span></div></div>两项齐了我就自动跑尽调预审。'}
+];
+
+/* ==========================================================
+   工具函数
+   ========================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s);
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function maskedText(raw){
+  if(!state.mask) return raw;
+  return '<span class="masked">' + raw.replace(/[0-9A-Za-z]/g,(m,i)=> i>0 && i<raw.length-1 && /[0-9A-Za-z]/.test(m) ? (Math.random()<0.0?'':m) : m).replace(/[0-9]/g,'•') + '</span>';
+}
+function maskMid(s, head, tail){
+  const plain = String(s).replace(/\s/g,'');
+  if(plain.length <= head + tail) return plain;
+  return plain.slice(0,head) + ' •••• ' + plain.slice(-tail);
+}
+function pct(a,b){return Math.round(a/b*100)}
+
+/* ==========================================================
+   视图：我的工作台
+   ========================================================== */
+function viewDesk(){
+  const c = CUSTS[state.cust];
+  const todo = [
+    {t:'张建国 · 补抵押物评估报告', d:'已超时 6 小时，AI 已向客户与评估机构各催办 2 次', who:'融资顾问', b:'b-bad', bt:'超时'},
+    {t:'李明 · 资料完整性校验', d:'缺 4 项：流水第 3 页、章程签字页、场地租赁合同、近 6 月纳税', who:'融资顾问', b:'b-warn', bt:'待办'},
+    {t:'张建国 · AI 预审结论待复核', d:'2 处低置信字段已标黄，需风控岗确认后签发', who:'预审风控岗', b:'b-brand', bt:'待复核'},
+    {t:'王某 · 银行反馈需补件', d:'苏州银行要求补充研发费用明细，补件清单已自动生成', who:'运营内勤', b:'b-info', bt:'补件'}
+  ];
+  return `
+  ${flowBar(c)}
+  <div class="grid g3" style="margin:14px 0">
+    <div class="card kpi"><div class="lab">在途客户</div><div class="val num">16<small>户</small></div><div class="delta up">↑ 33% · AI 分担事务性工作后</div></div>
+    <div class="card kpi"><div class="lab">单笔预审耗时</div><div class="val num">40<small>分钟</small></div><div class="delta up">↓ 从 4 小时 → 40 分钟</div></div>
+    <div class="card kpi"><div class="lab">递交一次通过率</div><div class="val num">82<small>%</small></div><div class="delta up">↑ 68% → 82%（少补件 = 少跑银行）</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card pad">
+      <div class="sec-head"><h3>待办</h3><span class="hint">按超时与角色优先级排序</span>
+        <button class="btn btn-sm" style="margin-left:auto" onclick="toast('已按超时顺序重排')">一键重排</button></div>
+      ${todo.map(x=>`
+        <div class="todo">
+          <span class="badge ${x.b}">${x.bt}</span>
+          <div class="tx"><b>${x.t}</b><p>${x.d}</p></div>
+          <div class="who">${x.who}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="card pad">
+      <div class="sec-head"><h3>客户漏斗</h3><span class="hint">本月 · 12 户</span></div>
+      <div class="funnel">
+        <div class="fn"><span class="n">线索</span><div class="bar" style="width:100%">12</div></div>
+        <div class="fn"><span class="n">建档</span><div class="bar l2" style="width:83%">10</div></div>
+        <div class="fn"><span class="n">资料齐</span><div class="bar l3" style="width:66%">8</div></div>
+        <div class="fn"><span class="n">已预审</span><div class="bar l4" style="width:50%">6</div></div>
+        <div class="fn"><span class="n">已递交</span><div class="bar l5" style="width:33%">4</div></div>
+      </div>
+      <p class="faint" style="font-size:11.5px;margin:12px 0 0">转化漏斗从系统台账自动生成，不含人工填报。</p>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:14px">
+    <div class="sec-head"><h3>合规红线 · 常驻提示</h3><span class="hint">话术与操作实时拦截</span></div>
+    <div class="grid g2" style="gap:10px 24px">
+      <div class="muted" style="font-size:12.5px">· 先授权后收集，征信类须<b>单独书面同意</b><br>· 只收与贷款直接相关的资料，禁收通讯录/定位<br>· AI 预审结论仅限内部参考，对外须风控岗签发</div>
+      <div class="muted" style="font-size:12.5px">· 禁说“包过 / 内部渠道 / 百分百下款”<br>· 平台运营机构不得向借款人收息费<br>· 导出加员工 ID + 时间水印，操作留痕</div>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================
+   视图：对话
+   ========================================================== */
+function viewChat(){
+  const c = CUSTS[state.cust];
+  const miss = state.docs.filter(d=>!d).length;
+  return `
+  ${flowBar(c)}
+  <div class="chat-wrap" style="margin-top:14px">
+    <div class="card chat-card">
+      <div class="chat-top">
+        <div class="avatar">和</div>
+        <div class="grow"><b>融资智能助手</b><div class="sub">已接入企微 · 当前客户：${c.name} · ${c.biz}</div></div>
+        <span class="badge b-brand">内部工具</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="day">今天 14:20</div>
+        ${state.chatLog.map(m=>`
+          <div class="msg ${m.who==='me'?'me':'bot'}">
+            <div class="av">${m.who==='me'?'顾问':'和'}</div>
+            <div class="bubble">${m.html}</div>
+          </div>`).join('')}
+      </div>
+      <div class="guard" id="guard"><b>话术拦截</b><span id="guardTx"></span></div>
+      <div class="chips">
+        <button class="chip" onclick="ask('还缺什么资料')">还缺什么资料？</button>
+        <button class="chip" onclick="ask('预审结论怎么样')">预审结论</button>
+        <button class="chip" onclick="ask('能匹配哪家银行')">能匹配哪家银行</button>
+        <button class="chip" onclick="ask('现在进度到哪了')">进度到哪了</button>
+        <button class="chip" onclick="ask('包过吗')">“包过吗？”<span style="color:#C42B2B"> ← 试拦截</span></button>
+      </div>
+      <div class="composer">
+        <input id="chatIn" placeholder="问一句，例如「张总还缺什么资料」" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="btn btn-primary" onclick="sendChat()">发送</button>
+      </div>
+    </div>
+
+    <div class="card side-card">
+      <div class="sec-head"><h3>资料清单</h3><span class="badge ${miss?'b-warn':'b-ok'}">${10-miss}/10</span></div>
+      <div class="progress" style="margin-bottom:10px"><i style="width:${(10-miss)/10*100}%"></i></div>
+      ${state.docs.map((have,i)=>`
+        <div class="doc-item ${have?'have':'miss'}">
+          <span class="box">${have?'✓':''}</span>
+          <span class="tx">${DOCS[i].n}</span>
+          <span class="st">${have?'已收':'待补'}</span>
+        </div>`).join('')}
+      <button class="btn ${miss?'':'btn-primary'}" style="width:100%;margin-top:12px"
+        ${miss?'disabled':''} onclick="runPre()">
+        ${miss?`还差 ${miss} 项，无法预审`:'开始 AI 尽调预审'}
+      </button>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="mockUpload()">模拟客户回传 1 项资料</button>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================
+   视图：预审报告
+   ========================================================== */
+function viewReport(){
+  const c = CUSTS[state.cust];
+  if(!state.preDone){
+    return `${flowBar(c)}
+    <div class="card pad" style="margin-top:14px;text-align:center;padding:60px 20px">
+      <div style="font-size:38px;margin-bottom:6px">▤</div>
+      <h3 style="margin:0 0 6px">还没有预审报告</h3>
+      <p class="muted" style="margin:0 0 16px;font-size:13px">资料未齐全，或尚未发起 AI 预审。可在「AI 助手对话」页补资料后发起。</p>
+      <button class="btn btn-primary" onclick="go('chat')">去对话页发起</button>
+    </div>`;
+  }
+  const lowConf = FIELDS.filter(f=>f.c<80).length;
+  return `
+  ${flowBar(c)}
+  <div class="card" style="margin-top:14px">
+    <div class="rep-head">
+      <div class="score"><div class="in"><div><b>68</b><span>预审分</span></div></div></div>
+      <div class="grow">
+        <h3 style="margin:0;font-size:16px">${c.name} · ${c.biz}</h3>
+        <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">
+          <span class="badge b-warn">建议补充材料后递交</span>
+          <span class="badge b-gray">AI 结论 · 仅限内部参考</span>
+        </div>
+        <p class="muted" style="margin:6px 0 0;font-size:12.5px">
+          预审时间 ${new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
+          · 六类文档 10 份 · 识别字段 42 个 · <b style="color:#C05A00">${lowConf} 个低置信字段已转人工</b>
+        </p>
+        <div class="row" style="margin-top:10px;gap:8px">
+          <button class="btn btn-sm" onclick="toast('已生成 PDF（示例数据，不导出真实内容）')">导出报告</button>
+          <button class="btn btn-sm" onclick="toast('已复制链接给风控岗（示例）')">转风控复核</button>
+          <button class="btn btn-sm" onclick="go('chat')">问问 AI</button>
+        </div>
+      </div>
+      <div style="text-align:right;flex:none">
+        <div class="faint" style="font-size:11px">企业征信</div>
+        <div style="font-size:20px;font-weight:700">${c.credit}</div>
+        <div class="faint" style="font-size:11px">行业：${c.industry}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:14px">
+    <div class="sec-head"><h3>客户敏感字段</h3>
+      <span class="hint">当前：${state.mask?'脱敏视图（检索/导出默认走此视图）':'完整视图（需风控岗二次授权）'}</span>
+      <span class="badge ${state.mask?'b-brand':'b-warn'}" style="margin-left:auto">${state.mask?'脱敏中':'未脱敏'}</span>
+    </div>
+    <div class="grid g3" style="gap:12px">
+      <div><div class="faint" style="font-size:11.5px">身份证号</div>
+        <div class="num" style="font-size:13.5px;margin-top:2px">${state.mask?maskMid(c.idno,6,4):c.idno}</div></div>
+      <div><div class="faint" style="font-size:11.5px">银行卡号</div>
+        <div class="num" style="font-size:13.5px;margin-top:2px">${state.mask?maskMid(c.card,4,4):c.card}</div></div>
+      <div><div class="faint" style="font-size:11.5px">手机号</div>
+        <div class="num" style="font-size:13.5px;margin-top:2px">${state.mask?maskMid(c.phone,3,4):c.phone}</div></div>
+    </div>
+    <p class="faint" style="font-size:11.5px;margin:10px 0 0">右上角「脱敏视图」开关可实时切换；查看/导出原件会自动加员工 ID + 时间水印并写入审计日志。</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card pad">
+      <div class="sec-head"><h3>结构化识别结果</h3><span class="hint">OCR + 规则双通道</span>
+        <span class="badge b-brand" style="margin-left:auto">置信度分级</span></div>
+      <div class="field-grid">
+        ${FIELDS.map(f=>{
+          const cls = f.c>=90?'c-high':(f.c>=80?'c-mid':'c-low');
+          return `<div class="field">
+            <span class="k">${f.k}</span>
+            <span class="v">${f.v}${f.note?`<div class="faint" style="font-size:11px">${f.note}</div>`:''}</span>
+            <span class="conf"><div class="conf-bar ${cls}"><i style="width:${f.c}%"></i></div><div class="cp">${f.c}%</div></span>
+          </div>`;
+        }).join('')}
+      </div>
+      <p class="faint" style="font-size:11.5px;margin:10px 0 0">低于 80% 的字段自动转人工兜底，识别过程留痕可回溯。</p>
+    </div>
+
+    <div>
+      <div class="card pad">
+        <div class="sec-head"><h3>风险点清单</h3><span class="badge b-bad">2 高/中</span></div>
+        ${RISKS.map(r=>`
+          <div class="risk ${r.lv}">
+            <div class="rh">
+              <span class="badge ${r.lv==='high'?'b-bad':(r.lv==='mid'?'b-warn':'b-info')}">
+                ${r.lv==='high'?'高':(r.lv==='mid'?'中':'低')}
+              </span>
+              <b>${r.t}</b>
+              <span class="badge b-gray" style="margin-left:auto">${r.act}</span>
+            </div>
+            <p>${r.d}</p>
+          </div>`).join('')}
+      </div>
+
+      <div class="card pad" style="margin-top:14px">
+        <div class="sec-head"><h3>需补充材料</h3><span class="hint">已自动生成补件清单</span></div>
+        <div class="doc-item miss"><span class="box"></span><span class="tx">抵押物评估报告（评估机构出具）</span><span class="st">必须</span></div>
+        <div class="doc-item miss"><span class="box"></span><span class="tx">近 3 个月上下游合同 2 份</span><span class="st">必须</span></div>
+        <div class="doc-item miss"><span class="box"></span><span class="tx">资产负债率口径说明（财务盖章）</span><span class="st">建议</span></div>
+        <button class="btn" style="width:100%;margin-top:12px" onclick="toast('补件请求已推送到客户企微会话')">一键发补件请求</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:14px">
+    <div class="sec-head"><h3>复核签发</h3><span class="hint">AI 结论对外使用前须风控岗签发</span></div>
+    <div class="row">
+      <div class="grow muted" style="font-size:12.5px">
+        ${state.signed ? '<span class="badge b-ok">已签发</span> 签发人：预审风控岗 · 已写入审计日志（脱敏视图 + 水印）'
+                       : '当前角色：<b>'+state.role+'</b>。签发权限归属「预审风控岗」，其他角色只能查看。'}
+      </div>
+      <button class="btn ${state.signed?'':'btn-primary'}" ${state.signed?'disabled':''} onclick="sign()">
+        ${state.signed?'已签发':'复核通过并签发'}
+      </button>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================
+   视图：银行产品库
+   ========================================================== */
+function viewBank(){
+  const c = CUSTS[state.cust];
+  return `
+  ${flowBar(c)}
+  <div class="card" style="margin-top:14px">
+    <div class="pad" style="padding-bottom:6px">
+      <div class="sec-head"><h3>匹配结果</h3><span class="hint">按准入规则逐条比对，逻辑可解释</span>
+        <button class="btn btn-sm" style="margin-left:auto" onclick="toast('已按额度覆盖与通过概率重新排序')">重新匹配</button></div>
+    </div>
+    ${BANKS.map((b,i)=>`
+      <div class="bank">
+        <div class="logo">
+          <div class="lg" style="background:${b.color}">${b.name.slice(0,2)}</div>
+          <div class="nm"><b>${b.name}</b><span>${b.prod}</span></div>
+        </div>
+        <div>
+          <div class="cond">额度 <em>${b.limit}</em> · <em>${b.rate}</em> · ${b.cond}</div>
+          <div class="rules">
+            ${b.rules.map(r=>`<span class="rule ${r[1]==='ok'?'ok':(r[1]==='no'?'no':'')}">${r[1]==='ok'?'✓':(r[1]==='no'?'✕':'!')} ${r[0]}</span>`).join('')}
+          </div>
+        </div>
+        <div style="text-align:right">
+          <span class="badge ${b.fit.indexOf('不满足')===0?'b-bad':(b.fit.indexOf('部分')===0?'b-warn':'b-ok')}">${b.fit}</span>
+          <div style="margin-top:8px">
+            <button class="btn btn-sm ${state.bankPick===i?'btn-primary':''}" onclick="pickBank(${i})">
+              ${state.bankPick===i?'已选':'选择'}
+            </button>
+          </div>
+        </div>
+      </div>`).join('')}
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card pad">
+      <div class="sec-head"><h3>材料包标准化导出</h3><span class="hint">按银行模板自动整理</span></div>
+      <div class="muted" style="font-size:12.5px">当前选择：<b>${state.bankPick===null?'未选择银行':BANKS[state.bankPick].name+' · '+BANKS[state.bankPick].prod}</b></div>
+      <div class="rules" style="margin-top:10px">
+        <span class="rule ok">✓ 营业执照</span><span class="rule ok">✓ 法人身份证</span>
+        <span class="rule ok">✓ 征信报告 ×2</span><span class="rule ok">✓ 流水 12 月</span>
+        <span class="rule ok">✓ 财报 2 年</span><span class="rule ok">✓ 产权证</span>
+        <span class="rule no">✕ 评估报告</span><span class="rule no">✕ 上下游合同</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="submitBank()">
+        ${state.submitted?'已递交（可查看银行反馈）':'生成材料包并递交'}
+      </button>
+    </div>
+
+    <div class="card pad">
+      <div class="sec-head"><h3>银行反馈解析</h3><span class="hint">人工录入 + AI 解析</span></div>
+      ${state.submitted ? `
+        <div class="risk mid" style="margin:0">
+          <div class="rh"><span class="badge b-warn">补件</span><b>工行 · 退回补件</b></div>
+          <p>要求补充：① 抵押物评估报告正本扫描件 ② 2024 年度审计报告附注 ③ 法人近 3 月个人流水。</p>
+        </div>
+        <div class="risk low" style="margin-top:10px">
+          <div class="rh"><span class="badge b-info">已归档</span><b>宁波银行 · 预授信</b></div>
+          <p>预授信 500 万，按评估值 75% 计，待评估报告出具后转正式审批。</p>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-sm" onclick="toast('补件清单已追加到客户待办并通知顾问')">生成补件清单</button>
+          <button class="btn btn-sm" onclick="toast('状态已推进到「批贷/补件」，客户页已更新')">推进状态机</button>
+        </div>`
+      : '<div class="faint" style="font-size:12.5px;padding:6px 0 2px">尚未递交。选择银行并递交后，这里会显示各行的反馈与下一步动作。</div>'}
+    </div>
+  </div>`;
+}
+
+/* ==========================================================
+   视图：管理看板
+   ========================================================== */
+function viewBoard(){
+  const series = [
+    {m:'6月',v:42},{m:'7月',v:51},{m:'8月',v:63},{m:'9月',v:58},{m:'10月',v:74},{m:'11月',v:69}
+  ];
+  const max = 80;
+  return `
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card kpi"><div class="lab">闭单率（建档→递交）</div><div class="val num">33<small>%</small></div><div class="delta up">↑ 试点前 26%</div></div>
+    <div class="card kpi"><div class="lab">资料收集周期</div><div class="val num">3.2<small>天</small></div><div class="delta up">↓ 50% · 对照试点前基线</div></div>
+    <div class="card kpi"><div class="lab">合规拦截事件</div><div class="val num">0<small>起</small></div><div class="delta">话术拦截 + 留痕审计</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card pad">
+      <div class="sec-head"><h3>单月完成预审笔数</h3><span class="hint">趋势 · 示例数据</span></div>
+      <div class="bars">
+        ${series.map(s=>`
+          <div class="col">
+            <b>${s.v}</b>
+            <i style="height:${s.v/max*100}%"></i>
+            <span>${s.m}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card pad">
+      <div class="sec-head"><h3>审计流水</h3><span class="hint">全操作留痕</span></div>
+      <div class="timeline">
+        <div class="tl g"><span class="tm">14:22</span><span class="tx">预审风控岗 签发 张建国 预审报告（含 2 处人工修正）</span></div>
+        <div class="tl"><span class="tm">14:05</span><span class="tx">AI 生成 张建国 预审报告 v1，识别 42 字段，2 个低置信转人工</span></div>
+        <div class="tl"><span class="tm">13:47</span><span class="tx">融资顾问 上传 不动产权证（第 8 项资料）</span></div>
+        <div class="tl r"><span class="tm">11:30</span><span class="tx">话术拦截：顾问消息含“百分百下款”，已阻断并提示合规口径</span></div>
+        <div class="tl"><span class="tm">09:12</span><span class="tx">系统 自动催办 抵押物评估报告（客户 1 次 / 评估机构 1 次）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pad" style="margin-top:14px">
+    <div class="sec-head"><h3>指标口径</h3><span class="hint">不做跨期美化</span></div>
+    <div class="grid g2" style="gap:8px 24px">
+      <div class="muted" style="font-size:12.5px">· 预审耗时 = 资料齐备 → 报告签发的全时长<br>· 一次通过率 = 递交银行 15 日内无补件比例</div>
+      <div class="muted" style="font-size:12.5px">· 所有指标由系统台账自动生成，不做人工填报<br>· 试点首月先测基线值，之后按月对比</div>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================
+   公共：七步状态条
+   ========================================================== */
+function flowBar(c){
+  return `<div class="flow">
+    ${FLOW.map((f,i)=>{
+      const cls = i<c.step?'done':(i===c.step?'now':'wait');
+      return `<button class="fstep ${cls}">
+        <div class="idx">${i+1}</div>
+        <div class="t">${f.t}</div>
+        <div class="s">${i<c.step?'已完成':(i===c.step?'进行中':f.s)}</div>
+      </button>${i<FLOW.length-1?'<div class="flow-sep"></div>':''}`;
+    }).join('')}
+  </div>`;
+}
+
+/* ==========================================================
+   渲染
+   ========================================================== */
+const VIEWS = {desk:viewDesk, chat:viewChat, report:viewReport, bank:viewBank, board:viewBoard};
+
+function renderRail(){
+  $('#custList').innerHTML = CUSTS.map((c,i)=>`
+    <button class="cust ${state.cust===i?'on':''}" onclick="pickCust(${i})">
+      <div class="n">${c.name}<span class="badge ${c.credit[0]==='A'?'b-ok':'b-warn'}" style="font-size:10px">${c.credit}</span></div>
+      <div class="m">${c.biz}</div>
+      <div class="st"><div class="mini-bar"><i style="width:${pct(c.docsHave,c.docsTotal)}%"></i></div>
+        <span>${c.docsHave}/${c.docsTotal} · ${FLOW[c.step].t}</span></div>
+    </button>`).join('');
+}
+
+function render(){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('on', b.dataset.view===state.view));
+  $('#main').innerHTML = VIEWS[state.view]();
+  const c = CUSTS[state.cust];
+  $('#crumbCust').textContent = `${c.name} · ${c.biz}`;
+  $('#crumbStage').textContent = `当前：${FLOW[c.step].t}`;
+  renderRail();
+  if(state.view==='chat'){
+    const body=$('#chatBody'); body.scrollTop = body.scrollHeight;
+  }
+}
+
+/* ==========================================================
+   交互
+   ========================================================== */
+function go(v){ state.view=v; render(); }
+function pickCust(i){
+  state.cust=i;
+  // 每个客户预设不同的阶段与资料完成度
+  const c=CUSTS[i];
+  state.docs = DOCS.map((d,idx)=> idx < c.docsHave);
+  state.preDone = c.step>=3;
+  state.signed = c.step>=4;
+  state.submitted = c.step>=5;
+  state.bankPick = c.step>=5?0:null;
+  render();
+  toast('已切换客户：'+c.name);
+}
+function mockUpload(){
+  const idx = state.docs.findIndex(d=>!d);
+  if(idx<0){ toast('资料已齐全'); return; }
+  state.docs[idx]=true;
+  const left = state.docs.filter(d=>!d).length;
+  const name = DOCS[idx].n;
+  state.chatLog.push({who:'bot', html:`收到「${name}」，已自动重命名归档。<b>已收 ${10-left} 项，还差 ${left} 项</b>。`});
+  if(left===0){
+    state.chatLog.push({who:'bot', html:'十项资料已齐，我开始跑尽调预审 —— 大约 40 分钟出报告，低置信字段会转人工复核。'});
+    state.preDone = true;
+    CUSTS[state.cust].docsHave = 10;
+  } else {
+    CUSTS[state.cust].docsHave = 10-left;
+  }
+  render();
+}
+function runPre(){
+  CUSTS[state.cust].step = Math.max(CUSTS[state.cust].step, 3);
+  state.preDone = true;
+  toast('AI 预审完成：识别 42 字段，2 处低置信已转人工');
+  go('report');
+}
+function sign(){
+  if(state.role!=='预审风控岗'){
+    toast('无签发权限：该动作仅「预审风控岗」可执行（RBAC 最小授权）');
+    return;
+  }
+  state.signed = true;
+  CUSTS[state.cust].step = 5;
+  toast('已签发，状态推进到「银行匹配」');
+  render();
+}
+function pickBank(i){
+  state.bankPick=i;
+  CUSTS[state.cust].step = Math.max(CUSTS[state.cust].step,5);
+  render();
+}
+function submitBank(){
+  if(state.bankPick===null){ toast('先选择一家银行'); return; }
+  if(state.role!=='融资顾问'){
+    toast('递交动作归属「融资顾问」，当前角色无权限');
+    return;
+  }
+  state.submitted = true;
+  CUSTS[state.cust].step = 6;
+  toast('材料包已递交 '+BANKS[state.bankPick].name+'，状态推进到「进度跟踪」');
+  render();
+}
+
+/* 话术拦截 */
+const BAN = [/包过/,/百分百/,/100%下款/,/内部渠道/,/包下款/,/保过/,/下款成功率/];
+function guardCheck(text){
+  for(const r of BAN){ if(r.test(text)) return true; }
+  return false;
+}
+function sendChat(){
+  const inp = $('#chatIn');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  if(guardCheck(txt)){
+    inp.value='';
+    $('#guardTx').textContent = '检测到“'+txt+'”，属违规承诺话术，已阻断发送。请改为「按资质评估，能否通过以银行审批为准」。';
+    $('#guard').classList.add('show');
+    setTimeout(()=>$('#guard').classList.remove('show'), 6000);
+    return;
+  }
+  state.chatLog.push({who:'me', html:txt});
+  inp.value='';
+  render();
+  setTimeout(()=>reply(txt), 500);
+}
+function ask(t){ $('#chatIn').value=t; sendChat(); }
+
+function reply(txt){
+  const c = CUSTS[state.cust];
+  const miss = state.docs.filter(d=>!d).length;
+  let html;
+  if(guardCheck(txt)){
+    html = '这个说法不合规，我不能用。<br>口径应为：<b>“能否通过取决于银行审批，我们只做资料与资质体检”</b>。';
+  } else if(/缺|资料|还差/.test(txt)){
+    const list = state.docs.map((h,i)=>h?null:DOCS[i].n).filter(Boolean);
+    html = list.length
+      ? `已收 <b>${10-list.length}</b> 项，还差 <b>${list.length}</b> 项：<div class="mini-table"><div class="h"><span>待补资料</span><span>状态</span></div>${list.map(n=>`<div class="r"><span>${n}</span><span>待补</span></div>`).join('')}</div>齐了我就自动跑预审。`
+      : '十项资料已齐，预审已出报告。要我现在按准入规则跑一遍银行匹配吗？';
+  } else if(/预审|结论|风险/.test(txt)){
+    html = state.preDone
+      ? `预审分 <b>68</b>，风险点 4 处（1 高 2 中 1 低）。最关键两条：<br>· 抵押物评估报告缺失，估值可能有 ±15% 偏差<br>· 资产负债率 62.4%，高于同类均值 58%<br>结论<b>仅限内部参考</b>，对外使用须风控岗签发。`
+      : '这个客户还没跑预审，资料齐了我再出结论。';
+  } else if(/银行|匹配|哪家/.test(txt)){
+    html = `三家可比对：<div class="mini-table"><div class="h"><span>银行 / 产品</span><span>结论</span></div>
+      <div class="r"><span>工行 · 厂房抵押贷</span><span>部分满足</span></div>
+      <div class="r"><span>建行 · 小微抵押贷</span><span>不满足</span></div>
+      <div class="r"><span>宁波银行 · 二押组合</span><span>额度不足</span></div></div>卡点都是同一件事：<b>评估报告没出</b>。补这件，工行和宁波都能往下走。`;
+  } else if(/进度|到哪|状态/.test(txt)){
+    html = `当前阶段：<b>${FLOW[c.step].t}</b>。超时提醒：抵押物评估报告已催办 2 次，客户 1 次、评估机构 1 次；下一步等评估报告到齐后递交。`;
+  } else {
+    html = '我在。可以问我某个客户「还缺什么资料 / 预审结论 / 能匹配哪家银行 / 进度到哪一步」，也可以让我生成补件清单。';
+  }
+  state.chatLog.push({who:'bot', html});
+  render();
+}
+
+/* ==========================================================
+   事件绑定
+   ========================================================== */
+document.querySelectorAll('.nav-item').forEach(b=>{
+  b.addEventListener('click', ()=>go(b.dataset.view));
+});
+$('#maskSw').addEventListener('change', e=>{
+  state.mask = e.target.checked;
+  toast(state.mask?'已切换到脱敏视图（证件号/卡号/手机号中间位打码）':'已切回完整视图（仅限二次授权角色）');
+  render();
+});
+$('#roleSel').addEventListener('change', e=>{
+  state.role = e.target.value;
+  toast('当前角色：'+state.role);
+  render();
+});
+$('#newCust').addEventListener('click', ()=>{
+  toast('演示版：新建客户会走「建档 → 生成资料清单」流程（未实现录入表单）');
+});
+
+render();
+</script>
+</body>
+</html>
