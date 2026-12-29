@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>製品ラインナップ · ONEOSPORTS</title>
+  <meta name="description" content="ONEOSPORTS の製品ラインナップ。ランニング、トレーニング、アウトドア、チームウェアの目付・機能・カスタム対応をご紹介します。">
+  <script src="./tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  page-hero -> 页头
+  product-filter -> 分类筛选
+  product-grid -> 产品网格
+  product-specs -> 规格说明
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index-ja.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>JA</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="products.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="products-ja.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">日本語</a>
+            <a href="products-zh.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index-ja.html" class="text-white/60 transition hover:text-white">ホーム</a>
+          <a href="products-ja.html" class="text-lime-300">製品</a>
+          <a href="factory-ja.html" class="text-white/60 transition hover:text-white">製造と品質</a>
+          <a href="custom-ja.html" class="text-white/60 transition hover:text-white">カスタム</a>
+          <a href="contact-ja.html" class="text-white/60 transition hover:text-white">お問い合わせ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="contact-ja.html" class="hidden rounded-full bg-lime-300 px-5 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-200 sm:inline-block">見積もり依頼</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">ホーム</a>
+        <a href="products-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">製品</a>
+        <a href="factory-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製造と品質</a>
+        <a href="custom-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">カスタム</a>
+        <a href="contact-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">お問い合わせ</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:page-hero:start -->
+      <section id="page-hero" class="border-b border-white/10" data-qb-section="page-hero">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">PRODUCT CATALOG 2025</p>
+            <h1 class="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">見た目ではなく、競技から選ぶウェア</h1>
+            <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">各ラインは実測データから目付・伸縮・通気性を定義しています。下記は常時生産している定番モデルで、カラー・プリント・パターンの変更が可能です。</p>
+            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-xs text-white/45">
+              <span>定番モデル 60 型以上</span>
+              <span>生地ライブラリ 180 種</span>
+              <span>最小ロット 100 着</span>
+              <span>サンプル 7 日</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-3xl border border-white/10">
+              <img data-img="trail" alt="テクニカルな長袖を着たトレイルランナー" class="h-72 w-full bg-slate-900 object-cover sm:h-96">
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:page-hero:end -->
+
+      <!-- qb:section:product-filter:start -->
+      <div id="product-filter" class="border-b border-white/10 bg-white/[0.02]" data-qb-section="product-filter">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-5 py-5">
+          <button type="button" data-action="filter" data-cat="all" class="rounded-full bg-lime-300 px-4 py-2 text-sm font-bold text-slate-950">すべて</button>
+          <button type="button" data-action="filter" data-cat="running" class="rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/40 hover:text-white">ランニング</button>
+          <button type="button" data-action="filter" data-cat="training" class="rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/40 hover:text-white">トレーニング</button>
+          <button type="button" data-action="filter" data-cat="outdoor" class="rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/40 hover:text-white">アウトドア</button>
+          <button type="button" data-action="filter" data-cat="team" class="rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/40 hover:text-white">チーム</button>
+          <span id="filter-count" class="ml-auto text-xs text-white/40">定番 6 型</span>
+        </div>
+      </div>
+      <!-- qb:section:product-filter:end -->
+
+      <!-- qb:section:product-grid:start -->
+      <section id="product-grid" class="mx-auto max-w-7xl px-5 py-14 md:py-16" data-qb-section="product-grid">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <article data-product data-cat="running" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="tee" alt="Aero レースTシャツ" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">RUNNING</p>
+                <p class="text-[11px] text-white/40">新作</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Aero レースTシャツ</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">88gsm の速乾メッシュ。背面はレーザー穿孔で、5km からフルマラソンまで対応します。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">目付</dt><dd class="mt-0.5 text-white/70">88 gsm</dd></div>
+                <div><dt class="text-white/35">伸縮</dt><dd class="mt-0.5 text-white/70">2ウェイ</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">100 着</dd></div>
+                <div><dt class="text-white/35">カラー</dt><dd class="mt-0.5 text-white/70">12 色</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article data-product data-cat="training" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="legging" alt="Flex 高ウエストタイツ" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">TRAINING</p>
+                <p class="text-[11px] text-white/40">人気</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Flex 高ウエストタイツ</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">4ウェイストレッチと無縫製のサイドパネル。スクワットやジャンプでもウエストが落ちません。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">目付</dt><dd class="mt-0.5 text-white/70">240 gsm</dd></div>
+                <div><dt class="text-white/35">伸縮</dt><dd class="mt-0.5 text-white/70">4ウェイ</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">100 着</dd></div>
+                <div><dt class="text-white/35">カラー</dt><dd class="mt-0.5 text-white/70">8 色</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article data-product data-cat="outdoor" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="jacket" alt="Shield パッカブルシェル" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">OUTDOOR</p>
+                <p class="text-[11px] text-white/40">収納可</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Shield パッカブルシェル</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">135g で自身のポケットに収納可能。撥水レベル4、夜間走行用のリフレクター付き。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">重量</dt><dd class="mt-0.5 text-white/70">135 g</dd></div>
+                <div><dt class="text-white/35">撥水</dt><dd class="mt-0.5 text-white/70">レベル4</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">100 着</dd></div>
+                <div><dt class="text-white/35">カラー</dt><dd class="mt-0.5 text-white/70">6 色</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article data-product data-cat="training" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="bra" alt="Support 高サポートブラ" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">TRAINING</p>
+                <p class="text-[11px] text-white/40">高サポート</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Support スポーツブラ</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">成形カップとクロスバックストラップ。ランニングやジャンプ時の揺れを抑える設計です。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">サポート</dt><dd class="mt-0.5 text-white/70">高強度</dd></div>
+                <div><dt class="text-white/35">カップ</dt><dd class="mt-0.5 text-white/70">取外し可</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">100 着</dd></div>
+                <div><dt class="text-white/35">サイズ</dt><dd class="mt-0.5 text-white/70">XS–XL</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article data-product data-cat="outdoor" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="trail" alt="Trail テクニカル長袖" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">OUTDOOR</p>
+                <p class="text-[11px] text-white/40">オールシーズン</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Trail テクニカル長袖</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">引っかけに強い表面、サムループ、背中のポケット。長時間の山行でも快適です。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">目付</dt><dd class="mt-0.5 text-white/70">165 gsm</dd></div>
+                <div><dt class="text-white/35">UV</dt><dd class="mt-0.5 text-white/70">UPF 50+</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">100 着</dd></div>
+                <div><dt class="text-white/35">サイズ</dt><dd class="mt-0.5 text-white/70">XS–3XL</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article data-product data-cat="team" class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <img data-img="teamkit" alt="Club チームウェア一式" class="h-72 w-full bg-slate-900 object-cover">
+            <div class="p-6">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] tracking-widest text-lime-300">TEAM</p>
+                <p class="text-[11px] text-white/40">番号入り</p>
+              </div>
+              <h2 class="mt-2 text-lg font-bold">Club チームキット</h2>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">試合着、練習用ショーツ、小物を一式で。背番号・エンブレム・名前入れに対応します。</p>
+              <dl class="mt-5 grid grid-cols-2 gap-2 text-xs text-white/45">
+                <div><dt class="text-white/35">構成</dt><dd class="mt-0.5 text-white/70">4 点</dd></div>
+                <div><dt class="text-white/35">プリント</dt><dd class="mt-0.5 text-white/70">転写／シルク</dd></div>
+                <div><dt class="text-white/35">MOQ</dt><dd class="mt-0.5 text-white/70">50 セット</dd></div>
+                <div><dt class="text-white/35">納期</dt><dd class="mt-0.5 text-white/70">25 日</dd></div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+        <p id="product-empty" class="hidden rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-10 text-center text-sm text-white/50">このカテゴリの定番モデルはまだありません。別注開発のご相談はお問い合わせください。</p>
+      </section>
+      <!-- qb:section:product-grid:end -->
+
+      <!-- qb:section:product-specs:start -->
+      <section id="product-specs" class="border-t border-white/10 bg-white/[0.02]" data-qb-section="product-specs">
+        <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-3">
+          <div>
+            <h2 class="text-sm font-semibold tracking-[0.2em] text-white/40">変更できる項目</h2>
+            <ul class="mt-5 space-y-3 text-sm text-white/60">
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>生地：常備 180 種、共同開発も可</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>パターン：メンズ／レディース／ユニセックス、5 サイズ</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>加工：シルク印刷、転写、刺繍、シリコンバッジ</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>包装：ハングタグ、洗濯表示、個包装、ギフトボックス</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold tracking-[0.2em] text-white/40">納期とアフター</h2>
+            <ul class="mt-5 space-y-3 text-sm text-white/60">
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>サンプル 7 日、実物を発送して確認</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>量産 25〜35 日、分納にも対応</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>出荷前に AQL 2.5 検品、検査報告書付き</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-lime-300"></span>12 か月保証、縫製不良は無償修理</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-lime-300/20 bg-lime-300/[0.06] p-6">
+            <h2 class="text-base font-bold">該当する型が見つかりませんか</h2>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">デザイン画、参考サンプル、用途だけでも構いません。7 日以内に着用可能な開発サンプルをご提案します。</p>
+            <a href="contact-ja.html" class="mt-6 inline-block rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">開発のご相談</a>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:product-specs:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">ランニング、トレーニング、アウトドア、チームウェアの企画・製造。生地から製品まで一貫して対応します。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">製品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products-ja.html" class="hover:text-lime-300">ランニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">トレーニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">アウトドア</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">チームウェア</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">会社</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="factory-ja.html" class="hover:text-lime-300">製造と品質</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">カスタム</a></li>
+            <li><a href="contact-ja.html" class="hover:text-lime-300">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">連絡先</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>月〜土 9:00–18:00（GMT+8）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+
+        if (action === 'toggle-nav' && nav) {
+          nav.classList.toggle('hidden');
+          return;
+        }
+
+        if (action === 'lang-menu' && langMenu) {
+          langMenu.classList.toggle('hidden');
+          return;
+        }
+
+        if (action === 'filter') {
+          var cat = trigger.getAttribute('data-cat');
+          var cards = document.querySelectorAll('[data-product]');
+          var shown = 0;
+          Array.prototype.forEach.call(cards, function (card) {
+            var match = cat === 'all' || card.getAttribute('data-cat') === cat;
+            card.classList.toggle('hidden', !match);
+            if (match) shown++;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-action="filter"]'), function (btn) {
+            var active = btn === trigger;
+            btn.className = active
+              ? 'rounded-full bg-lime-300 px-4 py-2 text-sm font-bold text-slate-950'
+              : 'rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition hover:border-white/40 hover:text-white';
+          });
+          var count = document.getElementById('filter-count');
+          if (count) count.textContent = '定番 ' + shown + ' 型';
+          var empty = document.getElementById('product-empty');
+          if (empty) empty.classList.toggle('hidden', shown !== 0);
+        }
+      });
+
+      var initial = document.querySelector('[data-action="filter"][data-cat="all"]');
+      if (initial) initial.click();
+    })();
+  </script>
+</body>
+</html>

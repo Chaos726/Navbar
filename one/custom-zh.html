@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>定制服务 · ONEOSPORTS</title>
+  <meta name="description" content="ONEOSPORTS 定制服务：团队装备定制、OEM 代工与 ODM 联合开发，100 件起订，7 天出样，25 天交付。">
+  <script src="./tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  page-hero -> 页头
+  modes -> 合作模式
+  process -> 定制流程
+  pricing -> 起订与阶梯
+  options -> 可定制项
+  closing-cta -> 结尾行动区
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index-zh.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>中文</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="custom.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="custom-ja.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">日本語</a>
+            <a href="custom-zh.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index-zh.html" class="text-white/60 transition hover:text-white">首页</a>
+          <a href="products-zh.html" class="text-white/60 transition hover:text-white">产品系列</a>
+          <a href="factory-zh.html" class="text-white/60 transition hover:text-white">制造与品质</a>
+          <a href="custom-zh.html" class="text-lime-300">定制服务</a>
+          <a href="contact-zh.html" class="text-white/60 transition hover:text-white">联系我们</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="contact-zh.html" class="hidden rounded-full bg-lime-300 px-5 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-200 sm:inline-block">获取报价</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="展开导航">菜单</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">首页</a>
+        <a href="products-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">产品系列</a>
+        <a href="factory-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">制造与品质</a>
+        <a href="custom-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">定制服务</a>
+        <a href="contact-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">联系我们</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:page-hero:start -->
+      <section id="page-hero" class="border-b border-white/10" data-qb-section="page-hero">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 md:py-20 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">CUSTOM PROGRAM</p>
+            <h1 class="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">你的设计，我们的产线</h1>
+            <p class="mt-5 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">无论是俱乐部成套装备，还是品牌全新系列，都可以从 100 件开始。我们提供版型、面料与工艺建议，把设计意图落成可量产的产品。</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="contact-zh.html" class="rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">获取定制报价</a>
+              <a href="#process" class="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">查看流程</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="col-span-2 overflow-hidden rounded-3xl border border-white/10">
+                <img data-img="teamkit" alt="团队定制装备平铺展示" class="h-56 w-full bg-slate-900 object-cover sm:h-64">
+              </div>
+              <div class="overflow-hidden rounded-3xl border border-white/10">
+                <img data-img="gym" alt="高强度训练场景下的运动装备" class="h-40 w-full bg-slate-900 object-cover">
+              </div>
+              <div class="overflow-hidden rounded-3xl border border-white/10">
+                <img data-img="bra" alt="定制运动内衣细节" class="h-40 w-full bg-slate-900 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:page-hero:end -->
+
+      <!-- qb:section:modes:start -->
+      <section id="modes" class="mx-auto max-w-7xl px-5 py-16 md:py-20" data-qb-section="modes">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">THREE WAYS TO WORK</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">三种合作方式</h2>
+        </div>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-lime-300/25 bg-lime-300/[0.06] p-6">
+            <p class="text-[11px] tracking-widest text-lime-300">TEAM KIT</p>
+            <h3 class="mt-3 text-xl font-bold">团队装备定制</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/60">俱乐部、赛队、企业跑团与健身房统一装备，含号码、队徽与姓名印刷。</p>
+            <ul class="mt-5 space-y-2 text-xs text-white/55">
+              <li>· 起订 50 套</li>
+              <li>· 标签与包装可独立设计</li>
+              <li>· 支持分批补单</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <p class="text-[11px] tracking-widest text-white/40">OEM</p>
+            <h3 class="mt-3 text-xl font-bold">按图代工</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/55">已有设计稿与工艺单，我们负责版型复核、面料采购、生产与出货全检。</p>
+            <ul class="mt-5 space-y-2 text-xs text-white/55">
+              <li>· 起订 100 件／款</li>
+              <li>· 可指定面料与辅料</li>
+              <li>· 支持自有吊牌与洗标</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <p class="text-[11px] tracking-widest text-white/40">ODM</p>
+            <h3 class="mt-3 text-xl font-bold">联合开发</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/55">从概念到成衣的完整开发，含趋势提案、面料开发、版型验证与量产落地。</p>
+            <ul class="mt-5 space-y-2 text-xs text-white/55">
+              <li>· 起订 300 件／款</li>
+              <li>· 专属面料开发</li>
+              <li>· 独家款式保护</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:modes:end -->
+
+      <!-- qb:section:process:start -->
+      <section id="process" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="process">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">HOW IT WORKS</p>
+              <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">从沟通到收货只要一个月</h2>
+            </div>
+            <p class="text-xs text-white/40">标准周期 35 天，急单可压缩至 20 天</p>
+          </div>
+          <ol class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-lime-300">STEP 01</span>
+                <span class="text-[11px] text-white/35">1–2 天</span>
+              </div>
+              <h3 class="mt-4 text-base font-bold">需求沟通</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">说明场景、数量与预算，我们给出面料与方案建议。</p>
+            </li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-lime-300">STEP 02</span>
+                <span class="text-[11px] text-white/35">7 天</span>
+              </div>
+              <h3 class="mt-4 text-base font-bold">打样确认</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">寄出实物样衣，支持 2 轮内免费修改版型与配色。</p>
+            </li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-lime-300">STEP 03</span>
+                <span class="text-[11px] text-white/35">3 天</span>
+              </div>
+              <h3 class="mt-4 text-base font-bold">下单备料</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">确认合同与订金后锁定产线档期，面料同步到厂。</p>
+            </li>
+            <li class="rounded-2xl border border-lime-300/25 bg-lime-300/[0.06] p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-lime-300">STEP 04</span>
+                <span class="text-[11px] text-white/45">25 天</span>
+              </div>
+              <h3 class="mt-4 text-base font-bold">生产交付</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/60">全检后按需分批发货，附检测报告与装箱明细。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- qb:section:process:end -->
+
+      <!-- qb:section:pricing:start -->
+      <section id="pricing" class="mx-auto max-w-7xl px-5 py-16 md:py-20" data-qb-section="pricing">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">MOQ &amp; PRICING</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">数量越大，单件成本越低</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60">以下为常备款的参考阶梯，具体价格随款式、面料与工艺浮动，确认方案后提供正式报价单。</p>
+            <a href="contact-zh.html" class="mt-7 inline-block rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">索取正式报价</a>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-2xl border border-white/10">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-white/[0.05] text-xs uppercase tracking-wider text-white/45">
+                  <tr>
+                    <th class="px-5 py-4 font-medium">数量区间</th>
+                    <th class="px-5 py-4 font-medium">短袖／背心</th>
+                    <th class="px-5 py-4 font-medium">紧身裤／内衣</th>
+                    <th class="px-5 py-4 font-medium">外套</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 text-white/75">
+                  <tr>
+                    <td class="px-5 py-4 font-semibold text-white">100–299 件</td>
+                    <td class="px-5 py-4">￥68 起</td>
+                    <td class="px-5 py-4">￥86 起</td>
+                    <td class="px-5 py-4">￥158 起</td>
+                  </tr>
+                  <tr class="bg-white/[0.02]">
+                    <td class="px-5 py-4 font-semibold text-white">300–999 件</td>
+                    <td class="px-5 py-4">￥58 起</td>
+                    <td class="px-5 py-4">￥75 起</td>
+                    <td class="px-5 py-4">￥139 起</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-4 font-semibold text-white">1,000 件以上</td>
+                    <td class="px-5 py-4">￥49 起</td>
+                    <td class="px-5 py-4">￥64 起</td>
+                    <td class="px-5 py-4">￥125 起</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-xs text-white/35">价格为含税出厂参考价，不含运费与特殊工艺费用。</p>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:pricing:end -->
+
+      <!-- qb:section:options:start -->
+      <section id="options" class="border-t border-white/10 bg-white/[0.02]" data-qb-section="options">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:py-20 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5 overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="fabric" alt="可定制功能面料" class="h-72 w-full bg-slate-900 object-cover lg:h-96">
+          </div>
+          <div class="lg:col-span-7">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">WHAT YOU CAN CUSTOMIZE</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">六个维度，改到你满意</h2>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">面料</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">180+ 常备面料，含再生涤纶与生物基纱线。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">版型</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">男、女、中性三套基础版，可按队伍身材微调。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">配色</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">支持 Pantone 色卡对色，拼色与渐变均可实现。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">工艺</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">丝印、热转印、刺绣、胶章、反光条与激光打孔。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">辅料</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">拉链、抽绳、橡筋与织唛按需指定品牌与规格。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <h3 class="text-sm font-bold text-white">包装</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">吊牌、洗标、独立袋与礼盒，支持一件一码。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:options:end -->
+
+      <!-- qb:section:closing-cta:start -->
+      <section id="closing-cta" class="mx-auto max-w-7xl px-5 py-16 md:py-20" data-qb-section="closing-cta">
+        <div class="rounded-3xl border border-lime-300/20 bg-lime-300/[0.06] px-6 py-14 text-center sm:px-12">
+          <h2 class="mx-auto max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">先把需求说出来，剩下的我们给方案</h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/60">48 小时内回复面料建议、参考报价与打样排期。</p>
+          <a href="contact-zh.html" class="mt-8 inline-block rounded-full bg-lime-300 px-7 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">开始沟通</a>
+        </div>
+      </section>
+      <!-- qb:section:closing-cta:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">专业运动服装设计与制造，为跑步、训练、户外与团队装备提供从面料到成衣的完整解决方案。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">产品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products-zh.html" class="hover:text-lime-300">跑步系列</a></li>
+            <li><a href="products-zh.html" class="hover:text-lime-300">训练系列</a></li>
+            <li><a href="products-zh.html" class="hover:text-lime-300">户外系列</a></li>
+            <li><a href="custom-zh.html" class="hover:text-lime-300">团队装备</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">公司</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="factory-zh.html" class="hover:text-lime-300">制造与品质</a></li>
+            <li><a href="custom-zh.html" class="hover:text-lime-300">定制服务</a></li>
+            <li><a href="contact-zh.html" class="hover:text-lime-300">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">联系</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>周一至周六 9:00–18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. 保留所有权利。</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+        if (action === 'toggle-nav' && nav) nav.classList.toggle('hidden');
+        if (action === 'lang-menu' && langMenu) langMenu.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

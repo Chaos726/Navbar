@@ -214,9 +214,9 @@
     background: var(--bg2);
     color: inherit;
     text-decoration: none;
-    transition: transform .16s ease-out;
+    transition: transform .18s var(--ease), background-color .18s ease-out;
   }
-  .entry:active { transform: scale(.97); }
+  .entry:active { transform: scale(.955); background: #EAEAEE; }
   .entry .top {
     display: flex;
     align-items: flex-start;
@@ -233,6 +233,26 @@
   .entry .name { margin-top: 18px; font-size: 20px; line-height: 26px; font-weight: 600; }
   .entry .count { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--blue); }
   .entry .desc { font-size: 12px; line-height: 17px; color: var(--sub); }
+
+  /* ───────── 最近项目 ───────── */
+  .recent-card {
+    display: block;
+    border-radius: var(--r-md);
+    background: var(--bg2);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .16s ease-out;
+  }
+  .recent-card + .recent-card { margin-top: 12px; }
+  .recent-card:active { transform: scale(.98); }
+  .recent-card .rcover { aspect-ratio: 16 / 9; background: var(--line); overflow: hidden; }
+  .recent-card .rcover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .32s var(--ease); }
+  .recent-card:active .rcover img { transform: scale(1.025); }
+  .recent-card .rbody { padding: 14px 16px 16px; }
+  .recent-card .rcat { margin: 0; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--sub); }
+  .recent-card .rname { margin: 4px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+  .recent-card .rmetric { display: inline-block; margin-top: 6px; font-size: 12px; line-height: 20px; font-weight: 500; color: var(--blue); }
 
   /* ───────── 个人履历 ───────── */
   .resume {
@@ -297,9 +317,9 @@
   /* ───────── 下载文件 ───────── */
   .file-ico { flex: none; width: 36px; height: 36px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
   .file-ico svg { width: 22px; height: 22px; }
-  .file-row { display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-decoration: none; color: inherit; transition: transform .16s ease-out; }
+  .file-row { display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-decoration: none; color: inherit; transition: transform .18s var(--ease), background-color .18s ease-out; }
   .file-row + .file-row { border-top: 1px solid var(--line); }
-  .file-row:active { transform: scale(.99); }
+  .file-row:active { transform: scale(.985); background: #EAEAEE; }
   .file-row .col { flex: 1; min-width: 0; }
   .file-row .t { font-size: 16px; line-height: 22px; font-weight: 600; }
   .file-row .d { margin-top: 3px; font-size: 13px; line-height: 19px; color: var(--sub); }
@@ -314,10 +334,10 @@
     padding: 16px 18px;
     text-decoration: none;
     color: inherit;
-    transition: transform .16s ease-out;
+    transition: transform .18s var(--ease), background-color .18s ease-out;
   }
   .row + .row { border-top: 1px solid var(--line); }
-  .row:active { transform: scale(.99); }
+  .row:active { transform: scale(.985); background: #EAEAEE; }
   .row .check { flex: none; width: 24px; height: 24px; }
   .row .col { flex: 1; min-width: 0; }
   .row .t { font-size: 16px; line-height: 22px; font-weight: 600; transition: color .2s; }
@@ -390,6 +410,16 @@
   }
   .reveal.in { opacity: 1; transform: none; }
 
+  /* 首屏文字逐行淡入 */
+  .hero .seq {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .62s ease-out, transform .62s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .hero.in .seq { opacity: 1; transform: none; }
+  .hero h1 .seq { display: inline-block; }
+
   .no-result { padding: 16px 18px; font-size: 14px; color: var(--sub); display: none; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -423,16 +453,16 @@
 
     <!-- Hero -->
     <section class="hero reveal">
-      <div class="avatar-row">
+      <div class="avatar-row seq" style="--d:0s">
         <img class="avatar" src="assets/avatar.jpg" alt="储涛涛头像" width="64" height="64">
         <div class="name-col">
           <div class="name" data-edit="name">储涛涛</div>
           <div class="role" data-edit="role">运营 · 设计 · 流程 · 数据</div>
         </div>
       </div>
-      <div class="status-chip"><span class="dot"></span>本周可约 · 正在接新项目</div>
-      <h1>Build,<br>not wait.</h1>
-      <p>去创造，不等待</p>
+      <div class="status-chip seq" style="--d:.08s"><span class="dot"></span>本周可约 · 随时可以聊</div>
+      <h1><span class="seq" style="--d:.16s">Build,</span><br><span class="seq" style="--d:.24s">not wait.</span></h1>
+      <p class="seq" style="--d:.34s">去创造，不等待</p>
     </section>
 
     <!-- 能力概览 -->
@@ -475,7 +505,7 @@
             <svg class="arrow" viewBox="0 0 9 14" fill="none"><path d="M1.5 1.5L7 7L1.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="name">作品集</div>
-          <div class="count">12 个项目</div>
+          <div class="count">26 个项目</div>
           <div class="desc">网页 · 电商 · 数据</div>
         </a>
 
@@ -516,6 +546,29 @@
         </a>
 
       </div>
+    </section>
+
+    <!-- 最近项目 -->
+    <section id="recent" class="reveal">
+      <div class="head"><h2>最近项目</h2><a class="more" href="portfolio.html">全部作品</a></div>
+
+      <a class="recent-card" href="showcase/oneosports/index.html">
+        <div class="rcover"><img src="assets/cover-oneosports.jpg?v=c1" alt="ONEOSPORTS 运动服饰官网首页首屏"></div>
+        <div class="rbody">
+          <p class="rcat">设计作品</p>
+          <p class="rname">ONEOSPORTS 官网</p>
+          <span class="rmetric">3 语言 × 5 页企业站</span>
+        </div>
+      </a>
+
+      <a class="recent-card" href="demo.html">
+        <div class="rcover"><img src="assets/cover-web.jpg?v=c8" alt="融资助手紫靛蓝科技流程链路主视觉"></div>
+        <div class="rbody">
+          <p class="rcat">FDE流程设计</p>
+          <p class="rname">融资智能助手</p>
+          <span class="rmetric">七步闭环流程</span>
+        </div>
+      </a>
     </section>
 
     <!-- 个人履历 -->

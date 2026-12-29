@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ · ONEOSPORTS</title>
+  <meta name="description" content="ONEOSPORTS へのお問い合わせ。48時間以内に生地提案、参考見積もり、サンプル枠をご案内します。">
+  <script src="./tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  page-hero -> 页头
+  inquiry-form -> 需求表单
+  contact-info -> 联系信息
+  faq -> 常见问题
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index-ja.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>JA</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="contact.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="contact-ja.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">日本語</a>
+            <a href="contact-zh.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index-ja.html" class="text-white/60 transition hover:text-white">ホーム</a>
+          <a href="products-ja.html" class="text-white/60 transition hover:text-white">製品</a>
+          <a href="factory-ja.html" class="text-white/60 transition hover:text-white">製造と品質</a>
+          <a href="custom-ja.html" class="text-white/60 transition hover:text-white">カスタム</a>
+          <a href="contact-ja.html" class="text-lime-300">お問い合わせ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="products-ja.html" class="hidden rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-white/80 transition hover:border-white/50 sm:inline-block">製品を見る</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">ホーム</a>
+        <a href="products-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製品</a>
+        <a href="factory-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製造と品質</a>
+        <a href="custom-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">カスタム</a>
+        <a href="contact-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">お問い合わせ</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:page-hero:start -->
+      <section id="page-hero" class="border-b border-white/10" data-qb-section="page-hero">
+        <div class="mx-auto max-w-7xl px-5 py-14 md:py-20">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">LET'S TALK</p>
+          <h1 class="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">作りたいものを教えてください</h1>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">下記フォームまたはメールでご連絡ください。営業時間内であれば48時間以内に、生地のご提案と参考価格をお送りします。</p>
+        </div>
+      </section>
+      <!-- qb:section:page-hero:end -->
+
+      <!-- qb:section:inquiry-form:start -->
+      <section id="inquiry-form" class="mx-auto max-w-7xl px-5 py-14 md:py-18" data-qb-section="inquiry-form">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <form id="inquiry" class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8" novalidate>
+              <h2 class="text-lg font-bold">ご相談内容</h2>
+              <p class="mt-1.5 text-xs text-white/45">* は必須項目です。その他は空欄でも構いません。</p>
+
+              <div class="mt-7 grid gap-5 sm:grid-cols-2">
+                <label class="block">
+                  <span class="text-xs text-white/55">お名前 *</span>
+                  <input name="name" type="text" required placeholder="お名前をご記入ください"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-lime-300 focus:outline-none">
+                </label>
+                <label class="block">
+                  <span class="text-xs text-white/55">会社・チーム名 *</span>
+                  <input name="company" type="text" required placeholder="ブランド名またはチーム名"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-lime-300 focus:outline-none">
+                </label>
+                <label class="block">
+                  <span class="text-xs text-white/55">メールアドレス *</span>
+                  <input name="email" type="email" required placeholder="name@company.com"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-lime-300 focus:outline-none">
+                </label>
+                <label class="block">
+                  <span class="text-xs text-white/55">電話番号</span>
+                  <input name="phone" type="text" placeholder="任意"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-lime-300 focus:outline-none">
+                </label>
+                <label class="block">
+                  <span class="text-xs text-white/55">ご相談の種類</span>
+                  <select name="type"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white focus:border-lime-300 focus:outline-none">
+                    <option>チームウェア制作</option>
+                    <option>OEM 生産</option>
+                    <option>ODM 共同開発</option>
+                    <option>定番モデルの購入</option>
+                    <option>その他のご相談</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-xs text-white/55">ご希望数量</span>
+                  <select name="qty"
+                    class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white focus:border-lime-300 focus:outline-none">
+                    <option>100 着未満</option>
+                    <option>100〜299 着</option>
+                    <option>300〜999 着</option>
+                    <option>1,000 着以上</option>
+                    <option>未定</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="mt-5 block">
+                <span class="text-xs text-white/55">ご要望</span>
+                <textarea name="message" rows="4" placeholder="競技、デザインの方向性、上市希望時期など"
+                  class="mt-2 w-full rounded-xl border border-white/15 bg-slate-950/70 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:border-lime-300 focus:outline-none"></textarea>
+              </label>
+
+              <div class="mt-6 flex flex-wrap items-center gap-4">
+                <button type="submit" data-action="submit-inquiry" class="rounded-full bg-lime-300 px-7 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">送信する</button>
+                <p class="text-xs text-white/40">内容はメールで返信します。第三者に共有しません。</p>
+              </div>
+
+              <p id="form-error" class="mt-4 hidden rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-xs text-red-200">お名前、会社・チーム名、有効なメールアドレスをご記入ください。</p>
+              <div id="form-success" class="mt-4 hidden rounded-xl border border-lime-300/30 bg-lime-300/10 px-4 py-3 text-sm text-lime-100">
+                送信を受け付けました。1営業日以内にメールでご連絡します。
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-3xl border border-white/10">
+              <img data-img="team" alt="ONEOSPORTS チームと選手" class="h-56 w-full bg-slate-900 object-cover">
+            </div>
+            <div class="mt-6 space-y-4">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p class="text-[11px] tracking-widest text-white/40">EMAIL</p>
+                <p class="mt-2 text-sm font-semibold">b.daimon@gmail.com</p>
+                <p class="mt-1 text-xs text-white/45">見積もり・案件のご相談</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p class="text-[11px] tracking-widest text-white/40">PHONE</p>
+                <p class="mt-2 text-sm font-semibold">+86 19556359625</p>
+                <p class="mt-1 text-xs text-white/45">月〜土 9:00–18:00（GMT+8）</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p class="text-[11px] tracking-widest text-white/40">FACTORY</p>
+                <p class="mt-2 text-sm font-semibold">中国・福建省 晋江スポーツウェアパーク</p>
+                <p class="mt-1 text-xs text-white/45">ご見学は3日前までにご予約ください</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:inquiry-form:end -->
+
+      <!-- qb:section:contact-info:start -->
+      <section id="contact-info" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="contact-info">
+        <div class="mx-auto grid max-w-7xl gap-6 px-5 py-14 sm:grid-cols-3">
+          <div>
+            <p class="text-2xl font-black text-lime-300">48 時間</p>
+            <p class="mt-2 text-sm text-white/55">営業時間内にご返信。仕様案と参考価格を添えます。</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-lime-300">7 日</p>
+            <p class="mt-2 text-sm text-white/55">ご要件確定後、実物サンプルを発送します。</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-lime-300">1 対 1</p>
+            <p class="mt-2 text-sm text-white/55">案件ごとに専任担当が最初から最後まで対応します。</p>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:contact-info:end -->
+
+      <!-- qb:section:faq:start -->
+      <section id="faq" class="mx-auto max-w-7xl px-5 py-14 md:py-18" data-qb-section="faq">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">FAQ</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight">よくあるご質問</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/55">記載のない内容はメールでお問い合わせください。</p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="divide-y divide-white/10 border-y border-white/10">
+              <div class="py-5">
+                <h3 class="text-sm font-bold">最小ロットはどのくらいですか。</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">定番モデルは100着、チームウェアは50セット、ODM 開発は300着／型からです。カラーの混在についてはご相談ください。</p>
+              </div>
+              <div class="py-5">
+                <h3 class="text-sm font-bold">小ロットのお試しは可能ですか。</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">可能です。サンプルとパターン開発費を別途申し受け、再発注時に一部を充当します。</p>
+              </div>
+              <div class="py-5">
+                <h3 class="text-sm font-bold">自社のデザイン画から作れますか。</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">はい。デザイン画、仕様書、参考サンプルのいずれでも対応します。パターン確認と生地提案の後にサンプルへ進みます。</p>
+              </div>
+              <div class="py-5">
+                <h3 class="text-sm font-bold">支払いと納期はどうなりますか。</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">手付金30%、出荷前に残金のお支払いが標準です。分納や第三者検品にも対応します。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:faq:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">ランニング、トレーニング、アウトドア、チームウェアの企画・製造。生地から製品まで一貫して対応します。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">製品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products-ja.html" class="hover:text-lime-300">ランニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">トレーニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">アウトドア</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">チームウェア</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">会社</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="factory-ja.html" class="hover:text-lime-300">製造と品質</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">カスタム</a></li>
+            <li><a href="contact-ja.html" class="hover:text-lime-300">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">連絡先</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>月〜土 9:00–18:00（GMT+8）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+        if (action === 'toggle-nav' && nav) nav.classList.toggle('hidden');
+        if (action === 'lang-menu' && langMenu) langMenu.classList.toggle('hidden');
+      });
+
+      var form = document.getElementById('inquiry');
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var ok = true;
+          ['name', 'company'].forEach(function (field) {
+            var input = form.elements[field];
+            if (input && !input.value.trim()) ok = false;
+          });
+          var email = form.elements['email'];
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) ok = false;
+
+          var error = document.getElementById('form-error');
+          var success = document.getElementById('form-success');
+          if (!ok) {
+            if (error) error.classList.remove('hidden');
+            if (success) success.classList.add('hidden');
+            return;
+          }
+          if (error) error.classList.add('hidden');
+          if (success) success.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

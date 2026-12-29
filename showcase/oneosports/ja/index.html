@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONEOSPORTS · パフォーマンスウェアの企画・製造</title>
+  <meta name="description" content="ONEOSPORTS はランニング、トレーニング、アウトドア向けのパフォーマンスウェアを企画・製造。チームウェアやOEMにも対応します。">
+  <script src="../assets/tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  hero -> 首屏
+  categories -> 核心品类
+  technology -> 面料技术
+  capability -> 制造能力
+  proof -> 客户背书
+  closing-cta -> 结尾行动区
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>JA</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="../index.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="index.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">日本語</a>
+            <a href="../zh/index.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index.html" class="text-lime-300">ホーム</a>
+          <a href="products.html" class="text-white/60 transition hover:text-white">製品</a>
+          <a href="manufacturing.html" class="text-white/60 transition hover:text-white">製造と品質</a>
+          <a href="custom.html" class="text-white/60 transition hover:text-white">カスタム</a>
+          <a href="contact.html" class="text-white/60 transition hover:text-white">お問い合わせ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="contact.html" class="hidden rounded-full bg-lime-300 px-5 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-200 sm:inline-block">見積もり依頼</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">ホーム</a>
+        <a href="products.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製品</a>
+        <a href="manufacturing.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製造と品質</a>
+        <a href="custom.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">カスタム</a>
+        <a href="contact.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">お問い合わせ</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:hero:start -->
+      <section id="hero" class="relative overflow-hidden border-b border-white/10" data-qb-section="hero">
+        <img data-img="hero" alt="夜のトラックを走るランナー" class="absolute inset-0 h-full w-full bg-slate-900 object-cover opacity-70">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/20"></div>
+        <div class="relative mx-auto max-w-7xl px-5 py-20 md:py-28 lg:py-36">
+          <span class="inline-flex items-center gap-2 rounded-full border border-lime-300/30 bg-lime-300/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-lime-300">PERFORMANCE SPORTSWEAR · EST. 2012</span>
+          <h1 class="mt-7 max-w-3xl text-4xl font-black leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+            本気のトレーニングに<br class="hidden sm:block">
+            応え続けるウェアを
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+            ONEOSPORTS はランニング、トレーニング、アウトドアのためのパフォーマンスウェアを企画・製造しています。糸と生地の開発から製品化、チームウェアの納品まで、アスリートの実際の声をもとに形にします。
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="products.html" class="rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">製品を見る</a>
+            <a href="custom.html" class="rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/5">カスタム・OEM</a>
+          </div>
+          <dl class="mt-14 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">製造経験</dt>
+              <dd class="mt-1 text-2xl font-black text-white">13 年</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">縫製ライン</dt>
+              <dd class="mt-1 text-2xl font-black text-white">18</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">年間生産能力</dt>
+              <dd class="mt-1 text-2xl font-black text-white">600 万着</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">納入実績</dt>
+              <dd class="mt-1 text-2xl font-black text-white">32 か国</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <!-- qb:section:hero:end -->
+
+      <!-- qb:section:categories:start -->
+      <section id="categories" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="categories">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">PRODUCT LINES</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">4つの製品ライン、それぞれの競技のために</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">パターンは実際の動きの中で検証し、シルエット・生地・縫製を競技に合わせて設計しています。</p>
+          </div>
+          <a href="products.html" class="text-sm font-semibold text-white/70 transition hover:text-lime-300">すべての製品を見る →</a>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="products.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="tee" alt="ランニング用の速乾Tシャツ" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">RUNNING</p>
+              <h3 class="mt-2 text-lg font-bold">ランニング</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">38〜110gsm の軽量速乾トップス、タンクトップ、レース用ショーツ。</p>
+            </div>
+          </a>
+          <a href="products.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="legging" alt="高ウエストのコンプレッションタイツ" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">TRAINING</p>
+              <h3 class="mt-2 text-lg font-bold">トレーニング</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">4ウェイストレッチのタイツ、高サポートブラ、動いてもずれないショーツ。</p>
+            </div>
+          </a>
+          <a href="products.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="jacket" alt="軽量なランニングシェル" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">OUTDOOR</p>
+              <h3 class="mt-2 text-lg font-bold">アウトドア</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">パッカブルシェル、撥水レイヤー、トレイル用小物。</p>
+            </div>
+          </a>
+          <a href="custom.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="teamkit" alt="オーダーのチームウェア一式" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">TEAM</p>
+              <h3 class="mt-2 text-lg font-bold">チーム</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">パターンから背番号・エンブレムまで、クラブのフルキットを一式で。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <!-- qb:section:categories:end -->
+
+      <!-- qb:section:technology:start -->
+      <section id="technology" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="technology">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:py-24 lg:grid-cols-2">
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="fabric" alt="機能性ニット生地の拡大" class="h-80 w-full bg-slate-900 object-cover lg:h-[460px]">
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">FABRIC LAB</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">最も投資しているのは生地です</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">主要な生地は量産前に自社ラボで試験を実施。既存の生地ライブラリから選ぶことも、競技に合わせて共同開発することもできます。</p>
+            <ul class="mt-9 space-y-6">
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-lime-300/40 bg-lime-300/10"></span>
+                <div>
+                  <h3 class="text-base font-bold">吸汗速乾</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">異形断面の糸が汗を外へ移動。高湿度でも約30分で乾き、肌に張り付きません。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">4ウェイストレッチ</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">タテ・ヨコ両方向に伸縮。深いスクワットや大きなストライドでも型崩れしません。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">防臭加工</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">銀イオンと植物由来の2種類。いずれも OEKO-TEX Standard 100 に適合します。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">リサイクル素材</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">GRS 認証の再生ポリエステルを 30〜100% 配合可能。取引証明書も発行できます。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:technology:end -->
+
+      <!-- qb:section:capability:start -->
+      <section id="capability" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="capability">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-3xl border border-white/10">
+              <img data-img="facility" alt="スポーツウェアの生産ライン" class="h-72 w-full bg-slate-900 object-cover sm:h-[380px]">
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">MANUFACTURING</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">設計と生産が同じ拠点に</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60">デザイン、サンプル、裁断、縫製、検品をすべて自社キャンパスで行います。やり取りが短いぶん、修正が速く、納期も読みやすくなります。</p>
+            <div class="mt-8 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">7 日</p>
+                <p class="mt-1 text-xs text-white/50">サンプル納期</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">25〜35 日</p>
+                <p class="mt-1 text-xs text-white/50">量産納期</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">99.2%</p>
+                <p class="mt-1 text-xs text-white/50">初回検品合格率</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">100 着</p>
+                <p class="mt-1 text-xs text-white/50">最小ロット</p>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="manufacturing.html" class="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">工場を見る</a>
+              <a href="custom.html" class="rounded-full bg-lime-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-lime-200">プロジェクトを始める</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:capability:end -->
+
+      <!-- qb:section:proof:start -->
+      <section id="proof" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="proof">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:py-24 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">TRUSTED BY TEAMS</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">プロチームからフィットネスチェーンまで</h2>
+            <blockquote class="mt-7 rounded-3xl border border-white/10 bg-slate-950/60 p-6">
+              <p class="text-base leading-relaxed text-white/80">「トレーニング量が増えると、通気性とシルエットの持続性が何より重要になります。3回のサンプル修正を経て、選手の評価は明らかに ONEOSPORTS 側が上でした。」</p>
+              <footer class="mt-5 flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lime-300 text-sm font-black text-slate-950">李</span>
+                <div>
+                  <p class="text-sm font-semibold">李コーチ</p>
+                  <p class="text-xs text-white/45">シティランニングクラブ・ウェア担当</p>
+                </div>
+              </footer>
+            </blockquote>
+            <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm text-white/60 sm:grid-cols-4">
+              <p>ISO 9001</p>
+              <p>OEKO-TEX® 100</p>
+              <p>GRS 認証</p>
+              <p>BSCI 監査</p>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="team" alt="オーダーウェアを着た選手たち" class="h-80 w-full bg-slate-900 object-cover lg:h-[460px]">
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:proof:end -->
+
+      <!-- qb:section:closing-cta:start -->
+      <section id="closing-cta" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="closing-cta">
+        <div class="relative overflow-hidden rounded-3xl border border-lime-300/20 bg-lime-300/[0.06] px-6 py-14 text-center sm:px-12">
+          <h2 class="mx-auto max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">スピード感のある製造パートナーをお探しですか？</h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">競技、目標数量、上市時期をお知らせください。48時間以内に生地のご提案と段階別の見積もりをお送りします。</p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="contact.html" class="rounded-full bg-lime-300 px-7 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">要件を送る</a>
+            <a href="custom.html" class="rounded-full border border-white/25 px-7 py-3 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">カスタムの流れ</a>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:closing-cta:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">ランニング、トレーニング、アウトドア、チームウェアの企画・製造。生地から製品まで一貫して対応します。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">製品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products.html" class="hover:text-lime-300">ランニング</a></li>
+            <li><a href="products.html" class="hover:text-lime-300">トレーニング</a></li>
+            <li><a href="products.html" class="hover:text-lime-300">アウトドア</a></li>
+            <li><a href="custom.html" class="hover:text-lime-300">チームウェア</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">会社</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="manufacturing.html" class="hover:text-lime-300">製造と品質</a></li>
+            <li><a href="custom.html" class="hover:text-lime-300">カスタム</a></li>
+            <li><a href="contact.html" class="hover:text-lime-300">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">連絡先</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>月〜土 9:00–18:00（GMT+8）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+        if (action === 'toggle-nav' && nav) nav.classList.toggle('hidden');
+        if (action === 'lang-menu' && langMenu) langMenu.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

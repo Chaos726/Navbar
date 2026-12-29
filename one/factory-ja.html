@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>製造と品質 · ONEOSPORTS</title>
+  <meta name="description" content="ONEOSPORTS はサンプル、裁断、縫製、検品を自社キャンパスで一貫実施。サンプル7日、量産25〜35日。ISO 9001、OEKO-TEX、GRS、BSCI 対応。">
+  <script src="./tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  page-hero -> 页头
+  capacity -> 产能数据
+  workflow -> 生产流程
+  quality -> 品质实验室
+  certification -> 认证
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index-ja.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>JA</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="factory.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="factory-ja.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">日本語</a>
+            <a href="factory-zh.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index-ja.html" class="text-white/60 transition hover:text-white">ホーム</a>
+          <a href="products-ja.html" class="text-white/60 transition hover:text-white">製品</a>
+          <a href="factory-ja.html" class="text-lime-300">製造と品質</a>
+          <a href="custom-ja.html" class="text-white/60 transition hover:text-white">カスタム</a>
+          <a href="contact-ja.html" class="text-white/60 transition hover:text-white">お問い合わせ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="contact-ja.html" class="hidden rounded-full bg-lime-300 px-5 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-200 sm:inline-block">見積もり依頼</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="メニューを開く">メニュー</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">ホーム</a>
+        <a href="products-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">製品</a>
+        <a href="factory-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">製造と品質</a>
+        <a href="custom-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">カスタム</a>
+        <a href="contact-ja.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">お問い合わせ</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:page-hero:start -->
+      <section id="page-hero" class="relative overflow-hidden border-b border-white/10" data-qb-section="page-hero">
+        <img data-img="facility" alt="アパレル生産フロア" class="absolute inset-0 h-full w-full bg-slate-900 object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40"></div>
+        <div class="relative mx-auto max-w-7xl px-5 py-20 md:py-28">
+          <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">MANUFACTURING &amp; QUALITY</p>
+          <h1 class="mt-4 max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">糸の一本から、出荷できる製品まで</h1>
+          <p class="mt-5 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base">16,000m² の自社キャンパスで、デザイン、サンプル、裁断、縫製、検品を一貫して行います。基準が明確で、各工程が追跡でき、進捗が見える体制です。</p>
+          <div class="mt-10 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
+            <div><p class="text-2xl font-black text-lime-300 sm:text-3xl">16,000m²</p><p class="mt-1 text-xs text-white/45">生産拠点</p></div>
+            <div><p class="text-2xl font-black text-lime-300 sm:text-3xl">18</p><p class="mt-1 text-xs text-white/45">縫製ライン</p></div>
+            <div><p class="text-2xl font-black text-lime-300 sm:text-3xl">420</p><p class="mt-1 text-xs text-white/45">生産スタッフ</p></div>
+            <div><p class="text-2xl font-black text-lime-300 sm:text-3xl">600 万</p><p class="mt-1 text-xs text-white/45">年間生産着数</p></div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:page-hero:end -->
+
+      <!-- qb:section:capacity:start -->
+      <section id="capacity" class="mx-auto max-w-7xl px-5 py-16 md:py-20" data-qb-section="capacity">
+        <div class="grid gap-6 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <p class="text-[11px] tracking-widest text-white/40">SAMPLING</p>
+            <p class="mt-3 text-3xl font-black">7 日</p>
+            <p class="mt-2 text-sm leading-relaxed text-white/55">仕様確定から着用可能なサンプル発送まで。2回の修正を無償で含みます。</p>
+          </div>
+          <div class="rounded-2xl border border-lime-300/25 bg-lime-300/[0.06] p-6">
+            <p class="text-[11px] tracking-widest text-lime-300">LEAD TIME</p>
+            <p class="mt-3 text-3xl font-black">25〜35 日</p>
+            <p class="mt-2 text-sm leading-relaxed text-white/60">生地手配、縫製、出荷前検品までを含む量産期間です。</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <p class="text-[11px] tracking-widest text-white/40">PASS RATE</p>
+            <p class="mt-3 text-3xl font-black">99.2%</p>
+            <p class="mt-2 text-sm leading-relaxed text-white/55">直近12か月の初回検品合格率。手直し率は 0.6% 未満です。</p>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:capacity:end -->
+
+      <!-- qb:section:workflow:start -->
+      <section id="workflow" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="workflow">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">WORKFLOW</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">確認できる5つのチェックポイント</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60">各工程に成果物と確認手順を定めているため、案件がどこにあるか常に把握できます。</p>
+          </div>
+          <ol class="mt-12 grid gap-6 md:grid-cols-5">
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <span class="text-sm font-black text-lime-300">01</span>
+              <h3 class="mt-3 text-base font-bold">要件とパターン</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">競技、着用者、サイズ展開を確定し、原型を決定します。</p>
+            </li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <span class="text-sm font-black text-lime-300">02</span>
+              <h3 class="mt-3 text-base font-bold">生地とサンプル</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">生地と付属を選定し、7日でサンプルを発送します。</p>
+            </li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <span class="text-sm font-black text-lime-300">03</span>
+              <h3 class="mt-3 text-base font-bold">入荷検品</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">目付、染色堅牢度、収縮率を反ごとに検査し、不良は返却します。</p>
+            </li>
+            <li class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+              <span class="text-sm font-black text-lime-300">04</span>
+              <h3 class="mt-3 text-base font-bold">裁断と縫製</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/50">自動裁断と専用ラインで生産し、200着ごとに中間検査を行います。</p>
+            </li>
+            <li class="rounded-2xl border border-lime-300/25 bg-lime-300/[0.06] p-5">
+              <span class="text-sm font-black text-lime-300">05</span>
+              <h3 class="mt-3 text-base font-bold">検品と出荷</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/60">AQL 2.5 の全数検査、梱包確認、検査報告書と梱包明細を添付します。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- qb:section:workflow:end -->
+
+      <!-- qb:section:quality:start -->
+      <section id="quality" class="mx-auto max-w-7xl px-5 py-16 md:py-20" data-qb-section="quality">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">QUALITY LAB</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">出荷前の6つの基準値</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60">全カテゴリで出荷前にラボで再試験を実施。データは2年間保管し、ご注文ごとに提供できます。</p>
+            <dl class="mt-8 divide-y divide-white/10 border-y border-white/10">
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">洗濯堅牢度</dt>
+                <dd class="text-sm font-semibold text-lime-300">4 級以上</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">伸縮回復率</dt>
+                <dd class="text-sm font-semibold text-lime-300">92% 以上</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">ピリング</dt>
+                <dd class="text-sm font-semibold text-lime-300">4 級以上</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">収縮率</dt>
+                <dd class="text-sm font-semibold text-lime-300">3% 以下</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">透湿量</dt>
+                <dd class="text-sm font-semibold text-lime-300">3000 g/m²·24h 以上</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm text-white/70">ホルムアルデヒド・芳香族アミン</dt>
+                <dd class="text-sm font-semibold text-lime-300">検出なし</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="lab" alt="品質ラボでの伸縮試験" class="h-80 w-full bg-slate-900 object-cover lg:h-[520px]">
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:quality:end -->
+
+      <!-- qb:section:certification:start -->
+      <section id="certification" class="border-t border-white/10 bg-white/[0.02]" data-qb-section="certification">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-20">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">CERTIFICATION</p>
+              <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">認証とコンプライアンス</h2>
+              <p class="mt-4 text-sm leading-relaxed text-white/60">証明書と監査報告書を発行できます。ブランドやマーケットプレイスの審査にも対応します。</p>
+              <a href="contact-ja.html" class="mt-7 inline-block rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">証明書を請求</a>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <p class="text-base font-bold">ISO 9001</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">設計から生産までの品質マネジメントシステム認証。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <p class="text-base font-bold">OEKO-TEX® 100</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">生地と付属の有害物質検査に適合。直接肌に触れても安全です。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <p class="text-base font-bold">GRS 認証</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">再生ポリエステルのサプライチェーンを追跡可能。取引証明書を発行します。</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
+                <p class="text-base font-bold">BSCI 監査</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/50">労働環境と労働時間に関する社会的責任監査に合格。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:certification:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">ランニング、トレーニング、アウトドア、チームウェアの企画・製造。生地から製品まで一貫して対応します。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">製品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products-ja.html" class="hover:text-lime-300">ランニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">トレーニング</a></li>
+            <li><a href="products-ja.html" class="hover:text-lime-300">アウトドア</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">チームウェア</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">会社</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="factory-ja.html" class="hover:text-lime-300">製造と品質</a></li>
+            <li><a href="custom-ja.html" class="hover:text-lime-300">カスタム</a></li>
+            <li><a href="contact-ja.html" class="hover:text-lime-300">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">連絡先</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>月〜土 9:00–18:00（GMT+8）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+        if (action === 'toggle-nav' && nav) nav.classList.toggle('hidden');
+        if (action === 'lang-menu' && langMenu) langMenu.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

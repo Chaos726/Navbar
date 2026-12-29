@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONEOSPORTS · 专业运动服装设计与制造</title>
+  <meta name="description" content="ONEOSPORTS 为跑步、训练、户外与团队场景提供专业运动服装的设计与制造，支持团队定制与品牌代工。">
+  <script src="./tailwind.js"></script>
+  <script>window.IMG = { hero: "https://ai-public.mastergo.com/ai/img_res/generated-fc7d263f-8ee2-40e3-8094-aa4301e2547d.jpg", trail: "https://ai-public.mastergo.com/ai/img_res/generated-3ac42b25-09da-48e4-b8de-97eb6c6b90d4.jpg", tee: "https://ai-public.mastergo.com/ai/img_res/generated-b0c59885-22f6-44e4-a847-7cf898a75bca.jpg", legging: "https://ai-public.mastergo.com/ai/img_res/generated-8b9af7fc-dbe5-435c-8d20-51ca7576ce8f.jpg", jacket: "https://ai-public.mastergo.com/ai/img_res/generated-1eea67d7-defc-4901-979e-e7f94963e8ed.jpg", fabric: "https://ai-public.mastergo.com/ai/img_res/generated-46871553-cb24-467a-b7cd-295dcd4b88ef.jpg", facility: "https://ai-public.mastergo.com/ai/img_res/generated-9211ba38-4234-4ef2-a9ce-885902ba4995.jpg", team: "https://ai-public.mastergo.com/ai/img_res/generated-315853e6-7923-415b-8094-ffad9c0d4f8d.jpg", lab: "https://ai-public.mastergo.com/ai/img_res/generated-ae983a02-69e4-45ff-ba9f-ef9a8302d049.jpg", bra: "https://ai-public.mastergo.com/ai/img_res/generated-01f301f7-6a32-41f8-942e-01a3e5439358.jpg", teamkit: "https://ai-public.mastergo.com/ai/img_res/generated-a4c273b4-1021-4d6b-bbae-4790a1dab613.jpg", gym: "https://ai-public.mastergo.com/ai/img_res/generated-d549e45b-6b78-427b-872c-d69a7bc43ed2.jpg" };</script>
+</head>
+<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
+  <!-- qb:map
+  site-shell -> 站点外壳
+  site-nav -> 顶部导航
+  hero -> 首屏
+  categories -> 核心品类
+  technology -> 面料技术
+  capability -> 制造能力
+  proof -> 客户背书
+  closing-cta -> 结尾行动区
+  site-footer -> 页脚
+  -->
+
+  <!-- qb:region:site-shell:start -->
+  <div id="app" class="min-h-screen" data-qb-region="site-shell">
+
+    <!-- qb:section:site-nav:start -->
+    <header id="site-nav" class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 backdrop-blur" data-qb-section="site-nav">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+        <a href="index-zh.html" class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+          <span class="text-sm font-black tracking-[0.22em] text-white">ONEOSPORTS</span>
+        </a>
+        <div class="relative ml-1">
+          <button type="button" data-action="lang-menu" class="flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1.5 text-[11px] font-semibold text-white/75 transition hover:border-white/40 hover:text-white" aria-label="Language">
+            <span>中文</span>
+            <span class="text-white/40">▾</span>
+          </button>
+          <div id="lang-menu" class="absolute left-0 top-full z-50 mt-2 hidden w-36 overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
+            <a href="index.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">English</a>
+            <a href="index-ja.html" class="block px-3.5 py-2.5 text-xs text-white/70 transition hover:bg-white/5 hover:text-white">日本語</a>
+            <a href="index-zh.html" class="block px-3.5 py-2.5 text-xs font-semibold text-lime-300">中文</a>
+          </div>
+        </div>
+        <nav class="hidden items-center gap-8 text-sm md:flex">
+          <a href="index-zh.html" class="text-lime-300">首页</a>
+          <a href="products-zh.html" class="text-white/60 transition hover:text-white">产品系列</a>
+          <a href="factory-zh.html" class="text-white/60 transition hover:text-white">制造与品质</a>
+          <a href="custom-zh.html" class="text-white/60 transition hover:text-white">定制服务</a>
+          <a href="contact-zh.html" class="text-white/60 transition hover:text-white">联系我们</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="contact-zh.html" class="hidden rounded-full bg-lime-300 px-5 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-200 sm:inline-block">获取报价</a>
+          <button type="button" data-action="toggle-nav" class="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/80 md:hidden" aria-label="展开导航">菜单</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-slate-950 px-5 py-3 md:hidden">
+        <a href="index-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-lime-300">首页</a>
+        <a href="products-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">产品系列</a>
+        <a href="factory-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">制造与品质</a>
+        <a href="custom-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">定制服务</a>
+        <a href="contact-zh.html" class="block rounded-lg px-3 py-2.5 text-sm text-white/70">联系我们</a>
+      </div>
+    </header>
+    <!-- qb:section:site-nav:end -->
+
+    <main>
+      <!-- qb:section:hero:start -->
+      <section id="hero" class="relative overflow-hidden border-b border-white/10" data-qb-section="hero">
+        <img data-img="hero" alt="运动员在夜间跑道冲刺" class="absolute inset-0 h-full w-full bg-slate-900 object-cover opacity-70">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/20"></div>
+        <div class="relative mx-auto max-w-7xl px-5 py-20 md:py-28 lg:py-36">
+          <span class="inline-flex items-center gap-2 rounded-full border border-lime-300/30 bg-lime-300/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-lime-300">PERFORMANCE SPORTSWEAR · EST. 2012</span>
+          <h1 class="mt-7 max-w-3xl text-4xl font-black leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
+            让每一件运动服<br class="hidden sm:block">
+            都扛得住真实训练
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+            ONEOSPORTS 专注跑步、综合训练与户外场景的运动服装设计与制造。从纱线与面料研发，到成衣交付与团队定制，我们把运动员的真实需求做成产品。
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="products-zh.html" class="rounded-full bg-lime-300 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">浏览产品系列</a>
+            <a href="custom-zh.html" class="rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/5">定制与合作</a>
+          </div>
+          <dl class="mt-14 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">制造经验</dt>
+              <dd class="mt-1 text-2xl font-black text-white">13 年</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">自有产线</dt>
+              <dd class="mt-1 text-2xl font-black text-white">18 条</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">年产能</dt>
+              <dd class="mt-1 text-2xl font-black text-white">600 万件</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-widest text-white/40">出口国家</dt>
+              <dd class="mt-1 text-2xl font-black text-white">32 个</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <!-- qb:section:hero:end -->
+
+      <!-- qb:section:categories:start -->
+      <section id="categories" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="categories">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">PRODUCT LINES</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">四条产品线，对应四种真实运动</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">每条产品线的版型都在真实运动姿态下验证，面料与工艺按场景匹配，而不是按外观取舍。</p>
+          </div>
+          <a href="products-zh.html" class="text-sm font-semibold text-white/70 transition hover:text-lime-300">查看全部产品 →</a>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="products-zh.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="tee" alt="专业跑步速干短袖" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">RUNNING</p>
+              <h3 class="mt-2 text-lg font-bold">跑步系列</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">轻量速干短袖、背心与竞速短裤，38–110gsm 克重可选。</p>
+            </div>
+          </a>
+          <a href="products-zh.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="legging" alt="高腰压缩训练紧身裤" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">TRAINING</p>
+              <h3 class="mt-2 text-lg font-bold">训练系列</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">四向弹力紧身裤、高支撑内衣与训练短裤，高回弹不下滑。</p>
+            </div>
+          </a>
+          <a href="products-zh.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="jacket" alt="轻量防风跑步外套" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">OUTDOOR</p>
+              <h3 class="mt-2 text-lg font-bold">户外系列</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">可打包防风外套、防泼水长袖与越野配件，应对突变天气。</p>
+            </div>
+          </a>
+          <a href="custom-zh.html" class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-lime-300/40">
+            <div class="overflow-hidden">
+              <img data-img="teamkit" alt="团队定制全套装备" class="h-64 w-full bg-slate-900 object-cover transition duration-500 group-hover:scale-[1.03]">
+            </div>
+            <div class="p-5">
+              <p class="text-[11px] tracking-widest text-white/40">TEAM</p>
+              <h3 class="mt-2 text-lg font-bold">团队装备</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/55">俱乐部与赛队全套装备，从版型到号码印刷一站式完成。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <!-- qb:section:categories:end -->
+
+      <!-- qb:section:technology:start -->
+      <section id="technology" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="technology">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:py-24 lg:grid-cols-2">
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="fabric" alt="功能性运动面料微观纹理" class="h-80 w-full bg-slate-900 object-cover lg:h-[460px]">
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">FABRIC LAB</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">面料是我们最舍得投入的部分</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">每一季的核心面料都在自有实验室完成测试，通过后才进入大货生产。客户可直接调用成熟面料库，也能按场景联合开发。</p>
+            <ul class="mt-9 space-y-6">
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-lime-300/40 bg-lime-300/10"></span>
+                <div>
+                  <h3 class="text-base font-bold">速干导湿</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">异形截面纱线快速导汗，实测约 30 分钟干燥，湿热环境不贴身。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">四向弹力</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">经向与纬向双向回弹，深蹲与跨步后不易变形，久穿保持支撑。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">抑菌消臭</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">银离子与植物基两套方案，符合 OEKO-TEX Standard 100 要求。</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 h-9 w-9 flex-none rounded-full border border-white/20 bg-white/5"></span>
+                <div>
+                  <h3 class="text-base font-bold">可回收再生</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-white/55">GRS 认证再生涤纶，含再生比例 30%–100%，可提供交易凭证。</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:technology:end -->
+
+      <!-- qb:section:capability:start -->
+      <section id="capability" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="capability">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-3xl border border-white/10">
+              <img data-img="facility" alt="自动化运动服装生产车间" class="h-72 w-full bg-slate-900 object-cover sm:h-[380px]">
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">MANUFACTURING</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">设计与制造在同一个园区</h2>
+            <p class="mt-4 text-sm leading-relaxed text-white/60">设计、打样、裁剪、缝制与质检全部在自有园区完成，沟通链路短，修改响应快，交期可控。</p>
+            <div class="mt-8 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">7 天</p>
+                <p class="mt-1 text-xs text-white/50">打样出片</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">25–35 天</p>
+                <p class="mt-1 text-xs text-white/50">大货交期</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">99.2%</p>
+                <p class="mt-1 text-xs text-white/50">一次验货通过率</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="text-2xl font-black text-lime-300">100 件</p>
+                <p class="mt-1 text-xs text-white/50">定制品类起订量</p>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="factory-zh.html" class="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">查看制造细节</a>
+              <a href="custom-zh.html" class="rounded-full bg-lime-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-lime-200">启动定制项目</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:capability:end -->
+
+      <!-- qb:section:proof:start -->
+      <section id="proof" class="border-y border-white/10 bg-white/[0.02]" data-qb-section="proof">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:py-24 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.22em] text-lime-300">TRUSTED BY TEAMS</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">从职业赛队到连锁健身房</h2>
+            <blockquote class="mt-7 rounded-3xl border border-white/10 bg-slate-950/60 p-6">
+              <p class="text-base leading-relaxed text-white/80">“训练强度上来以后，衣服的透气性和版型能否保持，比外观更重要。样衣经过三轮修改后，队员反馈明显更稳。”</p>
+              <footer class="mt-5 flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lime-300 text-sm font-black text-slate-950">李</span>
+                <div>
+                  <p class="text-sm font-semibold">李教练</p>
+                  <p class="text-xs text-white/45">城市跑团 · 训练装备负责人</p>
+                </div>
+              </footer>
+            </blockquote>
+            <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm text-white/60 sm:grid-cols-4">
+              <p>ISO 9001</p>
+              <p>OEKO-TEX® 100</p>
+              <p>GRS 再生认证</p>
+              <p>BSCI 验厂</p>
+            </div>
+          </div>
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img data-img="team" alt="身着定制队服的运动员合影" class="h-80 w-full bg-slate-900 object-cover lg:h-[460px]">
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:proof:end -->
+
+      <!-- qb:section:closing-cta:start -->
+      <section id="closing-cta" class="mx-auto max-w-7xl px-5 py-20 md:py-24" data-qb-section="closing-cta">
+        <div class="relative overflow-hidden rounded-3xl border border-lime-300/20 bg-lime-300/[0.06] px-6 py-14 text-center sm:px-12">
+          <h2 class="mx-auto max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">需要一个能跟上节奏的运动服装伙伴？</h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">告诉我们你的运动场景、目标数量与上市时间，48 小时内给出面料建议与阶梯报价。</p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="contact-zh.html" class="rounded-full bg-lime-300 px-7 py-3 text-sm font-bold text-slate-950 transition hover:bg-lime-200">发送需求</a>
+            <a href="custom-zh.html" class="rounded-full border border-white/25 px-7 py-3 text-sm font-semibold transition hover:border-white/60 hover:bg-white/5">了解定制流程</a>
+          </div>
+        </div>
+      </section>
+      <!-- qb:section:closing-cta:end -->
+    </main>
+
+    <!-- qb:section:site-footer:start -->
+    <footer id="site-footer" class="border-t border-white/10 bg-slate-950" data-qb-section="site-footer">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-300 text-sm font-black text-slate-950">ON</span>
+            <span class="text-sm font-black tracking-[0.22em]">ONEOSPORTS</span>
+          </div>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/50">专业运动服装设计与制造，为跑步、训练、户外与团队装备提供从面料到成衣的完整解决方案。</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">产品</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="products-zh.html" class="hover:text-lime-300">跑步系列</a></li>
+            <li><a href="products-zh.html" class="hover:text-lime-300">训练系列</a></li>
+            <li><a href="products-zh.html" class="hover:text-lime-300">户外系列</a></li>
+            <li><a href="custom-zh.html" class="hover:text-lime-300">团队装备</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">公司</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li><a href="factory-zh.html" class="hover:text-lime-300">制造与品质</a></li>
+            <li><a href="custom-zh.html" class="hover:text-lime-300">定制服务</a></li>
+            <li><a href="contact-zh.html" class="hover:text-lime-300">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-semibold tracking-[0.2em] text-white/40">联系</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/60">
+            <li>b.daimon@gmail.com</li>
+            <li>+86 19556359625</li>
+            <li>周一至周六 9:00–18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6">
+        <p class="mx-auto max-w-7xl text-xs text-white/35">© 2025 ONEOSPORTS. 保留所有权利。</p>
+      </div>
+    </footer>
+    <!-- qb:section:site-footer:end -->
+  </div>
+  <!-- qb:region:site-shell:end -->
+
+  <script>
+    (function () {
+      var img = window.IMG || {};
+      Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (el) {
+        var key = el.getAttribute('data-img');
+        if (key && img[key]) el.setAttribute('src', img[key]);
+      });
+
+      var nav = document.getElementById('mobile-nav');
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-action]') : null;
+        var langMenu = document.getElementById('lang-menu');
+        if (!trigger) {
+          if (langMenu) langMenu.classList.add('hidden');
+          return;
+        }
+        var action = trigger.getAttribute('data-action');
+        if (action === 'toggle-nav' && nav) nav.classList.toggle('hidden');
+        if (action === 'lang-menu' && langMenu) langMenu.classList.toggle('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
