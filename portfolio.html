@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<title>储涛涛个人站</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f5f5f7;
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #86868b;
+    --blue: #0071e3;
+    --blue-link: #0066cc;
+    --hairline: #e8e8ed;
+    --ph: #ebebef;
+
+    --r-sm: 16px;
+    --r-md: 20px;
+    --r-lg: 22px;
+    --r-xl: 28px;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --pad: 20px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+      "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; }
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .page { max-width: 430px; margin: 0 auto; }
+
+  /* ───────── 导航 ───────── */
+  .nav {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    height: calc(52px + var(--safe-top));
+    padding: var(--safe-top) 8px 0;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .brand { font-size: 19px; font-weight: 600; padding-left: 12px; letter-spacing: 0.01em; }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+
+  .menu {
+    position: absolute; top: calc(52px + var(--safe-top)); right: 12px;
+    min-width: 168px; padding: 6px;
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(0, 0, 0, 0.04);
+    transform-origin: top right;
+    transform: scale(0.96); opacity: 0; visibility: hidden;
+    transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+  }
+  .menu.open { transform: none; opacity: 1; visibility: visible; transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s; }
+  .menu a { display: block; padding: 12px 16px; border-radius: 12px; font-size: 16px; color: var(--ink); transition: background-color 140ms ease; }
+  @media (hover: hover) and (pointer: fine) { .menu a:hover { background: rgba(0, 0, 0, 0.05); } }
+
+  /* ───────── 通用区块 ───────── */
+  section { padding: 0 var(--pad); }
+  .block { padding-top: 48px; }
+  .block-tight { padding-top: 8px; }
+  .h2 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .eyebrow { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .sub { font-size: 16px; line-height: 24px; color: var(--ink-2); }
+
+  /* ───────── Hero ───────── */
+  .hero { text-align: center; padding-top: 20px; padding-bottom: 28px; }
+  .hero h1 { margin-top: 14px; font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.015em; }
+  .hero .sub { margin-top: 14px; font-size: 17px; line-height: 26px; }
+  .sub-tags { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sub-tags .tag { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .sub-tags .en { font-size: 17px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); text-transform: uppercase; }
+  .sub-tags .zh { font-size: 11px; line-height: 14px; color: var(--ink-3); }
+  .cta-row { margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding: 0 26px; border-radius: 980px;
+    background: var(--blue); color: #fff; font-size: 17px; font-weight: 500;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: #0077ed; } }
+  .btn:active { transform: scale(0.97); }
+  .link { display: inline-flex; align-items: center; gap: 5px; height: 48px; color: var(--blue-link); font-size: 17px; transition: opacity 160ms ease; }
+  .link:active { opacity: 0.6; }
+  .hero-figure { margin-top: 26px; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 353 / 400; background: var(--bg-2); }
+  .hero-figure .hero-link { display: block; height: 100%; cursor: pointer; }
+
+  /* ───────── 数据概览 ───────── */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .stat { background: var(--bg-2); border-radius: var(--r-md); padding: 20px 8px; text-align: center; }
+  .stat .v { font-size: 30px; line-height: 40px; font-weight: 600; }
+  .stat .v small { font-size: 15px; font-weight: 500; margin-left: 2px; }
+  .stat .k { margin-top: 6px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+
+  /* ───────── 分类筛选 ───────── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    height: 38px; padding: 0 16px; border-radius: 980px;
+    background: var(--bg-2); color: var(--ink); font-size: 14px; font-weight: 400;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+  .chip:active { transform: scale(0.97); }
+
+  /* ───────── 作品卡片 ───────── */
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+  .head .more { font-size: 15px; color: var(--blue-link); }
+  .head .count { font-size: 15px; color: var(--ink-2); }
+
+  .card {
+    display: block; width: 100%; text-align: left;
+    background: var(--bg-2); border-radius: var(--r-xl); overflow: hidden;
+    transition: transform 160ms var(--ease-out);
+  }
+  .card:active { transform: scale(0.985); }
+  .card .cover { aspect-ratio: 353 / 240; background: var(--ph); }
+  .card .body { padding: 20px; }
+  .card .cat { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .card .name { margin-top: 8px; font-size: 22px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  .card .desc { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+  .card .metric { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--blue); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid .card { border-radius: var(--r-md); }
+  .grid .card .cover { aspect-ratio: 170 / 110; }
+  .grid .card .body { padding: 12px; }
+  .grid .card .cat { font-size: 11px; }
+  .grid .card .name { margin-top: 5px; font-size: 15px; line-height: 21px; }
+  .grid .card .metric { margin-top: 5px; font-size: 12px; line-height: 16px; }
+
+  .ph { width: 100%; height: 100%; display: grid; place-items: center; background: var(--ph); color: var(--ink-3); font-size: 13px; }
+
+  /* ───────── 深色数据分析区 ───────── */
+  .dark { margin-top: 48px; padding: 48px var(--pad); background: #000; color: #f5f5f7; text-align: center; }
+  .dark .eyebrow { color: var(--ink-3); }
+  .dark h2 { margin-top: 14px; font-size: 34px; line-height: 42px; font-weight: 600; letter-spacing: -0.015em; }
+  .dark .sub { margin-top: 14px; color: #a1a1a6; }
+  .chart-card { margin-top: 24px; padding: 20px; border-radius: 24px; background: #1d1d1f; text-align: left; }
+  .chart-card .label { font-size: 13px; color: #a1a1a6; }
+  .chart-card .value { margin-top: 4px; font-size: 28px; line-height: 34px; font-weight: 600; }
+  .chart-card svg { display: block; width: 100%; height: auto; margin-top: 14px; }
+  .dark-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .dark-stats div { padding: 16px 8px; border-radius: 18px; background: #1d1d1f; }
+  .dark-stats .v { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .dark-stats .k { margin-top: 4px; font-size: 12px; line-height: 16px; color: #a1a1a6; }
+
+  /* ───────── 服务 ───────── */
+  .svc { display: grid; gap: 12px; margin-top: 16px; }
+  .svc-item { display: flex; gap: 16px; padding: 20px; background: var(--bg-2); border-radius: var(--r-lg); }
+  .svc-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; }
+  .svc-item h3 { font-size: 18px; line-height: 24px; font-weight: 600; }
+  .svc-item p { margin-top: 5px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+
+  /* ───────── 关于 ───────── */
+  .about-card { margin-top: 16px; padding: 22px; background: var(--bg-2); border-radius: var(--r-lg); }
+  .about-head { display: flex; align-items: center; gap: 14px; }
+  .avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; }
+  .about-head h3 { font-size: 19px; line-height: 25px; font-weight: 600; }
+  .about-head p { margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+  .about-card .bio { margin-top: 16px; font-size: 15px; line-height: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tags span { height: 30px; padding: 0 12px; border-radius: 980px; background: #fff; display: inline-flex; align-items: center; font-size: 13px; }
+
+  /* ───────── 联系 ───────── */
+  .contact { margin-top: 48px; padding: 56px var(--pad) 40px; background: var(--bg-2); text-align: center; }
+  .contact h2 { font-size: 34px; line-height: 42px; font-weight: 600; letter-spacing: -0.015em; }
+  .contact .sub { margin-top: 16px; }
+  .contact .btn { margin-top: 22px; height: 50px; padding: 0 30px; }
+  .contact .mail { display: block; margin-top: 16px; font-size: 15px; color: var(--blue-link); }
+  .contact .tel { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+  .contact .qrcode { display: block; margin: 24px auto 0; width: 180px; height: auto; padding: 14px; background: #fff; border: 1px solid #EAEAEA; border-radius: 16px; }
+
+  /* ───────── 页脚 ───────── */
+  footer { padding: 24px 20px 20px; background: var(--bg-2); border-top: 1px solid #D2D2D7; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer .links a { font-size: 13px; color: var(--ink-2); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+
+  /* ───────── 作品详情（推入式） ───────── */
+  .detail {
+    position: fixed; inset: 0; z-index: 50;
+    background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transform: translateX(100%); visibility: hidden;
+    transition: transform 320ms var(--ease-drawer), visibility 0s linear 320ms;
+  }
+  .detail.open { transform: none; visibility: visible; transition: transform 320ms var(--ease-drawer), visibility 0s; }
+  .detail-inner { max-width: 430px; margin: 0 auto; min-height: 100%; }
+  .detail-nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    height: calc(52px + var(--safe-top)); padding: var(--safe-top) 8px 0;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .detail-nav .t { font-size: 17px; font-weight: 600; }
+  .detail-cover { aspect-ratio: 393 / 300; background: var(--ph); }
+  .detail-body { padding: 28px var(--pad) 32px; display: grid; gap: 20px; }
+  .detail-body .cat { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .detail-body h1 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.015em; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .meta div { padding: 14px; border-radius: var(--r-sm); background: var(--bg-2); }
+  .meta .k { font-size: 12px; color: var(--ink-2); }
+  .meta .v { margin-top: 4px; font-size: 15px; font-weight: 600; }
+  .detail-body h2 { font-size: 20px; line-height: 26px; font-weight: 600; }
+  .detail-body .p { font-size: 16px; line-height: 26px; }
+  .plans { background: var(--bg-2); border-radius: var(--r-md); overflow: hidden; }
+  .plans li { display: flex; gap: 12px; padding: 16px 18px; list-style: none; }
+  .plans li + li { border-top: 1px solid var(--hairline); }
+  .plans .dot { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--blue); }
+  .plans h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+  .plans p { margin-top: 3px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+  .result { padding: 20px; border-radius: var(--r-lg); background: #000; color: #f5f5f7; }
+  .result .label { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+  .result .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .result .v { font-size: 22px; line-height: 28px; font-weight: 600; }
+  .result .k { margin-top: 4px; font-size: 12px; line-height: 16px; color: #a1a1a6; }
+  .detail-bar {
+    position: sticky; bottom: 0;
+    padding: 12px var(--pad) calc(10px + var(--safe-bottom));
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .detail-bar .btn { width: 100%; height: 50px; }
+
+  /* ───────── 滚动进场 ───────── */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .chip, .card, .link, .menu, .detail { transition: none; }
+    .btn:active, .chip:active, .card:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="#top">作品集</a>
+    <button class="icon-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 9h16M4 15h16" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="menu" id="menu">
+      <a href="index.html">主页</a>
+      <a href="#works">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="#contact">联系</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow">个人作品集 · 2026</p>
+      <h1>把想法做成<br>能用的产品</h1>
+      <div class="sub-tags">
+        <div class="tag"><span class="en">WEB</span><span class="zh">网页设计</span></div>
+        <div class="tag"><span class="en">OPS</span><span class="zh">电商运营方案</span></div>
+        <div class="tag"><span class="en">DATA</span><span class="zh">数据整理与分析</span></div>
+        <div class="tag"><span class="en">FDE</span><span class="zh">FDE流程设计</span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#works">查看作品</a>
+        <a class="link" href="#about">关于我
+          <svg width="9" height="14" viewBox="0 0 9 14" fill="none" aria-hidden="true">
+            <path d="M1.5 1.5L7 7L1.5 12.5" stroke="#0066CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-link" data-work="bike-market" role="button" aria-label="公路自行车市场分析详情">
+          <img src="assets/cover-bike-market.jpg" alt="公路自行车市场分析报告主视觉" width="1200" height="800">
+        </div>
+      </figure>
+    </section>
+
+    <!-- 数据概览 -->
+    <section class="block-tight reveal">
+      <h2 class="h2" style="text-align:center">做过的事，都有数字。</h2>
+      <div class="stats">
+        <div class="stat"><p class="v num">16<small>年</small></p><p class="k">电商全链路操盘</p></div>
+        <div class="stat"><p class="v num">7<small>亿</small></p><p class="k">品牌矩阵年 GMV</p></div>
+        <div class="stat"><p class="v num">460<small>万</small></p><p class="k">单场最高 GMV</p></div>
+      </div>
+    </section>
+
+    <!-- 分类筛选 -->
+    <section class="block reveal" id="filter">
+      <p class="eyebrow">作品分类</p>
+      <div class="chips" role="group" aria-label="按分类筛选作品">
+        <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" data-cat="运营与数据" aria-pressed="false">运营与数据</button>
+        <button class="chip" data-cat="设计作品" aria-pressed="false">设计作品</button>
+        <button class="chip" data-cat="FDE流程设计" aria-pressed="false">FDE流程设计</button>
+      </div>
+    </section>
+
+    <!-- 精选作品 -->
+    <section class="block reveal" id="featured">
+      <div class="head">
+        <h2 class="h2">精品作品</h2>
+      </div>
+      <div class="card" data-work="featured">
+        <div class="cover"><img src="assets/cover-nutrum-savills.jpg" alt="Nutrum × Savills 瑜伽季联名活动主视觉" width="1200" height="686"></div>
+        <div class="body">
+          <p class="cat">运营与数据 · 活动策划</p>
+          <p class="name">Nutrum × Savills 瑜伽季联名活动策划</p>
+          <p class="desc">世唯康 Nutrum 联名 Savills 瑜伽季，围绕 Estrolife 雌激素调节胶囊，做场景化女性健康营销与联名活动方案。</p>
+          <a class="metric" href="https://my.feishu.cn/wiki/F5CKwGx7jiOx9WkvRCBcwzpRnAf" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            查看完整方案 PDF
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 11L7 7L9.5 9.5L13.5 4.5" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 4.5H13.5V7.5" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多作品 -->
+    <section class="block reveal" id="works">
+      <div class="head">
+        <h2 class="h2">更多作品</h2>
+        <span class="count" id="count">9 个项目</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- 深色：数据分析 -->
+    <section class="dark reveal" id="data">
+      <p class="eyebrow">数据分析</p>
+      <h2>让数据自己说话。</h2>
+      <p class="sub">采集、整理、拆解、复盘，一条链路跑完。</p>
+      <div class="chart-card">
+        <p class="label">品牌矩阵经营规模</p>
+        <p class="value num">年 GMV 7 亿</p>
+        <svg viewBox="0 0 313 140" fill="none" role="img" aria-label="经营规模呈上升趋势的折线图">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0A84FF" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="#0A84FF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 118L52 98L104 104L156 72L208 78L260 40L313 22V140H0V118Z" fill="url(#lg)"/>
+          <path d="M0 118L52 98L104 104L156 72L208 78L260 40L313 22" stroke="#0A84FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="313" cy="22" r="9" fill="#0A84FF" fill-opacity="0.25"/>
+          <circle cx="313" cy="22" r="5" fill="#0A84FF"/>
+          <path d="M0 139.5H313" stroke="#3A3A3C"/>
+        </svg>
+      </div>
+      <div class="dark-stats">
+        <div><p class="v num">1400<small style="font-size:13px">万</small></p><p class="k">标杆店铺月 GMV</p></div>
+        <div><p class="v num">65%</p><p class="k">自然流量占比</p></div>
+        <div><p class="v num">-40%</p><p class="k">投流成本</p></div>
+      </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="block reveal" id="about">
+      <h2 class="h2">关于我</h2>
+      <div class="about-card">
+        <div class="about-head">
+          <div class="avatar">
+            <img src="assets/avatar.jpg" alt="储涛涛头像" width="56" height="56">
+          </div>
+          <div>
+            <h3>储涛涛</h3>
+            <p>运营 · 设计 · FDE</p>
+          </div>
+        </div>
+        <p class="bio">16 年电商全链路操盘，专注二手奢侈品与服饰品类，擅长从 0 到 1 搭建品牌直播矩阵与达人合作体系。既能做界面与原型，也能跑活动、看数据，把经验沉淀成可复制的结果。</p>
+        <div class="tags">
+          <span>直播运营</span><span>品牌矩阵</span><span>达人合作</span><span>FineBI</span>
+          <span>人群画像</span><span>MasterGo</span><span>Sketch</span><span>剪映</span>
+          <span>AI</span><span>AI FDE</span><span>AI 新媒体</span><span>FDE 设计</span>
+          <span>电商设计</span><span>新媒体运营</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact reveal" id="contact">
+      <h2>有想法？<br>聊聊看。</h2>
+      <p class="sub">可交流网页设计、电商运营与数据分析合作。</p>
+      <a class="btn" href="mailto:daimon726@qq.com">写邮件聊聊</a>
+      <a class="mail" href="mailto:daimon726@qq.com">daimon726@qq.com</a>
+      <span class="tel">139-1804-7833 · 上海嘉定江桥</span>
+      <img class="qrcode" src="assets/qrcode.jpg" alt="扫码添加微信好友二维码" width="180">
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="#contact">联系</a>
+    </div>
+    <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
+  </footer>
+</div>
+
+<!-- 作品详情 -->
+<aside class="detail" id="detail" aria-hidden="true">
+  <div class="detail-inner">
+    <div class="detail-nav">
+      <button class="icon-btn" id="backBtn" aria-label="返回">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 5L8 12L15 19" stroke="#0071E3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span class="t">作品详情</span>
+      <button class="icon-btn" id="shareBtn" aria-label="分享">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 16V5" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7.5 9.5L12 5L16.5 9.5" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 13V18H18V13" stroke="#0071E3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="detail-cover" id="dCover"></div>
+    <div class="detail-body">
+      <p class="cat" id="dCat"></p>
+      <h1 id="dTitle"></h1>
+      <div class="meta" id="dMeta"></div>
+      <h2>背景</h2>
+      <p class="p" id="dBg"></p>
+      <h2>我做了什么</h2>
+      <ul class="plans" id="dPlans"></ul>
+      <div class="result">
+        <p class="label">结果</p>
+        <div class="row" id="dResult"></div>
+      </div>
+    </div>
+    <div class="detail-bar">
+      <a class="btn" id="dCta" href="mailto:daimon726@qq.com">想做一个类似的？聊聊</a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const WORKS = [
+    {
+      id: "prototype", cat: "FDE流程设计", name: "融资智能助手", metric: "七步闭环流程",
+      link: "http://www.chaos726.cn/demo.html",
+      img: "assets/cover-web.jpg", alt: "融资助手紫靛蓝科技流程链路主视觉",
+      role: "原型设计", period: "2 周", tools: "HTML 原型",
+      bg: "助贷助手中台需要先把业务流程跑通，再进入开发落地，先用可点击原型验证路径。",
+      plans: [
+        ["流程梳理", "按七步闭环拆解从需求录入到方案匹配的完整路径。"],
+        ["页面跳转", "设计各状态页面与之间的跳转关系，形成可走通的演示。"],
+        ["交互演示", "输出可点击原型，用于内部评审与需求对齐。"]
+      ],
+      results: [["7 步", "业务闭环"], ["1 套", "可演示原型"], ["", ""]]
+    },
+    {
+      id: "orchard", cat: "设计作品", name: "果园老农 VI", metric: "品牌视觉识别系统",
+      link: "https://my.feishu.cn/wiki/NzFDwinvaiXgZ9kJyuVcXPqAnyh",
+      img: "assets/cover-orchard.jpg", alt: "果园老农品牌VI主视觉",
+      role: "VI 设计", period: "2016", tools: "AI / 品牌规范",
+      bg: "为果园老农品牌搭建完整视觉识别系统，围绕自然田园定位梳理 logo、色彩、字体与物料规范。",
+      plans: [
+        ["品牌标志", "提炼植物与果实图形，形成品牌主标识。"],
+        ["色彩规范", "定调橄榄绿系品牌色，规范辅助色与应用场景。"],
+        ["物料应用", "输出名片、信纸等品牌物料与 VI 应用规范。"]
+      ],
+      results: [["VI", "视觉系统"], ["59 页", "规范手册"], ["", ""]]
+    },
+    {
+      id: "nutrum-vi", cat: "设计作品", name: "Nutrum 品牌 VI", metric: "健康品牌视觉规范",
+      link: "https://my.feishu.cn/wiki/I96awpjCSiF8gJknSXscqx9dnTe",
+      img: "assets/cover-nutrumvi.jpg", alt: "Nutrum 品牌VI主视觉",
+      role: "VI 设计", period: "2023", tools: "AI / 品牌规范",
+      bg: "为 Nutrum 健康品牌梳理品牌策略与视觉规范，统一 logo、色彩、卡片与应用物料，传递自然健康的品牌调性。",
+      plans: [
+        ["品牌策略", "明确品牌定位与核心主张，形成 Brand Strategy 框架。"],
+        ["视觉规范", "定义品牌色、字体、图形与卡片版式规范。"],
+        ["物料应用", "输出品牌手册与落地应用物料。"]
+      ],
+      results: [["VI", "品牌规范"], ["52 页", "策略手册"], ["", ""]]
+    },
+    {
+      id: "duoling", cat: "设计作品", name: "多灵社区警云系统", metric: "IoT 社区管理后台",
+      link: "https://www.zcool.com.cn/work/ZMjc1OTcwMDg=.html",
+      img: "assets/cover-duoling.jpg", alt: "多灵社区警云系统后台主视觉",
+      role: "UI 设计", period: "2017", tools: "GUI / 后台界面 / IoT",
+      bg: "面向多灵（Dorlink）智能门锁与智能家居场景，设计社区警云管理后台，把门锁、设备与住户信息统一到一套 IoT 管理系统中。",
+      plans: [
+        ["后台架构", "梳理用户、设备、住户与告警等模块，搭建后台信息结构与导航。"],
+        ["界面设计", "设计紫蓝风格管理界面，含设备列表、社区地图与数据看板。"],
+        ["门锁联动", "围绕 IoT 智能门锁与智能家居设备，做状态展示与联动管控。"]
+      ],
+      results: [["IoT", "社区系统"], ["GUI", "后台界面"], ["", ""]]
+    },
+    {
+      id: "lock-app", cat: "设计作品", name: "智能门锁智能家居 APP", metric: "IoT 门锁 · 智能家居操控",
+      link: "https://www.zcool.com.cn/work/ZMjc1OTQ3MDQ=.html",
+      img: "assets/cover-lock-app.jpg", alt: "智能门锁智能家居手机 APP 界面主视觉",
+      role: "UI 设计", period: "2016", tools: "GUI / 移动端 / IoT",
+      bg: "面向 IoT 智能门锁与智能家居场景，设计手机端操控 APP，把门锁开锁、设备状态与家居管控集成到一套移动端界面中。",
+      plans: [
+        ["移动端架构", "梳理门锁、设备与家居管控模块，搭建 APP 信息结构与页面流转。"],
+        ["界面设计", "设计手机端门锁产品与设备操控界面，含产品展示与快捷操作。"],
+        ["IoT 联动", "围绕智能门锁与智能家居设备，做状态展示与远程操控联动。"]
+      ],
+      results: [["IoT", "门锁 APP"], ["GUI", "移动端界面"], ["", ""]]
+    },
+    {
+      id: "brochure", cat: "设计作品", name: "IoT 企业画册设计", metric: "书籍 / 画册 · 产品手册",
+      link: "https://www.zcool.com.cn/work/ZMjc2NDM2OTY=.html",
+      img: "assets/cover-brochure.jpg", alt: "物联网企业画册设计跨页主视觉",
+      role: "画册设计", period: "2015", tools: "平面 / 画册 / 产品手册",
+      bg: "为 IoT 智能门锁与智能家居企业设计产品画册，围绕品牌形象、产品系列与企业实力，梳理跨页版式与图文排布，形成对外可使用的企业宣传手册。",
+      plans: [
+        ["画册架构", "梳理品牌介绍、产品系列与企业实力等板块，搭建画册信息结构与跨页节奏。"],
+        ["版式排版", "统一封面、内页与产品展示版式，配合门锁产品图形成清晰的图文层级。"],
+        ["物料落地", "输出企业画册与产品手册，支撑对外品牌展示与渠道宣传。"]
+      ],
+      results: [["画册", "企业手册"], ["平面", "产品排版"], ["", ""]]
+    },
+    {
+      id: "keyway", cat: "设计作品", name: "Website.Keyway 企业官网", metric: "企业官网 · 网页设计",
+      link: "https://www.zcool.com.cn/work/ZMjI1OTY3NTI=.html",
+      img: "assets/cover-keyway.jpg", alt: "Keyway 企业官网页面主视觉",
+      role: "网页设计", period: "2017", tools: "GUI / 企业官网 / Web",
+      bg: "为 Keyway 企业设计官网页面，围绕品牌介绍与产品信息梳理版式与页面结构，形成对外展示的企业官网。",
+      plans: [
+        ["官网架构", "梳理品牌介绍、产品与联系方式等板块，搭建官网信息结构。"],
+        ["页面版式", "设计官网各页面版式与图文排布，统一视觉风格。"],
+        ["视觉落地", "输出可上线的企业官网页面，支撑品牌对外展示。"]
+      ],
+      results: [["官网", "企业页面"], ["Web", "版式设计"], ["", ""]]
+    },
+    {
+      id: "sale-315", cat: "设计作品", name: "3.15~3.18 天猫活动页", metric: "电商活动 · 门锁五金",
+      link: "https://www.zcool.com.cn/work/ZMTU0NDA3NjQ=.html",
+      img: "assets/cover-315-sale.jpg", alt: "天猫 3.15 门锁五金活动页产品矩阵",
+      role: "电商设计", period: "2016", tools: "GUI / 电商活动 / 门锁五金",
+      bg: "围绕多灵天猫 3.15~3.18 活动设计活动页面，按门锁、五金等品类组织产品矩阵与促销信息，配合价格卡片与活动氛围。",
+      plans: [
+        ["活动框架", "梳理活动主题、产品品类与促销信息，搭建活动页信息结构。"],
+        ["产品矩阵", "按门锁、五金等品类排布产品卡片，配合价格与购买入口。"],
+        ["氛围视觉", "统一活动页配色与版式，突出促销氛围与主推产品。"]
+      ],
+      results: [["电商", "活动页面"], ["门锁", "五金矩阵"], ["", ""]]
+    },
+    {
+      id: "lock-detail", cat: "设计作品", name: "指纹锁天猫详情页", metric: "电商详情页 · 智能门锁",
+      link: "https://www.zcool.com.cn/work/ZMTQ5MDIyNzI=.html",
+      img: "assets/cover-lock-detail.jpg", alt: "指纹锁天猫详情页功能卖点版式",
+      role: "电商设计", period: "—", tools: "GUI / 详情页 / 智能门锁",
+      bg: "为智能门锁天猫详情页设计产品卖点版式，围绕指纹、密码、钥匙开锁等功能与半导体读头卖点，分板块展示产品信息。",
+      plans: [
+        ["卖点梳理", "提炼指纹管理、虚位密码、钥匙开锁等功能卖点。"],
+        ["版式排版", "按功能板块排布产品图与文案，形成清晰的详情页层级。"],
+        ["详情落地", "输出可上线的门锁详情页，支撑产品转化。"]
+      ],
+      results: [["详情页", "智能门锁"], ["卖点", "分板块展示"], ["", ""]]
+    },
+    {
+      id: "lock-home", cat: "设计作品", name: "天猫门锁五金首页", metric: "电商首页 · 门锁五金",
+      link: "https://www.zcool.com.cn/work/ZNzEyMzA2MA==.html",
+      img: "assets/cover-lock-home.jpg", alt: "天猫门锁五金店铺首页产品矩阵",
+      role: "电商设计", period: "—", tools: "GUI / 电商首页 / 门锁五金",
+      bg: "为天猫门锁五金店铺设计首页，按地漏、拉手、铰链等品类组织产品矩阵与价格信息，形成完整的店铺首页。",
+      plans: [
+        ["首页架构", "梳理品类板块、主推产品与价格信息，搭建首页信息结构。"],
+        ["品类排布", "按地漏、拉手、五金等品类组织产品卡片矩阵。"],
+        ["视觉统一", "统一首页版式与配色，突出主推与特价产品。"]
+      ],
+      results: [["电商", "店铺首页"], ["五金", "品类矩阵"], ["", ""]]
+    },
+    {
+      id: "indoochina", cat: "设计作品", name: "indoochina 企业官网", metric: "企业官网 · 网页设计",
+      link: "https://www.zcool.com.cn/work/ZMTY2NTI4.html",
+      img: "assets/cover-indoochina.jpg", alt: "indoochina 企业官网首屏主视觉",
+      role: "网页设计", period: "—", tools: "GUI / 企业官网 / Web",
+      bg: "为 indoochina 设计企业官网首页，围绕教育信息化服务定位，梳理导航、主视觉与产品展示板块，形成企业官网首屏。",
+      plans: [
+        ["官网架构", "梳理关于盈动、教育服务、产品与客服等导航板块。"],
+        ["首屏设计", "设计官网首屏主视觉与平板产品展示版式。"],
+        ["视觉落地", "输出企业官网页面，支撑品牌对外展示。"]
+      ],
+      results: [["官网", "企业页面"], ["Web", "首屏设计"], ["", ""]]
+    },
+    {
+      id: "shop-promo", cat: "设计作品", name: "店铺活动首页设计", metric: "电商首页 · 活动视觉",
+      link: "https://www.zcool.com.cn/work/ZMjc2OTEwMTI=.html",
+      img: "assets/cover-shop-promo.jpg", alt: "指纹锁店铺活动首页多卡片促销矩阵",
+      role: "电商设计", period: "—", tools: "GUI / 电商首页 / 活动视觉",
+      bg: "为电子锁、指纹锁店铺设计活动首页，按晾衣架、门锁、五金等品类组织多卡片促销矩阵，配合赠品与购买入口。",
+      plans: [
+        ["活动框架", "梳理主推产品、赠品与品类板块，搭建活动首页结构。"],
+        ["卡片矩阵", "按品类组织产品卡片，配合价格、赠品与购买入口。"],
+        ["氛围视觉", "统一活动配色与卡片版式，突出促销主推。"]
+      ],
+      results: [["电商", "活动首页"], ["多品类", "促销矩阵"], ["", ""]]
+    },
+    {
+      id: "eshop-style", cat: "设计作品", name: "电商主页风格设计", metric: "电商主页 · 门锁产品",
+      link: "https://www.zcool.com.cn/work/ZMjc2ODg4NDA=.html",
+      img: "assets/cover-eshop-style.jpg", alt: "指纹锁系列电商主页产品陈列",
+      role: "电商设计", period: "—", tools: "GUI / 电商主页 / 门锁产品",
+      bg: "设计指纹锁电商主页风格，按指纹锁系列组织产品陈列与型号卖点，配合领券信息与购买按钮，形成完整的产品主页。",
+      plans: [
+        ["主页架构", "梳理指纹锁系列、型号卖点与促销信息，搭建主页结构。"],
+        ["产品陈列", "按系列排布门锁型号卡片，配合型号名称与功能标签。"],
+        ["风格统一", "统一深色主页风格与卡片版式，突出主推型号。"]
+      ],
+      results: [["电商", "产品主页"], ["指纹锁", "系列陈列"], ["", ""]]
+    },
+    {
+      id: "amandax-data", cat: "运营与数据", name: "AMANDAX 数据分析", metric: "淘宝店经营数据复盘",
+      link: "https://my.feishu.cn/wiki/JcHJwkBjiiCRYckRdIacE68Qnsf",
+      img: "assets/cover-amandax-data.jpg", alt: "女装品牌淘宝店数据看板主视觉",
+      role: "数据分析", period: "2024 上半年", tools: "生意参谋 / GMV / 产品 TOP",
+      bg: "基于生意参谋对 AmandaX 淘宝店做经营数据复盘，从 GMV 走势、产品销售与退款等维度拆解，定位经营波动与货品结构问题。",
+      plans: [
+        ["GMV 拆解", "对比月度 GMV 与同比变化，量化经营规模与波动幅度。"],
+        ["产品维度", "梳理销售额、支付件数与退款金额 TOP 产品榜单。"],
+        ["问题定位", "结合品类与退款结构，定位货品与转化薄弱环节。"]
+      ],
+      results: [["5411 万", "23 年 6 月 GMV"], ["6.5%", "同比下滑"], ["TOP", "产品榜单"]]
+    },
+    {
+      id: "winspace", cat: "运营与数据", name: "WINSPACE 抖音运营方案", metric: "自行车品牌抖音电商",
+      link: "https://my.feishu.cn/wiki/PtvRwvjExifP71kTYeYc8EMAnmc",
+      img: "assets/cover-winspace.jpg", alt: "自行车品牌抖音运营方案主视觉",
+      role: "运营方案", period: "2025", tools: "抖音 / 客户画像 / 话术",
+      bg: "为银贝斯自行车品牌制定抖音电商运营方案，围绕目标客户画像、推荐车型与话术体系，简化决策链路、提升下单转化。",
+      plans: [
+        ["客户画像", "按年龄、性别、体重、骑行程度与偏好搭建推荐画像。"],
+        ["车型推荐", "对应画像匹配推荐车型与推荐理由话术。"],
+        ["转化链路", "简化购物流程，降低用户下单阻力。"]
+      ],
+      results: [["抖音", "电商运营"], ["画像", "推荐话术库"], ["", ""]]
+    },
+    {
+      id: "pr-live", cat: "运营与数据", name: "Paris-Roubaix 直播策划案", metric: "赛事直播 · 公路车拆解",
+      link: "https://my.feishu.cn/wiki/X7h2w7629ir5qfkIutqcFr27nkg",
+      img: "assets/cover-pr-live.jpg", alt: "自行车赛事直播策划案主视觉",
+      role: "直播策划", period: "2025", tools: "抖音直播 / 赛事 / 产品拆解",
+      bg: "围绕 Paris-Roubaix 赛事，策划 Winspace 官方账号抖音直播，借车队与赛事曝光推广 C5 公路车，现场拆解技术细节并促进互动转化。",
+      plans: [
+        ["直播定位", "明确品牌形象、车队风采与赛事推广目标。"],
+        ["内容设计", "围绕 C5 公路车轻量化、刚性、舒适性与空气动力学做拆解讲解。"],
+        ["互动转化", "安排答疑与粉丝互动，提升品牌忠诚度与新品关注。"]
+      ],
+      results: [["赛事", "直播策划"], ["C5", "公路车拆解"], ["抖音", "官方账号"]]
+    },
+    {
+      id: "bike-market", cat: "运营与数据", name: "公路自行车市场分析", metric: "天猫 TOP 品牌与趋势",
+      link: "https://my.feishu.cn/wiki/KrE6wP4Lcioc2kkEJXNchg0nnch?from=from_copylink",
+      img: "assets/cover-bike-market.jpg", alt: "公路自行车市场分析报告主视觉",
+      role: "市场调研", period: "2021–2023", tools: "行业报告 / 品牌排名 / 销售额",
+      bg: "梳理公路自行车在天猫的 TOP 品牌销售额占比与排名变化，跟踪近三年品牌格局与趋势，为选品与品牌判断提供依据。",
+      plans: [
+        ["品牌格局", "统计 TOP10 品牌销售额占比与名次。"],
+        ["趋势跟踪", "对比年度排名升降，识别上升与下滑品牌。"],
+        ["结论输出", "形成市场格局判断，支撑品类与合作决策。"]
+      ],
+      results: [["三年", "品牌排名"], ["TOP10", "品牌榜单"], ["趋势", "市场洞察"]]
+    },
+    {
+      id: "glasses", cat: "运营与数据", name: "骑行眼镜行业分析报告", metric: "运动眼镜品牌对比",
+      link: "https://uvldut0hio.feishu.cn/wiki/LA3Tw8Ci4i1rEAkxtQxcgFR3n3b?from=from_copylink",
+      img: "assets/cover-glasses.jpg", alt: "骑行运动眼镜行业分析主视觉",
+      role: "行业分析", period: "持续", tools: "品牌对比 / 镜片技术 / 价格策略",
+      bg: "分析运动与骑行眼镜赛道，对比 Oakley、Nike 等品牌的产品线、镜片技术、价格策略与渠道，梳理品牌定位与竞争格局。",
+      plans: [
+        ["品牌拆解", "梳理各品牌产品线与覆盖运动场景。"],
+        ["技术对比", "对比镜片光学技术、防护与舒适性卖点。"],
+        ["渠道定位", "结合价格带与销售渠道判断品牌定位。"]
+      ],
+      results: [["运动眼镜", "品牌对比"], ["镜片", "技术卖点"], ["", ""]]
+    },
+    {
+      id: "lama", cat: "运营与数据", name: "辣妈学院综艺植入项目", metric: "明星综艺合作 · 产品植入",
+      link: "https://my.feishu.cn/wiki/G2ROwBTgOiWK7AkhRxwcNE9Rnuw?from=from_copylink",
+      img: "assets/cover-lama.jpg", alt: "综艺明星合作植入主视觉",
+      role: "综艺合作", period: "2021", tools: "综艺植入 / 明星合作 / 产品推荐",
+      bg: "把零限提臀裤植入《辣妈学院》综艺节目进行场景化推荐，联动明星嘉宾与主持人完成产品露出与种草，放大品牌在女性消费人群中的认知。",
+      plans: [
+        ["项目植入", "将零限提臀裤融入综艺环节，设计自然的产品推荐场景。"],
+        ["明星合作", "合作明星熊黛林参与出镜推荐，主持人李维嘉、杨乐乐带动现场互动。"],
+        ["内容种草", "围绕塑形功能做现场演示与口碑推荐，强化产品卖点。"]
+      ],
+      results: [["综艺", "辣妈学院"], ["熊黛林", "合作明星"], ["李维嘉 · 杨乐乐", "主持人"]]
+    },
+    {
+      id: "nutrum-promo", cat: "运营与数据", name: "NUTRUM 线上品牌推广计划", metric: "线上品牌营销推广",
+      link: "https://my.feishu.cn/wiki/GkyPwGaanixj3ykhuNIcR7YWn3g",
+      img: "assets/cover-nutrum-promo.jpg", alt: "健康品牌线上推广主视觉",
+      role: "品牌推广", period: "2023", tools: "社媒内容 / 品牌传播 / 线上投放",
+      bg: "围绕 Nutrum 健康品牌制定线上品牌推广计划，通过社媒内容与线上传播把品牌主张与产品卖点传递给目标女性消费人群。",
+      plans: [
+        ["品牌定位", "梳理线上品牌主张与核心传播卖点。"],
+        ["内容传播", "规划社媒内容矩阵与推广节奏。"],
+        ["线上投放", "结合渠道与投放放大品牌曝光与种草。"]
+      ],
+      results: [["线上", "品牌推广"], ["社媒", "内容矩阵"], ["", ""]]
+    },
+    {
+      id: "zhaoshang", cat: "运营与数据", name: "智能门锁招商会方案", metric: "招商套餐 · 渠道支持",
+      link: "https://uvldut0hio.feishu.cn/wiki/JxgOwXhGHiJoCxk5JSrc1LUDnec?from=from_copylink",
+      img: "assets/cover-zhaoshang.jpg", alt: "智能门锁招商方案主视觉",
+      role: "招商方案", period: "2017", tools: "招商套餐 / 物料支持 / 广告补贴",
+      bg: "面向渠道加盟商整理智能门锁招商方案，按档位设计套餐组合，并配套物料、广告补贴、开业活动与培训支持。",
+      plans: [
+        ["套餐设计", "按档位组合单机锁、联网锁与智能家居套餐。"],
+        ["渠道支持", "规划物料、锁架、广告补贴与开业活动支持。"],
+        ["培训扶持", "提供营销人员培训与促销活动方案支持。"]
+      ],
+      results: [["招商", "套餐方案"], ["渠道", "扶持政策"], ["", ""]]
+    },
+    {
+      id: "huawei-lock", cat: "运营与数据", name: "华为合作 NB-IoT 智能门锁", metric: "多灵 × 华为云平台合作",
+      link: "https://uvldut0hio.feishu.cn/wiki/YAhPw2MhMikp9RkAEL9cqHn9n53?from=from_copylink",
+      img: "assets/cover-huawei-lock.jpg", alt: "NB-IoT 智能门锁云端合作主视觉",
+      role: "合作方案", period: "2017", tools: "NB-IoT / 华为云 / 门锁 APP",
+      bg: "多灵联合华为云平台打造 NB-IoT 智能门锁，门锁通过 APP 与云端联动，实现生物识别开锁、家人回家通知与配网效率提升，并参与行业标准共建。",
+      plans: [
+        ["方案架构", "打通华为云平台、门锁控制 APP 与硬件门锁的联动。"],
+        ["产品价值", "围绕安全、便利、效率与成本梳理卖点。"],
+        ["合作共建", "参与 NB-IoT 智能门锁行业标准与展会推广。"]
+      ],
+      results: [["NB-IoT", "智能门锁"], ["华为云", "平台合作"], ["开发者大赛", "三等奖"]]
+    },
+    {
+      id: "daren", cat: "运营与数据", name: "抖音运动网红资料库", metric: "骑行垂类达人合作清单",
+      link: "https://my.feishu.cn/wiki/CX8Cw3MAjigRdJkfrq1cvqp8ndh?from=from_copylink",
+      img: "assets/cover-daren-real.jpg", alt: "抖音运动网红达人资料库封面",
+      role: "达人资料库", period: "2025", tools: "抖音 / 运动骑行达人 / 合作洽谈",
+      bg: "梳理抖音运动骑行垂类网红达人清单，记录达人昵称、联系方式、合作车型与合作条件，支撑品牌赞助与带货合作洽谈。",
+      plans: [
+        ["达人盘点", "收集运动骑行类达人昵称、账号与联系方式。"],
+        ["合作建档", "记录赞助车型、合作年限与视频发布条数等条件。"],
+        ["对接跟进", "按地区与带货意愿分层，支撑后续合作洽谈。"]
+      ],
+      results: [["运动骑行", "达人清单"], ["赞助车型", "C5 整车"], ["合作", "一年期"]]
+    },
+    {
+      id: "ins-daren", cat: "运营与数据", name: "INS 网红资料库", metric: "Instagram 骑行达人合作清单",
+      link: "https://my.feishu.cn/wiki/ZDSSwAROXiyMfdkySu5cwgzAnOg?from=from_copylink",
+      img: "assets/cover-ins-daren.jpg", alt: "Instagram 骑行达人资料库封面",
+      role: "达人资料库", period: "2025", tools: "Instagram / 运动骑行达人 / 合作洽谈",
+      bg: "梳理 Instagram 运动骑行垂类网红达人清单，记录达人账号、联系方式、合作车型与合作条件，支撑品牌海外社媒赞助与带货合作洽谈。",
+      plans: [
+        ["达人盘点", "收集 Instagram 运动骑行类达人账号与联系方式。"],
+        ["合作建档", "记录赞助车型、合作形式与内容发布要求等条件。"],
+        ["对接跟进", "按粉丝量与带货意愿分层，支撑后续合作洽谈。"]
+      ],
+      results: [["海外社媒", "达人清单"], ["Instagram", "平台"], ["合作", "洽谈跟进"]]
+    },
+    {
+      id: "homkit", cat: "设计作品", name: "HOMKIT 指纹锁", metric: "HomeKit · MFi 认证",
+      link: "https://my.feishu.cn/wiki/StmjwRJ5UiwFA4kc3fxcdFzWnTX?from=from_copylink",
+      img: "assets/cover-homkit-real.jpg", alt: "多灵灵犀系列 P8 智能门锁 HomeKit 认证产品图",
+      role: "产品设计", period: "2017–2018", tools: "产品 / 包装 / 宣发设计",
+      bg: "多灵灵犀系列 P8 智能门锁，从产品立项一直跟到上线，覆盖外观结构、交互体验到包装与宣发物料设计；产品通过苹果 HomeKit / MFi 认证。",
+      plans: [
+        ["立项到上线", "参与产品从需求立项、方案设计到量产上线的完整流程。"],
+        ["外观与体验", "设计门锁机身、指纹与密码面板，以及开合交互体验。"],
+        ["包装与宣发", "输出产品包装、宣传物料与推广视觉。"]
+      ],
+      results: [["HomeKit", "MFi 认证"], ["P8", "灵犀系列"], ["", ""]]
+    }
+  ];
+
+  const FEATURED = {
+    id: "featured", cat: "运营与数据 · 活动策划", name: "Nutrum × Savills 瑜伽季联名活动策划",
+    link: "https://my.feishu.cn/wiki/F5CKwGx7jiOx9WkvRCBcwzpRnAf",
+    img: "assets/cover-nutrum-savills.jpg", alt: "Nutrum × Savills 瑜伽季联名活动主视觉",
+    role: "活动策划", period: "2023", tools: "品牌联名 / 场景营销 / 方案策划",
+    bg: "保健品品牌 Nutrum（世唯康）联名 Savills 打造瑜伽季活动，把女性健康产品放进疗愈生活场景，完成从联名主张到活动落地的整套方案。",
+    plans: [
+      ["联名定位", "明确 Nutrum × Savills 双品牌联名主张与瑜伽季主题。"],
+      ["活动场景", "围绕瑜伽、放松与女性健康，设计线下活动与体验环节。"],
+      ["产品植入", "主推 Estrolife 雌激素调节胶囊，结合成分做场景化科普。"]
+    ],
+    results: [["双品牌", "联名合作"], ["瑜伽季", "活动主题"], ["Estrolife", "主推单品"]]
+  };
+
+  // 全部视图排序：果园老农 VI、Nutrum 品牌 VI 保留原位，其余设计作品排到末尾
+  const _workOrder = ["prototype","orchard","nutrum-vi","amandax-data","winspace","pr-live","bike-market","glasses","lama","nutrum-promo","zhaoshang","huawei-lock","daren","ins-daren","duoling","lock-app","brochure","keyway","sale-315","lock-detail","lock-home","indoochina","shop-promo","eshop-style","homkit"];
+  WORKS.sort((a, b) => _workOrder.indexOf(a.id) - _workOrder.indexOf(b.id));
+
+  const ALL = [FEATURED, ...WORKS];
+  const grid = document.getElementById("grid");
+  const countEl = document.getElementById("count");
+  const featuredSection = document.getElementById("featured");
+  let currentCat = "all";
+
+  function coverHTML(w) {
+    const fit = w.fit === "contain" ? ' style="object-fit:contain"' : "";
+    return w.img
+      ? `<img src="${w.img}" alt="${w.alt || ""}" width="1200" height="686"${fit}>`
+      : `<div class="ph">封面图</div>`;
+  }
+
+  function renderGrid() {
+    const isAll = currentCat === "all";
+    const list = isAll ? WORKS : ALL.filter(w => w.cat.startsWith(currentCat));
+    grid.innerHTML = list.map(w => `
+      <div class="card" data-work="${w.id}">
+        <div class="cover">${coverHTML(w)}</div>
+        <div class="body">
+          <p class="cat">${w.cat}</p>
+          <p class="name">${w.name}</p>
+          ${w.metric
+            ? `<span class="metric">${w.metric}</span>`
+            : w.link
+              ? `<a class="metric" href="${w.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">查看完整方案 PDF</a>`
+              : ""}
+        </div>
+      </div>`).join("");
+    countEl.textContent = list.length + " 个项目";
+    featuredSection.hidden = !isAll;
+  }
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      currentCat = chip.dataset.cat;
+      document.querySelectorAll(".chip").forEach(c =>
+        c.setAttribute("aria-pressed", String(c === chip)));
+      renderGrid();
+    });
+  });
+
+  // 菜单
+  const menuBtn = document.getElementById("menuBtn");
+  const menu = document.getElementById("menu");
+  menuBtn.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+      menu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // 详情
+  const detail = document.getElementById("detail");
+  const byId = Object.fromEntries(ALL.map(w => [w.id, w]));
+
+  function openDetail(id) {
+    const w = byId[id];
+    if (!w) return;
+    document.getElementById("dCover").innerHTML = coverHTML(w);
+    document.getElementById("dCat").textContent = w.cat;
+    document.getElementById("dTitle").textContent = w.name;
+    document.getElementById("dMeta").innerHTML =
+      `<div><p class="k">角色</p><p class="v">${w.role}</p></div>
+       <div><p class="k">周期</p><p class="v">${w.period}</p></div>
+       <div><p class="k">工具</p><p class="v">${w.tools}</p></div>`;
+    document.getElementById("dBg").textContent = w.bg;
+    document.getElementById("dPlans").innerHTML = w.plans.map(p =>
+      `<li><span class="dot"></span><div><h3>${p[0]}</h3><p>${p[1]}</p></div></li>`).join("");
+    document.getElementById("dResult").innerHTML = w.results.map(r =>
+      `<div><p class="v num">${r[0]}</p><p class="k">${r[1]}</p></div>`).join("");
+    const cta = document.getElementById("dCta");
+    if (w.link) {
+      cta.href = w.link;
+      cta.target = "_blank";
+      cta.rel = "noopener";
+      cta.textContent = "查看完整方案";
+    } else {
+      cta.href = "mailto:daimon726@qq.com";
+      cta.removeAttribute("target");
+      cta.removeAttribute("rel");
+      cta.textContent = "想做一个类似的？聊聊";
+    }
+    detail.scrollTop = 0;
+    detail.classList.add("open");
+    detail.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    history.pushState({ work: id }, "");
+  }
+
+  function closeDetail() {
+    detail.classList.remove("open");
+    detail.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+  }
+
+  document.addEventListener("click", e => {
+    const card = e.target.closest("[data-work]");
+    if (card) openDetail(card.dataset.work);
+  });
+  document.getElementById("backBtn").addEventListener("click", () => {
+    if (history.state && history.state.work) history.back();
+    else closeDetail();
+  });
+  window.addEventListener("popstate", () => {
+    if (detail.classList.contains("open")) closeDetail();
+  });
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const data = { title: document.title, url: location.href };
+    if (navigator.share) { try { await navigator.share(data); } catch (_) {} }
+    else if (navigator.clipboard) { try { await navigator.clipboard.writeText(location.href); } catch (_) {} }
+  });
+
+  // 滚动进场
+  if ("IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+
+  renderGrid();
+</script>
+</body>
+</html>

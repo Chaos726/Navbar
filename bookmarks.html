@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>导航</title>
+<style>
+  :root {
+    --ink: #1D1D1F; --sub: #6E6E73; --mute: #86868B; --line: #E8E8ED;
+    --bg2: #F5F5F7; --blue: #0071E3; --link: #0066CC;
+    --r-lg: 26px; --r-md: 24px; --r-sm: 18px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+            "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: #FFFFFF; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  .page { width: 100%; max-width: 430px; min-height: 100vh; margin: 0 auto; background: #FFFFFF; position: relative; }
+
+  /* 导航头部 */
+  .nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 12px 0 20px; background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.06); }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .pc-switch { height: 32px; padding: 0 13px; display: inline-grid; place-items: center; border-radius: 980px; background: var(--bg2); color: var(--sub); font-size: 13px; font-weight: 500; text-decoration: none; }
+  .pc-switch:active { background: rgba(0,0,0,.06); }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; padding: 0; color: var(--ink); cursor: pointer; border-radius: 22px; transition: background-color .16s ease-out; }
+  .icon-btn:active { background: rgba(0,0,0,.06); }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .menu { position: absolute; top: 56px; right: 12px; z-index: 30; min-width: 180px; padding: 8px; border-radius: 18px; background: rgba(250,250,252,.9); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); box-shadow: 0 12px 32px rgba(0,0,0,.14); opacity: 0; transform: scale(.92); transform-origin: top right; pointer-events: none; transition: opacity .18s ease-out, transform .2s var(--ease); }
+  .menu.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .menu a { display: block; padding: 11px 14px; border-radius: 12px; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .menu a:active { background: rgba(0,0,0,.06); }
+
+  /* 顶部 intro */
+  .intro { padding: 16px 20px 8px; }
+  .intro h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+  .intro p { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: var(--sub); }
+  .search { margin-top: 18px; display: flex; align-items: center; gap: 8px; }
+  .search input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg2); font-family: inherit; font-size: 15px; color: var(--ink); outline: none; }
+  .search input:focus { border-color: #B9C3F0; background: #fff; }
+
+  /* 天气卡片 */
+  .hero { position: relative; overflow: hidden; margin-top: 18px; padding: 20px; background: var(--bg2); border-radius: var(--r-lg); }
+  .hero::before { content: ""; position: absolute; right: -70px; top: -90px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(0,113,227,.14), transparent 70%); }
+  .hero::after { content: ""; position: absolute; left: -50px; bottom: -90px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(224,139,46,.13), transparent 70%); }
+  .hero-l { position: relative; z-index: 1; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: .06em; color: var(--sub); }
+  .hero-temp { display: flex; align-items: flex-start; gap: 4px; margin: 10px 0 4px; }
+  .hero-temp .t { font-size: 46px; font-weight: 300; letter-spacing: -.02em; line-height: 1; }
+  .hero-temp .deg { font-size: 22px; margin-top: 4px; font-weight: 300; }
+  .hero-wx { align-self: flex-end; margin: 0 0 6px 10px; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .hero-sub { font-size: 12.5px; color: var(--mute); }
+  .hero-r { position: relative; z-index: 1; margin-top: 16px; }
+  .hero-quote { font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .hero-sign { margin-top: 10px; font-size: 10px; letter-spacing: .22em; color: var(--mute); }
+
+  /* 搜索模式按钮 */
+  .sbtns { display: flex; flex: none; align-items: center; gap: 6px; }
+  .sbtn { height: 30px; padding: 0 10px; border: 1px solid var(--line); background: #fff; border-radius: 980px; font-family: inherit; font-size: 12px; color: var(--sub); cursor: pointer; transition: all .15s; }
+  .sbtn.is-on { color: #fff; background: var(--blue); border-color: var(--blue); font-weight: 600; }
+
+  /* 分区 */
+  .zone { padding: 22px 20px 6px; }
+  .zone-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .zone-badge { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700; }
+  .zone-txt { flex: 1; min-width: 0; }
+  .zone-txt h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+  .zone-txt p { display: none; }
+  .zone-count { font-size: 11.5px; color: var(--sub); background: var(--bg2); border-radius: 980px; padding: 4px 10px; white-space: nowrap; }
+
+  /* 分组 */
+  .group { padding: 12px 0 10px; }
+  .group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .gcode { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  .group-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .gcount { margin-left: auto; font-size: 11.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+  .card { display: flex; flex-direction: column; align-items: center; gap: 8px; background: transparent; border-radius: var(--r-sm); padding: 8px 4px; min-width: 0; text-decoration: none; }
+  .card:active { transform: scale(.985); }
+  .ico { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .ico.noico { visibility: hidden; }
+  .ico-fb { width: 40px; height: 40px; flex: none; border-radius: 11px; display: grid; place-items: center; background: #E8F1FD; color: var(--link); font-size: 16px; font-weight: 700; }
+  .body { display: block; min-width: 0; text-align: center; }
+  .name { display: block; font-size: 12px; font-weight: 500; line-height: 15px; color: var(--ink); text-align: center; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .desc { display: none; }
+
+  .empty { display: none; padding: 60px 20px; text-align: center; color: var(--sub); font-size: 14px; }
+  .empty.show { display: block; }
+
+  footer { padding: 24px 20px 20px; background: var(--bg2); border-top: 1px solid #D2D2D7; margin-top: 26px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer .links a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--mute); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .card, .menu { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <header class="nav">
+    <a class="brand" href="#top">导航</a>
+    <div class="nav-right">
+      <a class="pc-switch" href="bookmarks-pc.html">PC 版</a>
+      <button class="icon-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <a href="index.html">主页</a>
+    <a href="portfolio.html">作品集</a>
+    <a href="resume.html">履历</a>
+    <a href="bookmarks.html">导航</a>
+    <a href="downloads.html">下载</a>
+    <a href="resume.html#contact">联系</a>
+  </nav>
+
+  <main>
+    <section class="intro reveal">
+      <div class="hero" id="hero">
+        <div class="hero-l">
+          <div class="hero-eyebrow" id="hDate">上海 · 正在读取日期</div>
+          <div class="hero-temp"><span class="t" id="hTemp">--</span><span class="deg">°</span><span class="hero-wx" id="hWx">天气加载中</span></div>
+          <div class="hero-sub" id="hSub">今日上海</div>
+        </div>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="搜索站点、分类或用途" autocomplete="off">
+        <div class="sbtns">
+          <button class="sbtn is-on" id="btnLocal" type="button">本地</button>
+          <button class="sbtn" id="btnBaidu" type="button">百度</button>
+          <button class="sbtn" id="btnGoogle" type="button">谷歌</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" id="z-A">
+      <div class="zone-head">
+        <span class="zone-badge" style="background:#E08B2E">A</span>
+        <div class="zone-txt"><h2>其他</h2><p>个人作品、影音与外网</p></div>
+        <span class="zone-count">27 个入口</span>
+      </div>
+        <section class="group" id="g-D1">
+          <div class="group-head"><span class="gcode" style="color:#E08B2E">A1</span><h3>简历与作品</h3><span class="gcount">7</span></div>
+          <div class="cards">
+            <a class="card" href="resume.html" data-hay="个人简历 储涛涛个人简历（HTML 版）"><img class="ico" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;7&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Crect x=&#x27;9&#x27; y=&#x27;7&#x27; width=&#x27;14&#x27; height=&#x27;18&#x27; rx=&#x27;2&#x27; fill=&#x27;%23fff&#x27;/%3E%3Crect x=&#x27;12&#x27; y=&#x27;12&#x27; width=&#x27;8&#x27; height=&#x27;1.6&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Crect x=&#x27;12&#x27; y=&#x27;16&#x27; width=&#x27;8&#x27; height=&#x27;1.6&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Crect x=&#x27;12&#x27; y=&#x27;20&#x27; width=&#x27;5&#x27; height=&#x27;1.6&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3C/svg%3E" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">个人简历</span><span class="desc">储涛涛个人简历（HTML 版）</span></span></a>
+            <a class="card" href="demo.html" data-hay="融资智能助手 助贷助手中台原型演示（七步闭环）"><img class="ico" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;7&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Crect x=&#x27;7&#x27; y=&#x27;19&#x27; width=&#x27;4&#x27; height=&#x27;7&#x27; rx=&#x27;1&#x27; fill=&#x27;%23fff&#x27;/%3E%3Crect x=&#x27;14&#x27; y=&#x27;12&#x27; width=&#x27;4&#x27; height=&#x27;14&#x27; rx=&#x27;1&#x27; fill=&#x27;%23fff&#x27;/%3E%3Crect x=&#x27;21&#x27; y=&#x27;7&#x27; width=&#x27;4&#x27; height=&#x27;19&#x27; rx=&#x27;1&#x27; fill=&#x27;%23fff&#x27; opacity=&#x27;.85&#x27;/%3E%3C/svg%3E" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">融资智能助手</span><span class="desc">助贷助手中台原型演示（七步闭环）</span></span></a>
+            <a class="card" href="https://www.zcool.com.cn/u/ZNzAzMjA4" target="_blank" rel="noopener noreferrer" data-hay="站酷·个人主页 设计作品集与灵感（需登录）"><img class="ico" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;7&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Cpath d=&#x27;M9 9h14l-10 9h10v5H9v-4l10-9H9z&#x27; fill=&#x27;%23fff&#x27;/%3E%3C/svg%3E" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">站酷·个人主页</span><span class="desc">设计作品集与灵感（需登录）</span></span></a>
+            <a class="card" href="https://huaban.com/user/orcus" target="_blank" rel="noopener noreferrer" data-hay="花瓣·orcus 个人画板收藏"><img class="ico" src="https://huaban.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">花瓣·orcus</span><span class="desc">个人画板收藏</span></span></a>
+            <a class="card" href="https://my.feishu.cn/wiki/JiQYw43gCihX22kdsSdcRjbrnod" target="_blank" rel="noopener noreferrer" data-hay="个人部分作品 飞书作品集（需登录）"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">个人部分作品</span><span class="desc">飞书作品集（需登录）</span></span></a>
+            <a class="card" href="portfolio.html" data-hay="个人作品集 运营与设计项目案例"><img class="ico" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;7&#x27; fill=&#x27;%23284a8a&#x27;/%3E%3Crect x=&#x27;7&#x27; y=&#x27;7&#x27; width=&#x27;8&#x27; height=&#x27;8&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23fff&#x27;/%3E%3Crect x=&#x27;17&#x27; y=&#x27;7&#x27; width=&#x27;8&#x27; height=&#x27;8&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23fff&#x27; opacity=&#x27;.85&#x27;/%3E%3Crect x=&#x27;7&#x27; y=&#x27;17&#x27; width=&#x27;8&#x27; height=&#x27;8&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23fff&#x27; opacity=&#x27;.85&#x27;/%3E%3Crect x=&#x27;17&#x27; y=&#x27;17&#x27; width=&#x27;8&#x27; height=&#x27;8&#x27; rx=&#x27;1.5&#x27; fill=&#x27;%23fff&#x27; opacity=&#x27;.6&#x27;/%3E%3C/svg%3E" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">个人作品集</span><span class="desc">运营与设计项目案例</span></span></a>
+            <a class="card" href="https://link3.cc/chaos7" target="_blank" rel="noopener noreferrer" data-hay="Link3·chaos7 个人链接聚合页"><img class="ico" src="https://link3.cc/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Link3·chaos7</span><span class="desc">个人链接聚合页</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-D2">
+          <div class="group-head"><span class="gcode" style="color:#E08B2E">A2</span><h3>影音与外网</h3><span class="gcount">7</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.iqiyi.com" target="_blank" rel="noopener noreferrer" data-hay="爱奇艺 剧集与综艺"><img class="ico" src="https://www.iqiyi.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">爱奇艺</span><span class="desc">剧集与综艺</span></span></a>
+            <a class="card" href="https://v.qq.com" target="_blank" rel="noopener noreferrer" data-hay="腾讯视频 剧集与版权电影"><img class="ico" src="https://v.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">腾讯视频</span><span class="desc">剧集与版权电影</span></span></a>
+            <a class="card" href="https://www.youku.com" target="_blank" rel="noopener noreferrer" data-hay="优酷 剧集与纪录片"><img class="ico" src="https://www.youku.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">优酷</span><span class="desc">剧集与纪录片</span></span></a>
+            <a class="card" href="https://y.qq.com" target="_blank" rel="noopener noreferrer" data-hay="QQ音乐 歌单与正版曲库"><img class="ico" src="https://y.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">QQ音乐</span><span class="desc">歌单与正版曲库</span></span></a>
+            <a class="card" href="https://music.163.com" target="_blank" rel="noopener noreferrer" data-hay="网易云音乐 歌单与评论社区"><img class="ico" src="https://music.163.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">网易云音乐</span><span class="desc">歌单与评论社区</span></span></a>
+            <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" data-hay="YouTube 海外视频平台（需网络）"><img class="ico" src="https://favicon.im/www.youtube.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">YouTube</span><span class="desc">海外视频平台（需网络）</span></span></a>
+            <a class="card" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-hay="Instagram 海外社交与图片（需网络）"><img class="ico" src="https://favicon.im/www.instagram.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Instagram</span><span class="desc">海外社交与图片（需网络）</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-D3">
+          <div class="group-head"><span class="gcode" style="color:#E08B2E">A3</span><h3>生活服务</h3><span class="gcount">13</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.12306.cn" target="_blank" rel="noopener noreferrer" data-hay="12306 火车票与时刻表"><img class="ico" src="https://favicon.im/www.12306.cn?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">12306</span><span class="desc">火车票与时刻表</span></span></a>
+            <a class="card" href="https://www.umetrip.com" target="_blank" rel="noopener noreferrer" data-hay="航旅纵横 航班动态与值机"><img class="ico" src="https://www.umetrip.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">航旅纵横</span><span class="desc">航班动态与值机</span></span></a>
+            <a class="card" href="https://www.amap.com" target="_blank" rel="noopener noreferrer" data-hay="高德地图 路线与实时路况"><img class="ico" src="https://www.amap.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">高德地图</span><span class="desc">路线与实时路况</span></span></a>
+            <a class="card" href="https://www.didiglobal.com" target="_blank" rel="noopener noreferrer" data-hay="滴滴出行 打车与顺风车"><img class="ico" src="https://website.didiglobal.com/DDlogo.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">滴滴出行</span><span class="desc">打车与顺风车</span></span></a>
+            <a class="card" href="https://zwdt.sh.gov.cn" target="_blank" rel="noopener noreferrer" data-hay="随申办 上海政务办事大厅"><img class="ico" src="https://zwdt.sh.gov.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">随申办</span><span class="desc">上海政务办事大厅</span></span></a>
+            <a class="card" href="https://rsj.sh.gov.cn" target="_blank" rel="noopener noreferrer" data-hay="上海人社 社保记录与参保查询"><img class="ico" src="https://rsj.sh.gov.cn/assets/img/favicon.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">上海人社</span><span class="desc">社保记录与参保查询</span></span></a>
+            <a class="card" href="https://www.shgjj.com" target="_blank" rel="noopener noreferrer" data-hay="上海公积金 缴存明细与提取"><img class="ico" src="https://icon.horse/icon/www.shgjj.com" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">上海公积金</span><span class="desc">缴存明细与提取</span></span></a>
+            <a class="card" href="https://www.alipay.com" target="_blank" rel="noopener noreferrer" data-hay="支付宝 生活缴费与账单"><img class="ico" src="https://www.alipay.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">支付宝</span><span class="desc">生活缴费与账单</span></span></a>
+            <a class="card" href="https://www.95598.cn" target="_blank" rel="noopener noreferrer" data-hay="国家电网 电费查询与营业厅"><img class="ico" src="https://favicon.im/www.95598.cn?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">国家电网</span><span class="desc">电费查询与营业厅</span></span></a>
+            <a class="card" href="https://www.guahao.com" target="_blank" rel="noopener noreferrer" data-hay="微医 挂号与在线问诊"><img class="ico" src="https://favicon.im/www.guahao.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">微医</span><span class="desc">挂号与在线问诊</span></span></a>
+            <a class="card" href="https://www.jianke.com" target="_blank" rel="noopener noreferrer" data-hay="健客 药品信息与健康咨询"><img class="ico" src="https://www.jianke.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">健客</span><span class="desc">药品信息与健康咨询</span></span></a>
+            <a class="card" href="https://basic.smartedu.cn" target="_blank" rel="noopener noreferrer" data-hay="国家中小学智慧教育平台 教材与同步课程"><img class="ico" src="https://basic.smartedu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">国家中小学智慧教育平台</span><span class="desc">教材与同步课程</span></span></a>
+            <a class="card" href="https://edu.sh.gov.cn" target="_blank" rel="noopener noreferrer" data-hay="上海教育 本地升学与招生政策"><img class="ico" src="https://edu.sh.gov.cn/edu-assets-20200601/imgs/logo.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">上海教育</span><span class="desc">本地升学与招生政策</span></span></a>
+          </div>
+        </section>
+    </section>
+    <section class="zone" id="z-B">
+      <div class="zone-head">
+        <span class="zone-badge" style="background:#3B5BDB">B</span>
+        <div class="zone-txt"><h2>工作与电商运营</h2><p>店铺后台、数据看板、求职背调都在这</p></div>
+        <span class="zone-count">87 个入口</span>
+      </div>
+        <section class="group" id="g-A1">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B1</span><h3>电商后台</h3><span class="gcount">9</span></div>
+          <div class="cards">
+            <a class="card" href="https://fxg.jinritemai.com" target="_blank" rel="noopener noreferrer" data-hay="抖店后台 抖店商品与订单管理"><img class="ico" src="https://fxg.jinritemai.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖店后台</span><span class="desc">抖店商品与订单管理</span></span></a>
+            <a class="card" href="https://qn.taobao.com" target="_blank" rel="noopener noreferrer" data-hay="千牛卖家中心 淘宝天猫店铺操作台"><img class="ico" src="https://gw.alicdn.com/imgextra/i4/O1CN01c1QM3W1G1RGlDTPLi_!!6000000000562-2-tps-96-96.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">千牛卖家中心</span><span class="desc">淘宝天猫店铺操作台</span></span></a>
+            <a class="card" href="https://mms.pinduoduo.com" target="_blank" rel="noopener noreferrer" data-hay="拼多多商家后台 多多店铺与发货管理"><img class="ico" src="https://mms.pinduoduo.com/login/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">拼多多商家后台</span><span class="desc">多多店铺与发货管理</span></span></a>
+            <a class="card" href="https://compass.jinritemai.com" target="_blank" rel="noopener noreferrer" data-hay="抖音电商罗盘 直播与商品经营数据"><img class="ico" src="https://p1-ecda.byteimg.com/tos-cn-i-n15nrygpm8/563a38e870c441b8af75c0c8c38b1a39~tplv-n15nrygpm8-image.image" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音电商罗盘</span><span class="desc">直播与商品经营数据</span></span></a>
+            <a class="card" href="https://sycm.taobao.com" target="_blank" rel="noopener noreferrer" data-hay="生意参谋 淘宝店铺经营分析"><img class="ico" src="https://www.taobao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">生意参谋</span><span class="desc">淘宝店铺经营分析</span></span></a>
+            <a class="card" href="https://www.chanmama.com" target="_blank" rel="noopener noreferrer" data-hay="蝉妈妈 爆品榜单与达人数据"><img class="ico" src="https://cdn-static.chanmama.com/sub-module/web/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">蝉妈妈</span><span class="desc">爆品榜单与达人数据</span></span></a>
+            <a class="card" href="https://buyin.jinritemai.com" target="_blank" rel="noopener noreferrer" data-hay="巨量百应 达人合作与带货选品"><img class="ico" src="https://lf3-fe.ecombdstatic.com/obj/ecom-cdn-default/ecom/fe-alliance-home/out//favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">巨量百应</span><span class="desc">达人合作与带货选品</span></span></a>
+            <a class="card" href="https://trendinsight.oceanengine.com" target="_blank" rel="noopener noreferrer" data-hay="巨量算数 趋势与关键词热度"><img class="ico" src="https://lf3-static.bytednsdoc.com/obj/eden-cn/kyhgpdeh7nuvanuhd/count/trendinsight.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">巨量算数</span><span class="desc">趋势与关键词热度</span></span></a>
+            <a class="card" href="https://www.feigua.cn" target="_blank" rel="noopener noreferrer" data-hay="飞瓜数据 短视频与直播数据"><img class="ico" src="https://www.feigua.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞瓜数据</span><span class="desc">短视频与直播数据</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A2">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B2</span><h3>办公与内容</h3><span class="gcount">17</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.feishu.cn" target="_blank" rel="noopener noreferrer" data-hay="飞书 沟通、日历与工作台"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书</span><span class="desc">沟通、日历与工作台</span></span></a>
+            <a class="card" href="https://www.feishu.cn/product/docs" target="_blank" rel="noopener noreferrer" data-hay="飞书文档 在线文档与知识库"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书文档</span><span class="desc">在线文档与知识库</span></span></a>
+            <a class="card" href="https://www.feishu.cn/product/base" target="_blank" rel="noopener noreferrer" data-hay="多维表格 台账、看板与自动化"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">多维表格</span><span class="desc">台账、看板与自动化</span></span></a>
+            <a class="card" href="https://work.weixin.qq.com" target="_blank" rel="noopener noreferrer" data-hay="企业微信 客户群与外部联系"><img class="ico" src="https://work.weixin.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">企业微信</span><span class="desc">客户群与外部联系</span></span></a>
+            <a class="card" href="https://www.dingtalk.com" target="_blank" rel="noopener noreferrer" data-hay="钉钉 团队考勤与审批"><img class="ico" src="https://www.dingtalk.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">钉钉</span><span class="desc">团队考勤与审批</span></span></a>
+            <a class="card" href="https://pan.baidu.com" target="_blank" rel="noopener noreferrer" data-hay="百度网盘 素材与文件存档"><img class="ico" src="https://favicon.im/pan.baidu.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">百度网盘</span><span class="desc">素材与文件存档</span></span></a>
+            <a class="card" href="https://www.wps.cn" target="_blank" rel="noopener noreferrer" data-hay="WPS 文档表格本地编辑"><img class="ico" src="https://www.wps.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">WPS</span><span class="desc">文档表格本地编辑</span></span></a>
+            <a class="card" href="https://www.notion.so" target="_blank" rel="noopener noreferrer" data-hay="Notion 个人知识库与笔记"><img class="ico" src="https://favicon.im/www.notion.so?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Notion</span><span class="desc">个人知识库与笔记</span></span></a>
+            <a class="card" href="https://www.xiaohongshu.com" target="_blank" rel="noopener noreferrer" data-hay="小红书 种草内容与选题"><img class="ico" src="https://www.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书</span><span class="desc">种草内容与选题</span></span></a>
+            <a class="card" href="https://www.douyin.com" target="_blank" rel="noopener noreferrer" data-hay="抖音 热点视频与新玩法"><img class="ico" src="https://www.douyin.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音</span><span class="desc">热点视频与新玩法</span></span></a>
+            <a class="card" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer" data-hay="哔哩哔哩 中长视频与教程"><img class="ico" src="https://www.bilibili.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">哔哩哔哩</span><span class="desc">中长视频与教程</span></span></a>
+            <a class="card" href="https://weibo.com" target="_blank" rel="noopener noreferrer" data-hay="微博 热搜与舆情"><img class="ico" src="https://weibo.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">微博</span><span class="desc">热搜与舆情</span></span></a>
+            <a class="card" href="https://www.toutiao.com" target="_blank" rel="noopener noreferrer" data-hay="今日头条 资讯聚合与推荐"><img class="ico" src="https://www.toutiao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">今日头条</span><span class="desc">资讯聚合与推荐</span></span></a>
+            <a class="card" href="https://photo.baidu.com/photo/web/home?version=4.1.1&amp;from=mac_yunguanjia&amp;privilege=" target="_blank" rel="noopener noreferrer" data-hay="一刻相册 百度网盘出品云相册"><img class="ico" src="https://favicon.im/photo.baidu.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">一刻相册</span><span class="desc">百度网盘出品云相册</span></span></a>
+            <a class="card" href="https://pan.quark.cn/list#/list/all" target="_blank" rel="noopener noreferrer" data-hay="夸克网盘 文件存储与在线预览"><img class="ico" src="https://pan.quark.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">夸克网盘</span><span class="desc">文件存储与在线预览</span></span></a>
+            <a class="card" href="https://www.icloud.com.cn/" target="_blank" rel="noopener noreferrer" data-hay="iCloud（中国） 照片、备忘录与云盘"><img class="ico" src="https://www.icloud.com.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">iCloud（中国）</span><span class="desc">照片、备忘录与云盘</span></span></a>
+            <a class="card" href="https://outlook.live.com/people/0/" target="_blank" rel="noopener noreferrer" data-hay="Outlook 联系人 通讯录与联系人管理"><img class="ico" src="https://favicon.im/outlook.live.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Outlook 联系人</span><span class="desc">通讯录与联系人管理</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A3">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B3</span><h3>求职与工具</h3><span class="gcount">15</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.zhipin.com" target="_blank" rel="noopener noreferrer" data-hay="BOSS直聘 直聊岗位与投递"><img class="ico" src="https://www.zhipin.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">BOSS直聘</span><span class="desc">直聊岗位与投递</span></span></a>
+            <a class="card" href="https://www.liepin.com" target="_blank" rel="noopener noreferrer" data-hay="猎聘 中高端岗位与猎头"><img class="ico" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;%3E%3Crect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;7&#x27; fill=&#x27;%230b6efd&#x27;/%3E%3Ctext x=&#x27;16&#x27; y=&#x27;22&#x27; font-size=&#x27;16&#x27; font-weight=&#x27;700&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23fff&#x27;%3E猎%3C/text%3E%3C/svg%3E" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">猎聘</span><span class="desc">中高端岗位与猎头</span></span></a>
+            <a class="card" href="https://www.51job.com" target="_blank" rel="noopener noreferrer" data-hay="前程无忧 职位搜索与批量投递"><img class="ico" src="https://www.51job.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">前程无忧</span><span class="desc">职位搜索与批量投递</span></span></a>
+            <a class="card" href="https://www.tianyancha.com" target="_blank" rel="noopener noreferrer" data-hay="天眼查 主体信息与司法风险"><img class="ico" src="https://www.tianyancha.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">天眼查</span><span class="desc">主体信息与司法风险</span></span></a>
+            <a class="card" href="https://www.qcc.com" target="_blank" rel="noopener noreferrer" data-hay="企查查 股东与关联企业"><img class="ico" src="https://www.qcc.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">企查查</span><span class="desc">股东与关联企业</span></span></a>
+            <a class="card" href="https://www.yiovo.com/" target="_blank" rel="noopener noreferrer" data-hay="萤火商城系统 开源小程序商城系统"><img class="ico" src="https://www.yiovo.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">萤火商城系统</span><span class="desc">开源小程序商城系统</span></span></a>
+            <a class="card" href="https://www.erp321.com/login.aspx" target="_blank" rel="noopener noreferrer" data-hay="聚水潭 ERP 订单打单与仓储管理"><img class="ico" src="https://www.erp321.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">聚水潭 ERP</span><span class="desc">订单打单与仓储管理</span></span></a>
+            <a class="card" href="https://jushuitan.yuque.com/zuy655/nyklmb/rnl07h1x50grz86p" target="_blank" rel="noopener noreferrer" data-hay="聚水潭新手指引 10 分钟上手聚水潭"><img class="ico" src="https://jushuitan.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">聚水潭新手指引</span><span class="desc">10 分钟上手聚水潭</span></span></a>
+            <a class="card" href="https://help.scm121.com/v/supplier" target="_blank" rel="noopener noreferrer" data-hay="聚水潭供应链 供应商对接与入驻指南"><img class="ico" src="https://assets.sursung.com/activity/20240529/51AA7ABCC0D64D6C8A4533B8F4EFDD941716966342698.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">聚水潭供应链</span><span class="desc">供应商对接与入驻指南</span></span></a>
+            <a class="card" href="https://www.waxiang.com/" target="_blank" rel="noopener noreferrer" data-hay="挖象浏览器 多店铺防关联多开"><img class="ico" src="https://images.waxiang.com/images/fav.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">挖象浏览器</span><span class="desc">多店铺防关联多开</span></span></a>
+            <a class="card" href="https://dash.cloudflare.com/6d997a8b61f14ba65857c5eebe5c1579/home" target="_blank" rel="noopener noreferrer" data-hay="Cloudflare 控制台 域名解析、CDN 与站点托管（需登录）"><img class="ico" src="https://dash.cloudflare.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Cloudflare 控制台</span><span class="desc">域名解析、CDN 与站点托管（需登录）</span></span></a>
+            <a class="card" href="https://cas.sbj.cnipa.gov.cn/cas/login?service=https://wcjs.sbj.cnipa.gov.cn/cas/login" target="_blank" rel="noopener noreferrer" data-hay="商标网查 商标注册与近似查询"><img class="ico" src="https://www.cnipa.gov.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">商标网查</span><span class="desc">商标注册与近似查询</span></span></a>
+            <a class="card" href="https://ccm.mct.gov.cn/ccnt/hbase/index.html" target="_blank" rel="noopener noreferrer" data-hay="全国文化市场平台 演出网文等文化经营备案"><img class="ico" src="https://www.mct.gov.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">全国文化市场平台</span><span class="desc">演出网文等文化经营备案</span></span></a>
+            <a class="card" href="https://github.com/Chaos726" target="_blank" rel="noopener noreferrer" data-hay="GitHub·Chaos726 代码与开源项目（需网络）"><img class="ico" src="https://github.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">GitHub·Chaos726</span><span class="desc">代码与开源项目（需网络）</span></span></a>
+            <a class="card" href="https://console.cloud.tencent.com/lighthouse/instance/index?rid=1" target="_blank" rel="noopener noreferrer" data-hay="腾讯云 轻量服务器实例控制台"><img class="ico" src="https://cloud.tencent.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">腾讯云</span><span class="desc">轻量服务器实例控制台</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A4">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B4</span><h3>抖音系</h3><span class="gcount">13</span></div>
+          <div class="cards">
+            <a class="card" href="https://fxg.jinritemai.com/ffa/mshop/homepage/index" target="_blank" rel="noopener noreferrer" data-hay="抖店商家端 移动端店铺经营首页"><img class="ico" src="https://fxg.jinritemai.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖店商家端</span><span class="desc">移动端店铺经营首页</span></span></a>
+            <a class="card" href="https://e.douyin.com/site/douyin-mp/login" target="_blank" rel="noopener noreferrer" data-hay="抖音商家中心 企业号与商家号管理"><img class="ico" src="https://e.douyin.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音商家中心</span><span class="desc">企业号与商家号管理</span></span></a>
+            <a class="card" href="https://www.douyin.com/pay?scene=douyin_mobile" target="_blank" rel="noopener noreferrer" data-hay="抖音支付 抖音支付与收款管理"><img class="ico" src="https://www.douyin.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音支付</span><span class="desc">抖音支付与收款管理</span></span></a>
+            <a class="card" href="https://qianchuan.jinritemai.com/login" target="_blank" rel="noopener noreferrer" data-hay="巨量千川 广告投放与直播间引流"><img class="ico" src="https://lf1-cdn2-tos.bytegoofy.com/ad/ecom_marketing_fe/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">巨量千川</span><span class="desc">广告投放与直播间引流</span></span></a>
+            <a class="card" href="https://www.xingtu.cn/" target="_blank" rel="noopener noreferrer" data-hay="巨量星图 达人营销与内容撮合"><img class="ico" src="https://www.xingtu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">巨量星图</span><span class="desc">达人营销与内容撮合</span></span></a>
+            <a class="card" href="https://www.douyinec.com/" target="_blank" rel="noopener noreferrer" data-hay="抖音电商罗盘 店铺经营与流量数据"><img class="ico" src="https://www.douyinec.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音电商罗盘</span><span class="desc">店铺经营与流量数据</span></span></a>
+            <a class="card" href="https://www.douyinec.com/research?from=douyinofficial_table" target="_blank" rel="noopener noreferrer" data-hay="电商罗盘研究 行业大盘与类目洞察"><img class="ico" src="https://www.douyinec.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">电商罗盘研究</span><span class="desc">行业大盘与类目洞察</span></span></a>
+            <a class="card" href="https://livedata.douyin.com/live/data/creator/dynamic" target="_blank" rel="noopener noreferrer" data-hay="直播数据大屏 直播间实时数据"><img class="ico" src="https://lf3-static.bytednsdoc.com/obj/eden-cn/nupfnuvouloj/ies/webcast_live_data/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">直播数据大屏</span><span class="desc">直播间实时数据</span></span></a>
+            <a class="card" href="https://school.jinritemai.com/doudian/web?from=douyinofficial_table" target="_blank" rel="noopener noreferrer" data-hay="抖店学习中心 电商课程与平台规则"><img class="ico" src="https://school.jinritemai.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖店学习中心</span><span class="desc">电商课程与平台规则</span></span></a>
+            <a class="card" href="https://creator.douyin.com/" target="_blank" rel="noopener noreferrer" data-hay="抖音创作中心 作品发布与数据分析"><img class="ico" src="https://lf3-static.bytednsdoc.com/obj/eden-cn/yvahlyj_upfbvk_zlp/ljhwZthlaukjlkulzlp/pc_creator/favicon_v2_7145ff0.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音创作中心</span><span class="desc">作品发布与数据分析</span></span></a>
+            <a class="card" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer" data-hay="抖音主页 刷内容与看同行"><img class="ico" src="https://www.douyin.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音主页</span><span class="desc">刷内容与看同行</span></span></a>
+            <a class="card" href="https://studio.ixigua.com/content?tab=video&amp;investigation_param=cover_edited" target="_blank" rel="noopener noreferrer" data-hay="西瓜创作中心 中视频发布与收益"><img class="ico" src="https://studio.ixigua.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">西瓜创作中心</span><span class="desc">中视频发布与收益</span></span></a>
+            <a class="card" href="https://www.shortdramas.com/page/playlet-workspace" target="_blank" rel="noopener noreferrer" data-hay="抖音短剧工作台 短剧创作与分账"><img class="ico" src="https://p6-novel.byteimg.com/origin/novel-static/c7e2fa91cd0a504b68a2bcfc06c2226b" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">抖音短剧工作台</span><span class="desc">短剧创作与分账</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A5">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B5</span><h3>淘系</h3><span class="gcount">9</span></div>
+          <div class="cards">
+            <a class="card" href="https://myseller.taobao.com/home.htm/QnworkbenchHome/" target="_blank" rel="noopener noreferrer" data-hay="千牛工作台 商家一站式经营阵地"><img class="ico" src="https://g.alicdn.com/qn/qn-login-page/0.0.18/favicon.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">千牛工作台</span><span class="desc">商家一站式经营阵地</span></span></a>
+            <a class="card" href="https://quick.taobao.com/" target="_blank" rel="noopener noreferrer" data-hay="生意管家 淘宝官方商家 AI 工具"><img class="ico" src="https://img.alicdn.com/imgextra/i2/O1CN01IhQFdj1D8pAkHtEKU_!!6000000000172-55-tps-67-67.svg" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">生意管家</span><span class="desc">淘宝官方商家 AI 工具</span></span></a>
+            <a class="card" href="https://rulechannel.taobao.com/#/" target="_blank" rel="noopener noreferrer" data-hay="淘宝规则中心 平台规则与违规查询"><img class="ico" src="https://rulechannel.taobao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘宝规则中心</span><span class="desc">平台规则与违规查询</span></span></a>
+            <a class="card" href="https://taolive.taobao.com/" target="_blank" rel="noopener noreferrer" data-hay="淘宝直播 直播开播与中控台"><img class="ico" src="https://taolive.taobao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘宝直播</span><span class="desc">直播开播与中控台</span></span></a>
+            <a class="card" href="https://creator.guanghe.taobao.com/" target="_blank" rel="noopener noreferrer" data-hay="淘宝光合平台 内容种草与创作者后台"><img class="ico" src="https://gw.alicdn.com/imgextra/i4/O1CN01qOI6vB1zaqrBKbyFr_!!6000000006731-73-tps-64-64.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘宝光合平台</span><span class="desc">内容种草与创作者后台</span></span></a>
+            <a class="card" href="https://www.yuque.com/oygmr6/ka84no" target="_blank" rel="noopener noreferrer" data-hay="光合平台白皮书 光合平台使用白皮书"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">光合平台白皮书</span><span class="desc">光合平台使用白皮书</span></span></a>
+            <a class="card" href="https://one.alimama.com/index.html" target="_blank" rel="noopener noreferrer" data-hay="万相台无界 广告投放与全域营销"><img class="ico" src="https://favicon.im/one.alimama.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">万相台无界</span><span class="desc">广告投放与全域营销</span></span></a>
+            <a class="card" href="https://www.yuque.com/maratlinlinsen/qnqph6/utdclmufd0waubo3" target="_blank" rel="noopener noreferrer" data-hay="万相台无界手册 投放新人必读与操作文档"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">万相台无界手册</span><span class="desc">投放新人必读与操作文档</span></span></a>
+            <a class="card" href="https://hot.taobao.com/" target="_blank" rel="noopener noreferrer" data-hay="淘宝热搜 热搜词与商品趋势"><img class="ico" src="https://img.alicdn.com/imgextra/i2/O1CN019hFYtF1eN0ifa17bJ_!!6000000003858-2-tps-32-32.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘宝热搜</span><span class="desc">热搜词与商品趋势</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A6">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B6</span><h3>京东系</h3><span class="gcount">3</span></div>
+          <div class="cards">
+            <a class="card" href="https://shop.jd.com" target="_blank" rel="noopener noreferrer" data-hay="京麦工作台 京东商家一站式后台"><img class="ico" src="https://shop.jd.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">京麦工作台</span><span class="desc">京东商家一站式后台</span></span></a>
+            <a class="card" href="https://jzt.jd.com/gw/index" target="_blank" rel="noopener noreferrer" data-hay="京东智铺 店铺装修与页面搭建"><img class="ico" src="https://favicon.im/jzt.jd.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">京东智铺</span><span class="desc">店铺装修与页面搭建</span></span></a>
+            <a class="card" href="https://wl.jdl.com/" target="_blank" rel="noopener noreferrer" data-hay="京东物流商家工作台 发货与物流管理"><img class="ico" src="https://wl.jdl.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">京东物流商家工作台</span><span class="desc">发货与物流管理</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A7">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B7</span><h3>腾讯系</h3><span class="gcount">3</span></div>
+          <div class="cards">
+            <a class="card" href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer" data-hay="微信公众平台 公众号与用户运营"><img class="ico" src="https://mp.weixin.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">微信公众平台</span><span class="desc">公众号与用户运营</span></span></a>
+            <a class="card" href="https://channels.weixin.qq.com/login.html" target="_blank" rel="noopener noreferrer" data-hay="视频号助手 视频号内容与数据"><img class="ico" src="https://res.wx.qq.com/t/wx_fed/finder/helper/finder-helper-web/res/favicon-v2.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">视频号助手</span><span class="desc">视频号内容与数据</span></span></a>
+            <a class="card" href="https://store.weixin.qq.com/shop" target="_blank" rel="noopener noreferrer" data-hay="微信小店 微信内开店与带货"><img class="ico" src="https://mmec.wxqcloud.qq.com.cn/shop/public/2024-10-29/64476828-8db5-4359-a648-c0755c28197e.svg" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">微信小店</span><span class="desc">微信内开店与带货</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A8">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B8</span><h3>小红书</h3><span class="gcount">11</span></div>
+          <div class="cards">
+            <a class="card" href="https://customer.xiaohongshu.com/login?service=https://ark.xiaohongshu.com/ark" target="_blank" rel="noopener noreferrer" data-hay="小红书客户平台 B 端统一登录与客户后台"><img class="ico" src="https://customer.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书客户平台</span><span class="desc">B 端统一登录与客户后台</span></span></a>
+            <a class="card" href="https://pro.xiaohongshu.com/login?redirectTo=%2Fenterprise%2Fhome" target="_blank" rel="noopener noreferrer" data-hay="专业号平台 企业专业号后台"><img class="ico" src="https://pro.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">专业号平台</span><span class="desc">企业专业号后台</span></span></a>
+            <a class="card" href="https://mcc.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" data-hay="小红书 MCC 商业化内容与合作管理"><img class="ico" src="https://mcc.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书 MCC</span><span class="desc">商业化内容与合作管理</span></span></a>
+            <a class="card" href="https://creator.xiaohongshu.com/publish/publish?source=official" target="_blank" rel="noopener noreferrer" data-hay="小红书创作服务 笔记视频发布与数据"><img class="ico" src="https://creator.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书创作服务</span><span class="desc">笔记视频发布与数据</span></span></a>
+            <a class="card" href="https://pgy.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" data-hay="小红书蒲公英 内容种草与直播合作"><img class="ico" src="https://pgy.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书蒲公英</span><span class="desc">内容种草与直播合作</span></span></a>
+            <a class="card" href="https://chengfeng.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" data-hay="小红书千帆推广 电商一体化营销投放"><img class="ico" src="https://chengfeng.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书千帆推广</span><span class="desc">电商一体化营销投放</span></span></a>
+            <a class="card" href="https://ad.xiaohongshu.com/?redirectTo=%2Faurora%2Fhome" target="_blank" rel="noopener noreferrer" data-hay="小红书聚光 一站式广告投放平台"><img class="ico" src="https://ad.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书聚光</span><span class="desc">一站式广告投放平台</span></span></a>
+            <a class="card" href="https://idea.xiaohongshu.com/login" target="_blank" rel="noopener noreferrer" data-hay="小红书灵犀 选题与内容洞察"><img class="ico" src="https://idea.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书灵犀</span><span class="desc">选题与内容洞察</span></span></a>
+            <a class="card" href="https://xue.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" data-hay="小红书种草学 官方营销学习平台"><img class="ico" src="https://xue.xiaohongshu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书种草学</span><span class="desc">官方营销学习平台</span></span></a>
+            <a class="card" href="https://www.yuque.com/popponyj/xiaohongshu" target="_blank" rel="noopener noreferrer" data-hay="小红书智库 一站式干货合集（语雀）"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书智库</span><span class="desc">一站式干货合集（语雀）</span></span></a>
+            <a class="card" href="https://www.yuque.com/xiaxiaotian/xiaohongshu/gt6it98wc7orm96i" target="_blank" rel="noopener noreferrer" data-hay="小红书运营笔记 运营笔记（语雀，需权限）"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小红书运营笔记</span><span class="desc">运营笔记（语雀，需权限）</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-A9">
+          <div class="group-head"><span class="gcode" style="color:#3B5BDB">B9</span><h3>快手与其他平台</h3><span class="gcount">7</span></div>
+          <div class="cards">
+            <a class="card" href="https://cp.kuaishou.com/article/manage/video?status=2" target="_blank" rel="noopener noreferrer" data-hay="快手创作者服务 视频上传与数据分析"><img class="ico" src="https://p66-plat.wsbkwai.com/udata/pkg/fe/favicon.70ff1fcc.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">快手创作者服务</span><span class="desc">视频上传与数据分析</span></span></a>
+            <a class="card" href="https://member.bilibili.com/platform/upload/video/frame" target="_blank" rel="noopener noreferrer" data-hay="哔哩哔哩创作中心 投稿与稿件数据"><img class="ico" src="https://static.hdslb.com/images/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">哔哩哔哩创作中心</span><span class="desc">投稿与稿件数据</span></span></a>
+            <a class="card" href="https://om.qq.com/main/creation/video" target="_blank" rel="noopener noreferrer" data-hay="腾讯内容开放平台 视频创作与分发"><img class="ico" src="https://om.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">腾讯内容开放平台</span><span class="desc">视频创作与分发</span></span></a>
+            <a class="card" href="https://baijiahao.baidu.com/builder/rc/edit?type=videoV2" target="_blank" rel="noopener noreferrer" data-hay="百家号 百度内容创作与变现"><img class="ico" src="https://baijiahao.baidu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">百家号</span><span class="desc">百度内容创作与变现</span></span></a>
+            <a class="card" href="https://mp.toutiao.com/profile_v4/index" target="_blank" rel="noopener noreferrer" data-hay="头条号 头条内容创作后台"><img class="ico" src="https://mp.toutiao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">头条号</span><span class="desc">头条内容创作后台</span></span></a>
+            <a class="card" href="https://mp.sohu.com/mpfe/v4/login" target="_blank" rel="noopener noreferrer" data-hay="搜狐号 搜狐自媒体后台"><img class="ico" src="https://mp.sohu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">搜狐号</span><span class="desc">搜狐自媒体后台</span></span></a>
+            <a class="card" href="https://stark.dewu.com/settleIn/entryProgress" target="_blank" rel="noopener noreferrer" data-hay="得物商家入驻 得物开店入驻进度"><img class="ico" src="https://stark.dewu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">得物商家入驻</span><span class="desc">得物开店入驻进度</span></span></a>
+          </div>
+        </section>
+    </section>
+    <section class="zone" id="z-C">
+      <div class="zone-head">
+        <span class="zone-badge" style="background:#8455E0">C</span>
+        <div class="zone-txt"><h2>AI 创作</h2><p>出图、出片、跑工作流，素材字体也在这</p></div>
+        <span class="zone-count">36 个入口</span>
+      </div>
+        <section class="group" id="g-B1">
+          <div class="group-head"><span class="gcode" style="color:#8455E0">C1</span><h3>生成工具</h3><span class="gcount">16</span></div>
+          <div class="cards">
+            <a class="card" href="https://jimeng.jianying.com" target="_blank" rel="noopener noreferrer" data-hay="即梦 图片与视频生成"><img class="ico" src="https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/common/images/dreamina-v1.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">即梦</span><span class="desc">图片与视频生成</span></span></a>
+            <a class="card" href="https://www.doubao.com" target="_blank" rel="noopener noreferrer" data-hay="豆包 问答、写作与创意"><img class="ico" src="https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">豆包</span><span class="desc">问答、写作与创意</span></span></a>
+            <a class="card" href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" data-hay="Midjourney 高质量出图工具"><img class="ico" src="https://favicon.im/www.midjourney.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Midjourney</span><span class="desc">高质量出图工具</span></span></a>
+            <a class="card" href="https://www.liblib.art/" target="_blank" rel="noopener noreferrer" data-hay="哩布哩布 AI 模型社区与在线绘图"><img class="ico" src="https://www.liblib.art/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">哩布哩布 AI</span><span class="desc">模型社区与在线绘图</span></span></a>
+            <a class="card" href="https://www.capcut.cn" target="_blank" rel="noopener noreferrer" data-hay="剪映 剪辑、字幕与配音"><img class="ico" src="https://lf3-s.vlabstatic.com/obj/vilab-static/ies/ulike/web/resource/fe_official/assets/imgs/lv/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">剪映</span><span class="desc">剪辑、字幕与配音</span></span></a>
+            <a class="card" href="https://klingai.kuaishou.com" target="_blank" rel="noopener noreferrer" data-hay="可灵 图生视频与运镜"><img class="ico" src="https://klingai.kuaishou.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">可灵</span><span class="desc">图生视频与运镜</span></span></a>
+            <a class="card" href="https://www.volcengine.com" target="_blank" rel="noopener noreferrer" data-hay="火山引擎 模型服务与 API"><img class="ico" src="https://portal.volccdn.com/obj/volcfe/misc/favicon.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">火山引擎</span><span class="desc">模型服务与 API</span></span></a>
+            <a class="card" href="https://xyq.jianying.com/" target="_blank" rel="noopener noreferrer" data-hay="小云雀 抖音系内容创作 Agent"><img class="ico" src="https://p26-piu.byteimg.com/tos-cn-i-8jisjyls3a/6c764ca8350d46218d462fe23ea42072~tplv-8jisjyls3a-3:0:0:q75.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">小云雀</span><span class="desc">抖音系内容创作 Agent</span></span></a>
+            <a class="card" href="https://dfcine.com/" target="_blank" rel="noopener noreferrer" data-hay="DFCine 无限画布 AI 影像创作"><img class="ico" src="https://dfcine.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">DFCine</span><span class="desc">无限画布 AI 影像创作</span></span></a>
+            <a class="card" href="https://www.coze.cn/" target="_blank" rel="noopener noreferrer" data-hay="扣子 Coze AI 办公助手与智能体搭建"><img class="ico" src="https://lf-lite-trae.toscdn.com/obj/coze-web-cn/coze-space/static/favicon3.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">扣子 Coze</span><span class="desc">AI 办公助手与智能体搭建</span></span></a>
+            <a class="card" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" data-hay="DeepSeek 通用问答与代码生成"><img class="ico" src="https://fe-static.deepseek.com/chat/icon-180.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">DeepSeek</span><span class="desc">通用问答与代码生成</span></span></a>
+            <a class="card" href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer" data-hay="文心助手 百度文心 AI 助手"><img class="ico" src="https://www.baidu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">文心助手</span><span class="desc">百度文心 AI 助手</span></span></a>
+            <a class="card" href="https://www.tongyi.com/" target="_blank" rel="noopener noreferrer" data-hay="千问 阿里 Qwen AI 助手"><img class="ico" src="https://img.alicdn.com/imgextra/i2/O1CN01taBbMS1CfyJoOt0lB_!!6000000000109-2-tps-80-80.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">千问</span><span class="desc">阿里 Qwen AI 助手</span></span></a>
+            <a class="card" href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer" data-hay="腾讯元宝 腾讯 AI 助手"><img class="ico" src="https://static.yuanbao.tencent.com/m/yuanbao-web/favicon_new@32.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">腾讯元宝</span><span class="desc">腾讯 AI 助手</span></span></a>
+            <a class="card" href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer" data-hay="Kimi 长文研读与智能体任务"><img class="ico" src="https://www.kimi.com/pwa-192.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Kimi</span><span class="desc">长文研读与智能体任务</span></span></a>
+            <a class="card" href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer" data-hay="智谱清言 GLM 大模型 AI 助手"><img class="ico" src="https://chatglm.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">智谱清言</span><span class="desc">GLM 大模型 AI 助手</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-B2">
+          <div class="group-head"><span class="gcode" style="color:#8455E0">C2</span><h3>工作流与素材</h3><span class="gcount">8</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.comfy.org" target="_blank" rel="noopener noreferrer" data-hay="ComfyUI 节点式生成工作流"><img class="ico" src="https://www.comfy.org/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">ComfyUI</span><span class="desc">节点式生成工作流</span></span></a>
+            <a class="card" href="https://civitai.com" target="_blank" rel="noopener noreferrer" data-hay="Civitai 模型与 LoRA 下载"><img class="ico" src="https://favicon.im/civitai.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Civitai</span><span class="desc">模型与 LoRA 下载</span></span></a>
+            <a class="card" href="https://huggingface.co" target="_blank" rel="noopener noreferrer" data-hay="Hugging Face 开源模型与数据集"><img class="ico" src="https://favicon.im/huggingface.co?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Hugging Face</span><span class="desc">开源模型与数据集</span></span></a>
+            <a class="card" href="https://www.pexels.com" target="_blank" rel="noopener noreferrer" data-hay="Pexels 免费可商用图片"><img class="ico" src="https://favicon.im/www.pexels.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Pexels</span><span class="desc">免费可商用图片</span></span></a>
+            <a class="card" href="https://pixabay.com" target="_blank" rel="noopener noreferrer" data-hay="Pixabay 免费图片与插画"><img class="ico" src="https://favicon.im/pixabay.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Pixabay</span><span class="desc">免费图片与插画</span></span></a>
+            <a class="card" href="https://unsplash.com" target="_blank" rel="noopener noreferrer" data-hay="Unsplash 高质量摄影素材"><img class="ico" src="https://unsplash.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Unsplash</span><span class="desc">高质量摄影素材</span></span></a>
+            <a class="card" href="https://www.iconfont.cn" target="_blank" rel="noopener noreferrer" data-hay="iconfont 图标与矢量插画"><img class="ico" src="https://www.iconfont.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">iconfont</span><span class="desc">图标与矢量插画</span></span></a>
+            <a class="card" href="https://www.hellofont.cn" target="_blank" rel="noopener noreferrer" data-hay="字由 字体预览与授权"><img class="ico" src="https://www.hellofont.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">字由</span><span class="desc">字体预览与授权</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-B3">
+          <div class="group-head"><span class="gcode" style="color:#8455E0">C3</span><h3>AI 试衣与商品图</h3><span class="gcount">5</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.yiketu.com/" target="_blank" rel="noopener noreferrer" data-hay="易可图 AI 模特试衣与商品图"><img class="ico" src="https://www.yiketu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">易可图</span><span class="desc">AI 模特试衣与商品图</span></span></a>
+            <a class="card" href="https://aiqianmian.com/worktable/real-model" target="_blank" rel="noopener noreferrer" data-hay="千面AI 真人模特换装试衣"><img class="ico" src="https://icon.horse/icon/aiqianmian.com" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">千面AI</span><span class="desc">真人模特换装试衣</span></span></a>
+            <a class="card" href="https://app.klingai.com/cn/text-to-image/new" target="_blank" rel="noopener noreferrer" data-hay="可灵文生图 文生图出图"><img class="ico" src="https://klingai.kuaishou.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">可灵文生图</span><span class="desc">文生图出图</span></span></a>
+            <a class="card" href="https://agi.taobao.com/video/imgToVideo" target="_blank" rel="noopener noreferrer" data-hay="淘天 AIGI 图生视频 商品图转视频"><img class="ico" src="https://www.taobao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘天 AIGI 图生视频</span><span class="desc">商品图转视频</span></span></a>
+            <a class="card" href="https://loginmyseller.taobao.com/?from=&amp;f=top&amp;style=&amp;sub=true&amp;redirect_url=https%3A%2F%2Fluban.taobao.com%2Fzhutu%2F%3FhideWX%3Dtrue%23%2Fmarkhome" target="_blank" rel="noopener noreferrer" data-hay="淘宝鲁班智图 智能生成商品主图"><img class="ico" src="https://loginmyseller.taobao.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">淘宝鲁班智图</span><span class="desc">智能生成商品主图</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-B4">
+          <div class="group-head"><span class="gcode" style="color:#8455E0">C4</span><h3>设计与小工具</h3><span class="gcount">7</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.gaoding.com/" target="_blank" rel="noopener noreferrer" data-hay="稿定设计 海报与电商模板"><img class="ico" src="https://www.gaoding.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">稿定设计</span><span class="desc">海报与电商模板</span></span></a>
+            <a class="card" href="https://ps.gaoding.com/#/" target="_blank" rel="noopener noreferrer" data-hay="稿定在线PS 网页版 PS 修图"><img class="ico" src="https://ps.gaoding.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">稿定在线PS</span><span class="desc">网页版 PS 修图</span></span></a>
+            <a class="card" href="https://www.alibabafonts.com/#/font" target="_blank" rel="noopener noreferrer" data-hay="阿里巴巴普惠体 免费商用字体"><img class="ico" src="https://www.alibabafonts.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">阿里巴巴普惠体</span><span class="desc">免费商用字体</span></span></a>
+            <a class="card" href="http://www.t-x-m.com/" target="_blank" rel="noopener noreferrer" data-hay="条形码生成器 商品条码与二维码生成"><img class="ico" src="https://www.t-x-m.com/images/barcode.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">条形码生成器</span><span class="desc">商品条码与二维码生成</span></span></a>
+            <a class="card" href="http://www.teshufuhao.cn/" target="_blank" rel="noopener noreferrer" data-hay="特殊符号网 可复制符号合集"><img class="ico" src="http://www.teshufuhao.cn/static/private/image/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">特殊符号网</span><span class="desc">可复制符号合集</span></span></a>
+            <a class="card" href="https://coding.tools/cn/numbers-to-roman-numerals" target="_blank" rel="noopener noreferrer" data-hay="数字转罗马 阿拉伯数字转罗马数字"><img class="ico" src="https://coding.tools/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">数字转罗马</span><span class="desc">阿拉伯数字转罗马数字</span></span></a>
+            <a class="card" href="https://ai-bot.cn/" target="_blank" rel="noopener noreferrer" data-hay="AI工具集 1000+ AI 工具导航"><img class="ico" src="https://ai-bot.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">AI工具集</span><span class="desc">1000+ AI 工具导航</span></span></a>
+          </div>
+        </section>
+    </section>
+    <section class="zone" id="z-D">
+      <div class="zone-head">
+        <span class="zone-badge" style="background:#12A594">D</span>
+        <div class="zone-txt"><h2>学习提升</h2><p>课程、读书、检索与文件处理</p></div>
+        <span class="zone-count">21 个入口</span>
+      </div>
+        <section class="group" id="g-C1">
+          <div class="group-head"><span class="gcode" style="color:#12A594">D1</span><h3>课程与阅读</h3><span class="gcount">6</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.icourse163.org" target="_blank" rel="noopener noreferrer" data-hay="中国大学MOOC 高校公开课与证书"><img class="ico" src="https://edu-image.nosdn.127.net/32a8dd2a-b9aa-4ec9-abd5-66cd8751befb.png?imageView&amp;quality=100" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">中国大学MOOC</span><span class="desc">高校公开课与证书</span></span></a>
+            <a class="card" href="https://www.xuetangx.com" target="_blank" rel="noopener noreferrer" data-hay="学堂在线 清华系在线课程"><img class="ico" src="https://proxt-cdn.xuetangx.com/fe-proxtassets/xuetangX/0329/logo.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">学堂在线</span><span class="desc">清华系在线课程</span></span></a>
+            <a class="card" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer" data-hay="哔哩哔哩 教程与实操演示"><img class="ico" src="https://www.bilibili.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">哔哩哔哩</span><span class="desc">教程与实操演示</span></span></a>
+            <a class="card" href="https://weread.qq.com" target="_blank" rel="noopener noreferrer" data-hay="微信读书 电子书与划线笔记"><img class="ico" src="https://weread.qq.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">微信读书</span><span class="desc">电子书与划线笔记</span></span></a>
+            <a class="card" href="https://book.douban.com" target="_blank" rel="noopener noreferrer" data-hay="豆瓣读书 书单与评分参考"><img class="ico" src="https://book.douban.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">豆瓣读书</span><span class="desc">书单与评分参考</span></span></a>
+            <a class="card" href="https://study.163.com/" target="_blank" rel="noopener noreferrer" data-hay="网易云课堂 成人职业技能课程"><img class="ico" src="https://study.163.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">网易云课堂</span><span class="desc">成人职业技能课程</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-C2">
+          <div class="group-head"><span class="gcode" style="color:#12A594">D2</span><h3>检索与工具</h3><span class="gcount">8</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.doubao.com" target="_blank" rel="noopener noreferrer" data-hay="豆包 AI 问答与资料整理"><img class="ico" src="https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">豆包</span><span class="desc">AI 问答与资料整理</span></span></a>
+            <a class="card" href="https://www.zhihu.com" target="_blank" rel="noopener noreferrer" data-hay="知乎 经验与专业讨论"><img class="ico" src="https://www.zhihu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">知乎</span><span class="desc">经验与专业讨论</span></span></a>
+            <a class="card" href="https://www.google.com" target="_blank" rel="noopener noreferrer" data-hay="Google 英文资料与原始来源"><img class="ico" src="https://favicon.im/www.google.com?larger=true" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Google</span><span class="desc">英文资料与原始来源</span></span></a>
+            <a class="card" href="https://www.deepl.com" target="_blank" rel="noopener noreferrer" data-hay="DeepL 长句与整篇翻译"><img class="ico" src="https://www.deepl.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">DeepL</span><span class="desc">长句与整篇翻译</span></span></a>
+            <a class="card" href="https://fanyi.caiyunapp.com" target="_blank" rel="noopener noreferrer" data-hay="彩云小译 中英对照翻译"><img class="ico" src="https://fanyi.caiyunapp.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">彩云小译</span><span class="desc">中英对照翻译</span></span></a>
+            <a class="card" href="https://smallpdf.com" target="_blank" rel="noopener noreferrer" data-hay="Smallpdf PDF 压缩与互转"><img class="ico" src="https://smallpdf.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Smallpdf</span><span class="desc">PDF 压缩与互转</span></span></a>
+            <a class="card" href="https://www.ilovepdf.com" target="_blank" rel="noopener noreferrer" data-hay="iLovePDF 合并拆分与水印"><img class="ico" src="https://www.ilovepdf.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">iLovePDF</span><span class="desc">合并拆分与水印</span></span></a>
+            <a class="card" href="https://www.baidu.com/" target="_blank" rel="noopener noreferrer" data-hay="百度 中文检索与资讯"><img class="ico" src="https://www.baidu.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">百度</span><span class="desc">中文检索与资讯</span></span></a>
+          </div>
+        </section>
+        <section class="group" id="g-C3">
+          <div class="group-head"><span class="gcode" style="color:#12A594">D3</span><h3>知识库与资料</h3><span class="gcount">7</span></div>
+          <div class="cards">
+            <a class="card" href="https://www.yuque.com/corporal/scp" target="_blank" rel="noopener noreferrer" data-hay="语雀·奢侈品 奢侈品资料库"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">语雀·奢侈品</span><span class="desc">奢侈品资料库</span></span></a>
+            <a class="card" href="https://www.yuque.com/corporal/tcct" target="_blank" rel="noopener noreferrer" data-hay="语雀·tcct 个人知识库"><img class="ico" src="https://www.yuque.com/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">语雀·tcct</span><span class="desc">个人知识库</span></span></a>
+            <a class="card" href="https://uvldut0hio.feishu.cn/wiki/RSXxww07riprogkNGctcV6YInUg?fromScene=spaceOverview" target="_blank" rel="noopener noreferrer" data-hay="飞书知识库·空间概览 知识空间总览（需登录）"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书知识库·空间概览</span><span class="desc">知识空间总览（需登录）</span></span></a>
+            <a class="card" href="https://uvldut0hio.feishu.cn/wiki/JiQYw43gCihX22kdsSdcRjbrnod?from=from_copylink" target="_blank" rel="noopener noreferrer" data-hay="飞书知识库·文档一 飞书 wiki 页面一（需登录）"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书知识库·文档一</span><span class="desc">飞书 wiki 页面一（需登录）</span></span></a>
+            <a class="card" href="https://uvldut0hio.feishu.cn/wiki/WHvvweQidi1hNFk5rQtcCWzonKf" target="_blank" rel="noopener noreferrer" data-hay="飞书知识库·文档二 飞书 wiki 页面二（需登录）"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书知识库·文档二</span><span class="desc">飞书 wiki 页面二（需登录）</span></span></a>
+            <a class="card" href="https://uvldut0hio.feishu.cn/wiki/Kys8wmCG7iubzpkdWoUcu7dWngd?from=from_copylink" target="_blank" rel="noopener noreferrer" data-hay="飞书知识库·文档三 飞书 wiki 页面三（需登录）"><img class="ico" src="https://www.feishu.cn/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">飞书知识库·文档三</span><span class="desc">飞书 wiki 页面三（需登录）</span></span></a>
+            <a class="card" href="https://chaos7.notion.site/chaos7" target="_blank" rel="noopener noreferrer" data-hay="Notion·chaos7 个人 Notion 站点"><img class="ico" src="https://chaos7.notion.site/images/favicon.ico" alt="" loading="lazy" onerror="this.classList.add('noico')"><span class="body"><span class="name">Notion·chaos7</span><span class="desc">个人 Notion 站点</span></span></a>
+          </div>
+        </section>
+    </section>
+
+    <div class="empty" id="empty">没有匹配的入口</div>
+  </main>
+
+  <footer>
+    <div class="links">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="resume.html#contact">联系</a>
+    </div>
+    <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { menu.classList.remove('open'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  var zones = Array.prototype.slice.call(document.querySelectorAll('.zone'));
+  var empty = document.getElementById('empty');
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var any = false;
+    cards.forEach(function (c) {
+      var ok = !q || c.dataset.hay.toLowerCase().indexOf(q) >= 0;
+      c.style.display = ok ? '' : 'none';
+      if (ok) any = true;
+    });
+    groups.forEach(function (g) {
+      var vis = g.querySelectorAll('.card:not([style*="none"])').length > 0;
+      g.style.display = vis ? '' : 'none';
+    });
+    zones.forEach(function (z) {
+      var vis = z.querySelectorAll('.group:not([style*="none"])').length > 0;
+      z.style.display = vis ? '' : 'none';
+    });
+    empty.classList.toggle('show', !any);
+  }
+  input.addEventListener('input', apply);
+
+  var btnLocal = document.getElementById('btnLocal');
+  var btnBaidu = document.getElementById('btnBaidu');
+  var btnGoogle = document.getElementById('btnGoogle');
+  var mode = 'local';
+  var PH = { local: '搜索站点、分类或用途', baidu: '输入关键词，用百度搜索', google: '输入关键词，用谷歌搜索' };
+  function setMode(m) {
+    mode = m;
+    btnLocal.classList.toggle('is-on', m === 'local');
+    btnBaidu.classList.toggle('is-on', m === 'baidu');
+    btnGoogle.classList.toggle('is-on', m === 'google');
+    input.placeholder = PH[m];
+  }
+  function goSearch(engine) {
+    var kw = input.value.trim();
+    if (!kw) { setMode(engine); input.focus(); return; }
+    var url = engine === 'google'
+      ? 'https://www.google.com/search?q=' + encodeURIComponent(kw)
+      : 'https://www.baidu.com/s?wd=' + encodeURIComponent(kw);
+    window.open(url, '_blank', 'noopener');
+  }
+  btnLocal.addEventListener('click', function () { setMode('local'); apply(); input.focus(); });
+  btnBaidu.addEventListener('click', function () { goSearch('baidu'); });
+  btnGoogle.addEventListener('click', function () { goSearch('google'); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (mode === 'baidu') goSearch('baidu');
+      else if (mode === 'google') goSearch('google');
+      else apply();
+    }
+  });
+})();
+</script>
+<script id="hero-js">
+(function () {
+  var WD = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  var CODE = { 0: "晴", 1: "大致晴", 2: "多云", 3: "阴", 45: "有雾", 48: "雾凇", 51: "小毛雨", 53: "毛毛雨", 55: "较强毛雨",
+    56: "冻毛雨", 57: "冻毛雨", 61: "小雨", 63: "中雨", 65: "大雨", 66: "冻雨", 67: "冻雨", 71: "小雪", 73: "中雪", 75: "大雪",
+    77: "米雪", 80: "阵雨", 81: "较强阵雨", 82: "强阵雨", 85: "阵雪", 86: "强阵雪", 95: "雷阵雨", 96: "雷阵雨伴冰雹", 99: "强雷雨伴冰雹" };
+  var ICO = { 0: "☀️", 1: "🌤️", 2: "⛅", 3: "☁️", 45: "🌫️", 48: "🌫️", 51: "🌦️", 53: "🌦️", 55: "🌦️", 61: "🌧️", 63: "🌧️", 65: "🌧️",
+    66: "🌧️", 67: "🌧️", 71: "🌨️", 73: "🌨️", 75: "❄️", 77: "🌨️", 80: "🌦️", 81: "🌧️", 82: "⛈️", 85: "🌨️", 86: "❄️", 95: "⛈️", 96: "⛈️", 99: "⛈️" };
+  var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+  var qDate = document.getElementById("hDate");
+  if (qDate) qDate.textContent = "上海 · " + (m < 10 ? "0" : "") + m + "月" + (d < 10 ? "0" : "") + d + "日 " + WD[now.getDay()];
+  function paint(cur, max, min, code, wind) {
+    var t = document.getElementById("hTemp"), w = document.getElementById("hWx"), s = document.getElementById("hSub");
+    if (t) t.textContent = Math.round(cur);
+    if (w) w.textContent = (ICO[code] || "🌡️") + " " + (CODE[code] || "天气");
+    if (s) s.textContent = "今日 " + Math.round(max) + "° / " + Math.round(min) + "°" + (wind != null ? "　·　风速 " + Math.round(wind) + " km/h" : "") + "　·　Open-Meteo";
+  }
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=31.2304&longitude=121.4737"
+    + "&current=temperature_2m,weather_code,wind_speed_10m"
+    + "&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FShanghai&forecast_days=1";
+  fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+    var c = j.current || {}, dl = j.daily || {};
+    paint(c.temperature_2m, dl.temperature_2m_max[0], dl.temperature_2m_min[0], c.weather_code, c.wind_speed_10m);
+  }).catch(function () {
+    var w = document.getElementById("hWx"), s = document.getElementById("hSub");
+    if (w) w.textContent = "天气暂不可用";
+    if (s) s.textContent = "今日上海";
+  });
+})();
+</script>
+</body>
+</html>
