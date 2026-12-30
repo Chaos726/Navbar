@@ -254,6 +254,18 @@
   .recent-card .rname { margin: 4px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
   .recent-card .rmetric { display: inline-block; margin-top: 6px; font-size: 12px; line-height: 20px; font-weight: 500; color: var(--blue); }
 
+  /* ───────── 合作 ───────── */
+  .partner-banner {
+    display: block;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease-out;
+  }
+  .partner-banner img { display: block; width: 100%; height: auto; }
+  .partner-banner:active { transform: scale(.985); }
+
   /* ───────── 个人履历 ───────── */
   .resume {
     padding: 22px;
@@ -445,7 +457,8 @@
       <a href="resume.html">履历</a>
       <a href="bookmarks.html">导航</a>
       <a href="downloads.html">下载</a>
-      <a href="#contact">联系</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
     </nav>
   </header>
 
@@ -568,6 +581,14 @@
           <p class="rname">融资智能助手</p>
           <span class="rmetric">七步闭环流程</span>
         </div>
+      </a>
+    </section>
+
+    <!-- 合作 -->
+    <section id="collab" class="reveal">
+      <div class="head"><h2>合作</h2><a class="more" href="collaboration.html">全部合作方</a></div>
+      <a class="partner-banner" href="collaboration.html">
+        <img src="assets/cover-partners.jpg?v=1" alt="合作：和这些品牌、达人，一起把事做成">
       </a>
     </section>
 
@@ -718,7 +739,9 @@
       <a href="resume.html">履历</a>
       <a href="bookmarks.html">导航</a>
       <a href="downloads.html">下载</a>
-      <a href="#contact">联系</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+      <a href="sitemap.html">网站地图</a>
     </div>
     <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
   </footer>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>联系</title>
+<style>
+  :root {
+    --ink: #1D1D1F;
+    --sub: #6E6E73;
+    --mute: #86868B;
+    --line: #E8E8ED;
+    --bg2: #F5F5F7;
+    --blue: #0071E3;
+    --link: #0066CC;
+    --green: #34C759;
+    --r-lg: 26px;
+    --r-md: 24px;
+    --r-sm: 22px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+            "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+                    "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI",
+                    Arial, sans-serif;
+    --font-num: "SF Pro Display", "SF Pro Text", -apple-system, "Helvetica Neue",
+                "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  /* ───────── 导航 ───────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 12px 0 20px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+  .icon-btn {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border: 0; background: none; padding: 0;
+    color: var(--ink); cursor: pointer;
+    border-radius: 22px;
+    transition: background-color .16s ease-out;
+  }
+  .icon-btn:active { background: rgba(0, 0, 0, .06); }
+  .icon-btn svg { width: 24px; height: 24px; }
+
+  .menu {
+    position: absolute;
+    top: 56px; right: 12px;
+    z-index: 30;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(250, 250, 252, .9);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    opacity: 0;
+    transform: scale(.92);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity .18s ease-out, transform .2s var(--ease);
+  }
+  .menu.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .menu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu a:active { background: rgba(0, 0, 0, .06); }
+
+  /* ───────── 通用区块 ───────── */
+  section { padding: 0 20px 40px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .head h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.015em; }
+  .head .more { font-size: 15px; color: var(--link); text-decoration: none; }
+
+  /* ───────── Hero ───────── */
+  .hero { padding: 40px 20px 26px; text-align: center; }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--mute); }
+  .hero h1 {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 46px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .hero p { margin: 14px 0 0; font-size: 15px; line-height: 24px; color: var(--sub); }
+
+  .hero .seq {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .62s ease-out, transform .62s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .hero.in .seq { opacity: 1; transform: none; }
+  .hero h1 .seq { display: inline-block; }
+
+  /* 状态条 */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    padding: 0 14px;
+    height: 30px;
+    border-radius: 980px;
+    background: var(--bg2);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+  /* ───────── 联系方式列表 ───────── */
+  .list { border-radius: var(--r-sm); background: var(--bg2); overflow: hidden; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .row + .row { border-top: 1px solid #E2E2E7; }
+  .row:active { transform: scale(.985); background: #EDEDF0; }
+  .ico {
+    flex: none;
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    display: grid; place-items: center;
+    color: var(--ink);
+  }
+  .ico svg { width: 22px; height: 22px; }
+  .row .col { flex: 1; min-width: 0; }
+  .row .t { font-size: 16px; line-height: 22px; font-weight: 600; }
+  .row .d { margin-top: 3px; font-size: 13px; line-height: 19px; color: var(--sub); word-break: break-all; }
+  .row .tag {
+    flex: none;
+    height: 26px;
+    display: grid; place-items: center;
+    padding: 0 10px;
+    border-radius: 980px;
+    background: #FFFFFF;
+    font-size: 12px;
+    color: var(--link);
+    white-space: nowrap;
+  }
+  .row .tag.copy { color: var(--sub); }
+
+  /* ───────── 二维码卡 ───────── */
+  .qr-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+  }
+  .qr-card img {
+    flex: none;
+    width: 104px; height: 104px;
+    padding: 6px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    object-fit: contain;
+  }
+  .qr-card .col { flex: 1; min-width: 0; }
+  .qr-card .t { font-size: 17px; line-height: 24px; font-weight: 600; }
+  .qr-card .d { margin-top: 6px; font-size: 13px; line-height: 20px; color: var(--sub); }
+
+  /* ───────── 快捷入口 ───────── */
+  .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qcard {
+    padding: 18px;
+    border-radius: var(--r-md);
+    background: var(--bg2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s var(--ease), background-color .16s ease-out;
+  }
+  .qcard:active { transform: scale(.975); background: #EDEDF0; }
+  .qcard .k { font-size: 13px; color: var(--mute); }
+  .qcard .t { margin-top: 8px; font-size: 17px; line-height: 24px; font-weight: 600; }
+  .qcard .d { margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--sub); }
+
+  /* ───────── 主按钮 ───────── */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border-radius: 980px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .16s ease-out, filter .16s ease-out;
+  }
+  .btn:active { transform: scale(.97); filter: brightness(.92); }
+
+  /* ───────── 说明 ───────── */
+  .note {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--sub);
+  }
+
+  /* ───────── 页脚 ───────── */
+  footer { padding: 24px 20px 20px; background: var(--bg2); border-top: 1px solid #D2D2D7; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer .links a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--mute); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero .seq { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- 导航 -->
+  <header class="nav">
+    <a class="brand" href="#top">联系</a>
+    <button class="icon-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero reveal">
+      <p class="eyebrow seq" style="--d:0s">联系 · 2026</p>
+      <h1><span class="seq" style="--d:.08s">随时可以</span><br><span class="seq" style="--d:.16s">聊聊。</span></h1>
+      <p class="seq" style="--d:.26s">看作品、问项目、聊岗位，都可以直接找我。<br>上海坐班，电商运营与直播运营方向。</p>
+      <div class="seq status" style="--d:.34s"><span class="dot"></span>本周可约 · 随时可以聊</div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="reveal">
+      <div class="head"><h2>联系方式</h2></div>
+      <div class="list">
+        <a class="row" href="mailto:daimon726@qq.com">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M4 8l8 5.2L20 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <div class="col"><div class="t">邮箱</div><div class="d">daimon726@qq.com</div></div>
+          <span class="tag">写邮件</span>
+        </a>
+        <a class="row" href="tel:13918047833">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 4.5h3l1.5 4-2 1.4a12 12 0 006 6l1.4-2 4 1.5v3c0 1.1-.9 2-2 2A16 16 0 015.5 6.5c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <div class="col"><div class="t">电话</div><div class="d">139-1804-7833</div></div>
+          <span class="tag">拨号</span>
+        </a>
+        <div class="row">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <div class="col"><div class="t">位置</div><div class="d">上海 · 嘉定江桥</div></div>
+          <span class="tag copy">可面谈</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 微信二维码 -->
+    <section class="reveal">
+      <div class="head"><h2>加个微信</h2></div>
+      <div class="qr-card">
+        <img src="assets/qrcode.jpg" alt="储涛涛微信二维码">
+        <div class="col">
+          <div class="t">扫码添加好友</div>
+          <div class="d">备注一句来意就行，看到会回。手机可以先截图，再用微信「扫一扫」从相册识别。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷入口 -->
+    <section class="reveal">
+      <div class="head"><h2>先看看这些</h2></div>
+      <div class="quick">
+        <a class="qcard" href="resume.html">
+          <div class="k">履历</div>
+          <div class="t">16 年经历</div>
+          <div class="d">经历 · 业绩 · 学历</div>
+        </a>
+        <a class="qcard" href="portfolio.html">
+          <div class="k">作品集</div>
+          <div class="t">26 个项目</div>
+          <div class="d">运营 · 数据 · 设计</div>
+        </a>
+        <a class="qcard" href="collaboration.html">
+          <div class="k">合作</div>
+          <div class="t">品牌与达人</div>
+          <div class="d">11 品牌 · 7 达人</div>
+        </a>
+        <a class="qcard" href="downloads.html">
+          <div class="k">下载</div>
+          <div class="t">简历与方案</div>
+          <div class="d">16 份资料</div>
+        </a>
+      </div>
+      <div class="note">面试、看方案、要简历原件都可以直接说，不需要客套。工作日白天电话最容易接通，微信随时。</div>
+    </section>
+
+    <!-- 主按钮 -->
+    <section class="reveal">
+      <a class="btn" href="mailto:daimon726@qq.com?subject=%E7%9C%8B%E4%BA%86%E4%BD%A0%E7%9A%84%E4%B8%AA%E4%BA%BA%E7%AB%99">写封邮件给我</a>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="links">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+      <a href="sitemap.html">网站地图</a>
+    </div>
+    <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
+  </footer>
+</div>
+
+<script>(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    if (reduce) { hero.classList.add('in'); }
+    else { requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); }, 60); }); }
+  }
+
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { menu.classList.remove('open'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+})();</script>
+</body>
+</html>

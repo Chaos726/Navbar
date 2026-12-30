@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Instagram 达人</title>
+<style>
+  :root {
+    --ink: #1D1D1F;
+    --sub: #6E6E73;
+    --mute: #86868B;
+    --line: #E8E8ED;
+    --bg2: #F5F5F7;
+    --blue: #0071E3;
+    --link: #0066CC;
+    --green: #34C759;
+    --r-lg: 26px;
+    --r-md: 24px;
+    --r-sm: 22px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+            "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+                    "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI",
+                    Arial, sans-serif;
+    --font-num: "SF Pro Display", "SF Pro Text", -apple-system, "Helvetica Neue",
+                "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  /* ───────── 导航（全站统一） ───────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 12px 0 20px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+  .icon-btn {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border: 0; background: none; padding: 0;
+    color: var(--ink); cursor: pointer;
+    border-radius: 22px;
+    transition: background-color .16s ease-out;
+  }
+  .icon-btn:active { background: rgba(0, 0, 0, .06); }
+  .icon-btn svg { width: 24px; height: 24px; }
+
+  .menu {
+    position: absolute;
+    top: 56px; right: 12px;
+    z-index: 30;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(250, 250, 252, .9);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    opacity: 0;
+    transform: scale(.92);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity .18s ease-out, transform .2s var(--ease);
+  }
+  .menu.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .menu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu a:active { background: rgba(0, 0, 0, .06); }
+
+  /* ───────── 内容容器 ───────── */
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 12px 20px 40px;
+  }
+
+  /* ───────── Hero ───────── */
+  .eyebrow { margin: 0; font-size: 15px; font-weight: 500; color: var(--blue); }
+  .hero h1 {
+    margin: 14px 0 0;
+    font-size: 34px;
+    line-height: 44px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .hero p {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 25px;
+    color: var(--sub);
+  }
+  .hero .seq {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .62s ease-out, transform .62s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .hero.in .seq { opacity: 1; transform: none; }
+
+  /* 顶部海报：通栏铺满 */
+  .hero.poster { margin: 2px 0 0; border-radius: 28px; overflow: hidden; background: var(--bg2); }
+  .hero.poster img { display: block; width: 100%; height: auto; border-radius: 28px; }
+
+  /* ───────── 数据概览 ───────── */
+  .stats {
+    display: flex;
+    padding: 20px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+  }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .stat .num {
+    font-family: var(--font-num);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .stat .label { font-size: 13px; line-height: 18px; color: var(--sub); text-align: center; }
+
+  /* ───────── 区块标题行 ───────── */
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .head h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+  .head .more { font-size: 15px; line-height: 34px; color: var(--link); text-decoration: none; }
+
+  /* ───────── 合作品牌（双列） ───────── */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .tile:active { transform: scale(.98); background: #EDEDF0; }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 58px;
+    padding: 0 12px;
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+    background: #1D1D1F;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .mark img { display: block; height: 30px; width: auto; max-width: 100%; object-fit: contain; }
+  .mark.fill { background: #1D1D1F; }
+  .mark.fill img { height: 34px; }
+  .mark.dl { background: #1D1D1F; }
+  .mark.dl img { height: 30px; }
+  .mark.disc img { height: 34px; }
+  .mark.ax img { height: auto; width: 90px; }
+  .mark.ws img { height: auto; width: 90px; }
+  .mark.nt img { height: auto; width: 90px; }
+  .mark.or img { height: 34px; width: auto; }
+  .mark.kw img { height: auto; width: 90px; }
+  .mark.in img { height: 17px; width: auto; }
+  .mark.os img { height: auto; width: 100px; }
+  .mark.hl img { height: auto; width: 90px; }
+  .mark.gf img { height: 30px; width: auto; }
+  .mark.sv img { height: 17px; width: 90px; object-fit: contain; }
+  .mark.la img { height: 34px; width: 34px; object-fit: contain; }
+  .mark.sk img { height: 15px; width: auto; }
+  .mark.fl img { height: 14px; width: auto; }
+  .mark.st img { height: 14px; width: auto; }
+  .mark.jl img { height: 30px; width: auto; }
+  .mark.zs img { width: 100px; height: auto; }
+  .mark.ap img { height: 34px; width: auto; }
+  .mark.hw img { height: 14px; width: auto; }
+  .tile .body { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 0 10px; }
+  .tile .name { font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 980px;
+    background: #FFFFFF;
+    font-size: 10px;
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  .tile .meta { font-size: 12px; line-height: 18px; color: var(--sub); }
+
+
+  /* ───────── 主播（横向卡片） ───────── */
+  .head .head-note { font-size: 13px; line-height: 20px; color: var(--sub); }
+  .hosts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 206px;
+    padding: 20px 14px 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .host:active { transform: scale(.98); background: #EDEDF0; }
+  .host .host-avatar {
+    display: grid;
+    place-items: center;
+    width: 52px; height: 52px;
+    margin-bottom: auto;
+    border-radius: 50%;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .host .host-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-align: center;
+  }
+  .host .chip { margin-top: 6px; background: #FFFFFF; }
+
+  /* 图片主播卡（整图铺满 + 玻璃渐变文字层） */
+  .host.photo {
+    position: relative;
+    display: block;
+    padding: 0;
+    height: 206px;
+    overflow: hidden;
+    background: #14161A;
+  }
+  .host.photo .host-bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .host.photo .glass {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 126px;
+    background: linear-gradient(to top, rgba(10,10,12,.74) 0%, rgba(10,10,12,.42) 42%, rgba(10,10,12,0) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-mask-image: linear-gradient(to top, #000 34%, rgba(0,0,0,.55) 70%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 34%, rgba(0,0,0,.55) 70%, transparent 100%);
+    pointer-events: none;
+  }
+  .host.photo .glass::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0));
+  }
+  .host.photo .host-foot {
+    position: absolute;
+    left: 0; right: 0; bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .host.photo .host-name { color: #FFFFFF; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+  .host.photo .host-chips { display: flex; gap: 6px; }
+  .host.photo .chip {
+    margin-top: 0;
+    background: rgba(255,255,255,.20);
+    border: 1px solid rgba(255,255,255,.28);
+    color: #FFFFFF;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* ───────── 达人（四列同块） ───────── */
+  .creators {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    overflow: hidden;
+  }
+  .cgroup { margin-bottom: 26px; }
+  .cgroup:last-child { margin-bottom: 0; }
+  .cglabel {
+    margin: 0 0 10px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--blue);
+  }
+  .creators.empty { min-height: 118px; }
+  .crow {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .crow .creator { flex: 1 1 0; }
+  .crow.last { justify-content: flex-start; }
+  .crow.last .creator { flex: 0 0 25%; }
+  .gline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0, 0, 0, .10);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .gline.c1 { left: calc(25% + 5px); }
+  .gline.c2 { left: calc(50%); }
+  .gline.c3 { left: calc(75% - 5px); }
+  .hline {
+    flex: 0 0 auto;
+    height: 1px;
+    width: calc(100% + 20px);
+    margin: 0 -10px;
+    background: rgba(0, 0, 0, .10);
+  }
+  .creator {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+  }
+  .creator .name {
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .creator.ins .name {
+    font-size: 11px;
+    letter-spacing: -.02em;
+  }
+  .creator .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    overflow: hidden;
+  }
+  .creator .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .creator .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 100%;
+  }
+  .creator .chips .chip { padding: 0 5px; }
+
+  /* ───────── 说明 ───────── */
+  .note {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--sub);
+  }
+
+  /* ───────── 联系区 ───────── */
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 20px calc(44px + env(safe-area-inset-bottom));
+    background: #000000;
+    text-align: center;
+  }
+  .cta h2 {
+    margin: 0;
+    font-size: 30px; line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    color: #F5F5F7;
+  }
+  .cta p { margin: 0; font-size: 15px; line-height: 22px; color: #A1A1A6; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0 30px;
+    border-radius: 980px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .16s ease-out, filter .16s ease-out;
+  }
+  .btn:active { transform: scale(.97); filter: brightness(.9); }
+
+  /* ───────── 页脚（全站统一） ───────── */
+  footer { padding: 24px 20px 20px; background: var(--bg2); border-top: 1px solid #D2D2D7; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer .links a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--mute); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero .seq { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+  .more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .more:hover { opacity: .72; }
+  .cglabel a { color: inherit; text-decoration: none; }
+  .cglabel a:hover { opacity: .72; }
+
+  /* 去掉与页头重复的标题后补一点上间距 */
+  .wrap { padding-top: 18px; }
+  section#hosts, section#brands { padding-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="page" id="top">
+  <!-- 导航 -->
+  <header class="nav">
+    <a class="brand" href="collaboration.html">Instagram 达人</a>
+    <button class="icon-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+
+
+<div class="cgroup">
+      <div class="creators">
+        <span class="gline c1"></span>
+        <span class="gline c2"></span>
+        <span class="gline c3"></span>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/puckmoonen/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-puckmoonen.png?v=1" alt="puckmoonen"></span>
+            <div class="name">puckmoonen</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/ann_pow/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-ann_pow.png?v=1" alt="ann_pow"></span>
+            <div class="name">ann_pow</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/bertoniiii/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-bertoniiii.png?v=1" alt="bertoniiii"></span>
+            <div class="name">bertoniiii</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/jomeri929/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-jomeri929.png?v=1" alt="jomeri929"></span>
+            <div class="name">jomeri929</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/2_jining_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-2_jining_.png?v=1" alt="2_jining_"></span>
+            <div class="name">2_jining_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/elisascarlatta/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-elisascarlatta.png?v=1" alt="elisascarlatta"></span>
+            <div class="name">elisascarlatta</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/sports_bong/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-sports_bong.png?v=1" alt="sports_bong"></span>
+            <div class="name">sports_bong</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/mindy_cycling/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-mindy_cycling.png?v=1" alt="mindy_cycling"></span>
+            <div class="name">mindy_cycling</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/haedong_e/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-haedong_e.png?v=1" alt="haedong_e"></span>
+            <div class="name">haedong_e</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/shesblanc/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-shesblanc.png?v=1" alt="shesblanc"></span>
+            <div class="name">shesblanc</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/hyundung__minji/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-hyundung__minji.png?v=1" alt="hyundung__minji"></span>
+            <div class="name">hyundung__minji</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/genieriding/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-genieriding.png?v=1" alt="genieriding"></span>
+            <div class="name">genieriding</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/hyoninii/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-hyoninii.png?v=1" alt="hyoninii"></span>
+            <div class="name">hyoninii</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/crazy_scandinavian/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-crazy_scandinavian.png?v=1" alt="crazy_scandinavian"></span>
+            <div class="name">crazy_scandinavian</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/songha.sky/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-songha.sky.png?v=1" alt="songha.sky"></span>
+            <div class="name">songha.sky</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/ssong.xi/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-ssong.xi.png?v=1" alt="ssong.xi"></span>
+            <div class="name">ssong.xi</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/rayoon_k/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-rayoon_k.png?v=1" alt="rayoon_k"></span>
+            <div class="name">rayoon_k</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/bongji_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-bongji_.png?v=1" alt="bongji_"></span>
+            <div class="name">bongji_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/ming__ddo_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-ming__ddo_.png?v=1" alt="ming__ddo_"></span>
+            <div class="name">ming__ddo_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/yeo_zzy/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-yeo_zzy.png?v=1" alt="yeo_zzy"></span>
+            <div class="name">yeo_zzy</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/yehyun__oo/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-yehyun__oo.png?v=1" alt="yehyun__oo"></span>
+            <div class="name">yehyun__oo</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/___tamin___/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-___tamin___.png?v=1" alt="___tamin___"></span>
+            <div class="name">___tamin___</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/jjini_rise/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-jjini_rise.png?v=1" alt="jjini_rise"></span>
+            <div class="name">jjini_rise</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/m__heego/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-m__heego.png?v=1" alt="m__heego"></span>
+            <div class="name">m__heego</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/jomi.__.z/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-jomi.__.z.png?v=1" alt="jomi.__.z"></span>
+            <div class="name">jomi.__.z</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/zabeen_e/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-zabeen_e.png?v=1" alt="zabeen_e"></span>
+            <div class="name">zabeen_e</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/_minarrii/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-_minarrii.png?v=1" alt="_minarrii"></span>
+            <div class="name">_minarrii</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/ss0_0na/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-ss0_0na.png?v=1" alt="ss0_0na"></span>
+            <div class="name">ss0_0na</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/ymr417/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-ymr417.png?v=1" alt="ymr417"></span>
+            <div class="name">ymr417</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/__zziaaan/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-__zziaaan.png?v=1" alt="__zziaaan"></span>
+            <div class="name">__zziaaan</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/sso_everyday/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-sso_everyday.png?v=1" alt="sso_everyday"></span>
+            <div class="name">sso_everyday</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/sovely_rider/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-sovely_rider.png?v=1" alt="sovely_rider"></span>
+            <div class="name">sovely_rider</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/bini0208_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-bini0208_.png?v=1" alt="bini0208_"></span>
+            <div class="name">bini0208_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/rider_nging/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-rider_nging.png?v=1" alt="rider_nging"></span>
+            <div class="name">rider_nging</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/high_doori/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-high_doori.png?v=1" alt="high_doori"></span>
+            <div class="name">high_doori</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/miinjookiim/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-miinjookiim.png?v=1" alt="miinjookiim"></span>
+            <div class="name">miinjookiim</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow">
+<a class="creator ins" href="https://www.instagram.com/b_o__r_a_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-b_o__r_a_.png?v=1" alt="b_o__r_a_"></span>
+            <div class="name">b_o__r_a_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/lemonrider_/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-lemonrider_.png?v=1" alt="lemonrider_"></span>
+            <div class="name">lemonrider_</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/yajhu1128/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-yajhu1128.png?v=1" alt="yajhu1128"></span>
+            <div class="name">yajhu1128</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/mjoon2123/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-mjoon2123.png?v=1" alt="mjoon2123"></span>
+            <div class="name">mjoon2123</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+
+        <div class="hline"></div>
+
+        <div class="crow last">
+<a class="creator ins" href="https://www.instagram.com/chae2_dailylife/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-chae2_dailylife.png?v=1" alt="chae2_dailylife"></span>
+            <div class="name">chae2_dailylife</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/si__dda/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-si__dda.png?v=1" alt="si__dda"></span>
+            <div class="name">si__dda</div>
+            <span class="chip">INS</span>
+          </a>
+<a class="creator ins" href="https://www.instagram.com/rider_joohyun/" target="_blank" rel="noopener">
+            <span class="avatar"><img src="assets/creator-ins-rider_joohyun.png?v=1" alt="rider_joohyun"></span>
+            <div class="name">rider_joohyun</div>
+            <span class="chip">INS</span>
+          </a>
+        </div>
+      </div>
+      </div>
+
+  </div>
+
+  <!-- 联系区 -->
+  <section class="cta reveal" id="contact">
+    <h2>想一起做点事？</h2>
+    <p>直播代运营 · 达人分销 · 电商视觉与官网</p>
+    <a class="btn" href="contact.html">聊聊联系方式</a>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="links">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+      <a href="sitemap.html">网站地图</a>
+    </div>
+    <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    if (reduce) { hero.classList.add('in'); }
+    else { requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); }, 60); }); }
+  }
+
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { menu.classList.remove('open'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+})();
+</script>
+</body>
+</html>
