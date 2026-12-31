@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>微博达人</title>
+<style>
+  :root {
+    --ink: #1D1D1F;
+    --sub: #6E6E73;
+    --mute: #86868B;
+    --line: #E8E8ED;
+    --bg2: #F5F5F7;
+    --blue: #0071E3;
+    --link: #0066CC;
+    --green: #34C759;
+    --r-lg: 26px;
+    --r-md: 24px;
+    --r-sm: 22px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+            "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+                    "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI",
+                    Arial, sans-serif;
+    --font-num: "SF Pro Display", "SF Pro Text", -apple-system, "Helvetica Neue",
+                "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  /* ───────── 导航（全站统一） ───────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 12px 0 20px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+  .icon-btn {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border: 0; background: none; padding: 0;
+    color: var(--ink); cursor: pointer;
+    border-radius: 22px;
+    transition: background-color .16s ease-out;
+  }
+  .icon-btn:active { background: rgba(0, 0, 0, .06); }
+  .icon-btn svg { width: 24px; height: 24px; }
+
+  .menu {
+    position: absolute;
+    top: 56px; right: 12px;
+    z-index: 30;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(250, 250, 252, .9);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    opacity: 0;
+    transform: scale(.92);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity .18s ease-out, transform .2s var(--ease);
+  }
+  .menu.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .menu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu a:active { background: rgba(0, 0, 0, .06); }
+
+  /* ───────── 内容容器 ───────── */
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 20px 40px;
+  }
+
+  /* ───────── Hero ───────── */
+  .eyebrow { margin: 0; font-size: 15px; font-weight: 500; color: var(--blue); }
+  .hero h1 {
+    margin: 14px 0 0;
+    font-size: 34px;
+    line-height: 44px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .hero p {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 25px;
+    color: var(--sub);
+  }
+  .hero .seq {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .62s ease-out, transform .62s var(--ease);
+    transition-delay: var(--d, 0s);
+  }
+  .hero.in .seq { opacity: 1; transform: none; }
+
+  /* 顶部海报：通栏铺满 */
+  .hero.poster { margin: 2px 0 0; border-radius: 28px; overflow: hidden; background: var(--bg2); }
+  .hero.poster img { display: block; width: 100%; height: auto; border-radius: 28px; }
+
+  /* ───────── 数据概览 ───────── */
+  .stats {
+    display: flex;
+    padding: 20px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+  }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .stat .num {
+    font-family: var(--font-num);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .stat .label { font-size: 13px; line-height: 18px; color: var(--sub); text-align: center; }
+
+  /* ───────── 区块标题行 ───────── */
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .head h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+  .head .more { font-size: 15px; line-height: 34px; color: var(--link); text-decoration: none; }
+
+  /* ───────── 合作品牌（双列） ───────── */
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .tile:active { transform: scale(.98); background: #EDEDF0; }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 58px;
+    padding: 0 12px;
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+    background: #1D1D1F;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .mark img { display: block; height: 30px; width: auto; max-width: 100%; object-fit: contain; }
+  .mark.fill { background: #1D1D1F; }
+  .mark.fill img { height: 34px; }
+  .mark.dl { background: #1D1D1F; }
+  .mark.dl img { height: 30px; }
+  .mark.disc img { height: 34px; }
+  .mark.ax img { height: auto; width: 90px; }
+  .mark.ws img { height: auto; width: 90px; }
+  .mark.nt img { height: auto; width: 90px; }
+  .mark.or img { height: 34px; width: auto; }
+  .mark.kw img { height: auto; width: 90px; }
+  .mark.in img { height: 17px; width: auto; }
+  .mark.os img { height: auto; width: 100px; }
+  .mark.hl img { height: auto; width: 90px; }
+  .mark.gf img { height: 30px; width: auto; }
+  .mark.sv img { height: 17px; width: 90px; object-fit: contain; }
+  .mark.la img { height: 34px; width: 34px; object-fit: contain; }
+  .mark.sk img { height: 15px; width: auto; }
+  .mark.fl img { height: 14px; width: auto; }
+  .mark.st img { height: 14px; width: auto; }
+  .mark.jl img { height: 30px; width: auto; }
+  .mark.zs img { width: 100px; height: auto; }
+  .mark.ap img { height: 34px; width: auto; }
+  .mark.hw img { height: 14px; width: auto; }
+  .tile .body { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 0 10px; }
+  .tile .name { font-size: 12px; line-height: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 980px;
+    background: #FFFFFF;
+    font-size: 10px;
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  .tile .meta { font-size: 12px; line-height: 18px; color: var(--sub); }
+
+
+  /* ───────── 主播（横向卡片） ───────── */
+  .head .head-note { font-size: 13px; line-height: 20px; color: var(--sub); }
+  .hosts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 206px;
+    padding: 20px 14px 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .host:active { transform: scale(.98); background: #EDEDF0; }
+  .host .host-avatar {
+    display: grid;
+    place-items: center;
+    width: 52px; height: 52px;
+    margin-bottom: auto;
+    border-radius: 50%;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .host .host-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-align: center;
+  }
+  .host .chip { margin-top: 6px; background: #FFFFFF; }
+
+  /* 图片主播卡（整图铺满 + 玻璃渐变文字层） */
+  .host.photo {
+    position: relative;
+    display: block;
+    padding: 0;
+    height: 206px;
+    overflow: hidden;
+    background: #14161A;
+  }
+  .host.photo .host-bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .host.photo .glass {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 126px;
+    background: linear-gradient(to top, rgba(10,10,12,.74) 0%, rgba(10,10,12,.42) 42%, rgba(10,10,12,0) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-mask-image: linear-gradient(to top, #000 34%, rgba(0,0,0,.55) 70%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 34%, rgba(0,0,0,.55) 70%, transparent 100%);
+    pointer-events: none;
+  }
+  .host.photo .glass::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0));
+  }
+  .host.photo .host-foot {
+    position: absolute;
+    left: 0; right: 0; bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .host.photo .host-name { color: #FFFFFF; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+  .host.photo .host-chips { display: flex; gap: 6px; }
+  .host.photo .chip {
+    margin-top: 0;
+    background: rgba(255,255,255,.20);
+    border: 1px solid rgba(255,255,255,.28);
+    color: #FFFFFF;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* ───────── 达人（四列同块） ───────── */
+  .creators {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 10px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    overflow: hidden;
+  }
+  .cgroup { margin-bottom: 20px; }
+  .cgroup:last-child { margin-bottom: 0; }
+  .cglabel {
+    margin: 0 0 10px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--blue);
+  }
+  .creators.empty { min-height: 118px; }
+  .crow {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .crow .creator { flex: 1 1 0; }
+  .crow.last { justify-content: flex-start; }
+  .crow.last .creator { flex: 0 0 25%; }
+  .gline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0, 0, 0, .10);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .gline.c1 { left: calc(25% + 5px); }
+  .gline.c2 { left: calc(50%); }
+  .gline.c3 { left: calc(75% - 5px); }
+  .hline {
+    flex: 0 0 auto;
+    height: 1px;
+    width: calc(100% + 20px);
+    margin: 0 -10px;
+    background: rgba(0, 0, 0, .10);
+  }
+  .creator {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+  }
+  .creator .name {
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-align: center;
+    max-width: 100%;
+  }
+  .creator.ins .name {
+    font-size: 11px;
+    letter-spacing: -.02em;
+  }
+  .creator .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #1D1D1F;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    overflow: hidden;
+  }
+  .creator .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .creator .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 3px;
+    max-width: 100%;
+  }
+  .creator .chips .chip { padding: 0 5px; }
+
+  /* ───────── 说明 ───────── */
+  .note {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: var(--r-sm);
+    background: var(--bg2);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--sub);
+  }
+
+  /* ───────── 联系区 ───────── */
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 20px calc(44px + env(safe-area-inset-bottom));
+    background: #000000;
+    text-align: center;
+  }
+  .cta h2 {
+    margin: 0;
+    font-size: 30px; line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    color: #F5F5F7;
+  }
+  .cta p { margin: 0; font-size: 15px; line-height: 22px; color: #A1A1A6; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0 30px;
+    border-radius: 980px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .16s ease-out, filter .16s ease-out;
+  }
+  .btn:active { transform: scale(.97); filter: brightness(.9); }
+
+  /* ───────── 页脚（全站统一） ───────── */
+  footer { padding: 24px 20px 20px; background: var(--bg2); border-top: 1px solid #D2D2D7; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer .links a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--mute); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s var(--ease-out), transform .5s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .hero .seq { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+  .more {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .more:hover { opacity: .72; }
+  .cglabel a { color: inherit; text-decoration: none; }
+  .cglabel a:hover { opacity: .72; }
+
+  /* 去掉与页头重复的标题后补一点上间距 */
+  .wrap { padding-top: 18px; }
+  section#hosts, section#brands { padding-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="page" id="top">
+  <!-- 导航 -->
+  <header class="nav">
+    <a class="brand" href="collaboration.html">微博达人</a>
+    <button class="icon-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品集</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/u/2038373915?is_hot=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2038373915.jpg" alt="芒岁"></span>
+                <div class="name">芒岁</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055019614569" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5019614569.jpg" alt="远近渔"></span>
+                <div class="name">远近渔</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053209740405" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3209740405.jpg" alt="CapR1cOorN"></span>
+                <div class="name">CapR1cOorN</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053152873264" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3152873264.jpg" alt="爱在微博听小说"></span>
+                <div class="name">爱在微博听小说</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005052086262202" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2086262202.jpg" alt="微热山丘---"></span>
+                <div class="name">微热山丘---</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055532939984" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5532939984.jpg" alt="您的甜欣"></span>
+                <div class="name">您的甜欣</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051748520075" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1748520075.jpg" alt="草莓_tt"></span>
+                <div class="name">草莓_tt</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/2953932540" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2953932540.jpg" alt="oh太阳酱"></span>
+                <div class="name">oh太阳酱</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005052621455467" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2621455467.jpg" alt="宁好____"></span>
+                <div class="name">宁好____</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052141062082" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2141062082.jpg" alt="落难小月亮"></span>
+                <div class="name">落难小月亮</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055264489030" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5264489030.jpg" alt="草莓果酱ox"></span>
+                <div class="name">草莓果酱ox</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005056482292680" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6482292680.jpg" alt="Imzzo1"></span>
+                <div class="name">Imzzo1</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005055362984025" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5362984025.jpg" alt="彭子子彭"></span>
+                <div class="name">彭子子彭</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053113642977" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3113642977.jpg" alt="CCherie33"></span>
+                <div class="name">CCherie33</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052708456183" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2708456183.jpg" alt="木子梨Kuchen"></span>
+                <div class="name">木子梨Kuchen</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052126877340?is_hot=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2126877340.jpg" alt="鸡腿子瘦了但她膨胀了"></span>
+                <div class="name">鸡腿子瘦了但她膨胀了</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005056022263515" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6022263515.jpg" alt="11Pieces"></span>
+                <div class="name">11Pieces</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055319635720" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5319635720.jpg" alt="任万万万"></span>
+                <div class="name">任万万万</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/5082903225" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5082903225.jpg" alt="Z_Joyfun"></span>
+                <div class="name">Z_Joyfun</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052840283464" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2840283464.jpg" alt="Lizzynam"></span>
+                <div class="name">Lizzynam</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/u/2712169732" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2712169732.jpg" alt="車厘子啾"></span>
+                <div class="name">車厘子啾</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052113129127" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2113129127.jpg" alt="可愛的敏拉"></span>
+                <div class="name">可愛的敏拉</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/3860671311" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3860671311.jpg" alt="何一喵"></span>
+                <div class="name">何一喵</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053694407292" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3694407292.jpg" alt="就叫张雅倩算了"></span>
+                <div class="name">就叫张雅倩算了</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005051789533811" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1789533811.jpg" alt="油麻张"></span>
+                <div class="name">油麻张</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051770050494" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1770050494.jpg" alt="卓桑"></span>
+                <div class="name">卓桑</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052275404514" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2275404514.jpg" alt="HengXxxZZ"></span>
+                <div class="name">HengXxxZZ</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051761433410" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1761433410.jpg" alt="Nini倪小妮"></span>
+                <div class="name">Nini倪小妮</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005053187850320" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3187850320.jpg" alt="你也是一只猫"></span>
+                <div class="name">你也是一只猫</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055318682345" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5318682345.jpg" alt="D_DWen"></span>
+                <div class="name">D_DWen</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055885453193" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5885453193.jpg" alt="王纠结er"></span>
+                <div class="name">王纠结er</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052978733793" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2978733793.jpg" alt="阿CaiCai-"></span>
+                <div class="name">阿CaiCai-</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/u/3235083842" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3235083842.jpg" alt="zoe小涵"></span>
+                <div class="name">zoe小涵</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053372959432" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3372959432.jpg" alt="无毒面包"></span>
+                <div class="name">无毒面包</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052247298792" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2247298792.jpg" alt="能偷懒"></span>
+                <div class="name">能偷懒</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/5584730448" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5584730448.jpg" alt="-郑大锤"></span>
+                <div class="name">-郑大锤</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005056445819852" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6445819852.jpg" alt="lamlam洪"></span>
+                <div class="name">lamlam洪</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055686124372" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5686124372.jpg" alt="一头俗气"></span>
+                <div class="name">一头俗气</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055100105373" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5100105373.jpg" alt="Koki麦辣饱"></span>
+                <div class="name">Koki麦辣饱</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055702440813" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5702440813.jpg" alt="钰仔宝bae"></span>
+                <div class="name">钰仔宝bae</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005051792718594" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1792718594.jpg" alt="小何同学yo"></span>
+                <div class="name">小何同学yo</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055874188216" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5874188216.jpg" alt="Z-Z-M-D"></span>
+                <div class="name">Z-Z-M-D</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051787729325?is_all=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1787729325.jpg" alt="夏夏周-"></span>
+                <div class="name">夏夏周-</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055664446588" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5664446588.jpg" alt="蠢媛-v-"></span>
+                <div class="name">蠢媛-v-</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005051771919302?sudaref=passport.weibo.com" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1771919302.jpg" alt="鱼子嘤嘤"></span>
+                <div class="name">鱼子嘤嘤</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055092360081" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5092360081.jpg" alt="戈尼克"></span>
+                <div class="name">戈尼克</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055106667501" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5106667501.jpg" alt="万丈豪情-莱恩"></span>
+                <div class="name">万丈豪情-莱恩</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055799501361" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5799501361.jpg" alt="虾夷扇贝给我-o-"></span>
+                <div class="name">虾夷扇贝给我-o-</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005055536597433" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5536597433.jpg" alt="x1999-"></span>
+                <div class="name">x1999-</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055147782496" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5147782496.jpg" alt="mutaimadou"></span>
+                <div class="name">mutaimadou</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/1934470671" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1934470671.jpg" alt="一口绒绒"></span>
+                <div class="name">一口绒绒</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053348038304/" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3348038304.jpg" alt="Calabashh"></span>
+                <div class="name">Calabashh</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005052470992764" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2470992764.jpg" alt="項炸炸"></span>
+                <div class="name">項炸炸</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052669573891" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2669573891.jpg" alt="孖萌"></span>
+                <div class="name">孖萌</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055160038431" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5160038431.jpg" alt="合野馨子_"></span>
+                <div class="name">合野馨子_</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055858007371" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5858007371.jpg" alt="莎莎爱吃虾"></span>
+                <div class="name">莎莎爱吃虾</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005055106945673" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5106945673.jpg" alt="Chanpoko"></span>
+                <div class="name">Chanpoko</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055532404317" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5532404317.jpg" alt="余影呀"></span>
+                <div class="name">余影呀</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053086441017" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3086441017.jpg" alt="是Mioko"></span>
+                <div class="name">是Mioko</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053977190974/" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3977190974.jpg" alt="野生可宝"></span>
+                <div class="name">野生可宝</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/u/2547536930" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2547536930.jpg" alt="波浪语"></span>
+                <div class="name">波浪语</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005056011609026" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6011609026.jpg" alt="其寺Mar"></span>
+                <div class="name">其寺Mar</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052521465795" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2521465795.jpg" alt="骑原"></span>
+                <div class="name">骑原</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055992617378" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5992617378.jpg" alt="南音很甜"></span>
+                <div class="name">南音很甜</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005052628850303" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2628850303.jpg" alt="穆约笔"></span>
+                <div class="name">穆约笔</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052454156772" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2454156772.jpg" alt="西歪sivannn"></span>
+                <div class="name">西歪sivannn</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051778236045" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1778236045.jpg" alt="一卷民谣"></span>
+                <div class="name">一卷民谣</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005052760275217" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2760275217.jpg" alt="草莓味鸡胸肉"></span>
+                <div class="name">草莓味鸡胸肉</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005052723728523" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2723728523.jpg" alt="27World"></span>
+                <div class="name">27World</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005053585981542" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/3585981542.jpg" alt="阿嚏阿谢"></span>
+                <div class="name">阿嚏阿谢</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051946351282" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1946351282.jpg" alt="辜辜gigi"></span>
+                <div class="name">辜辜gigi</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051739746745?profile_ftype=1&amp;is_all=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1739746745.jpg" alt="FitMen六六"></span>
+                <div class="name">FitMen六六</div>
+              </a>
+            </div>
+          </div>
+      </div>
+
+<div class="cgroup">
+                <div class="creators">
+            <span class="gline c1"></span>
+            <span class="gline c2"></span>
+            <span class="gline c3"></span>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005051391904600" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1391904600.jpg" alt="Innereal真里"></span>
+                <div class="name">Innereal真里</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051994464041" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1994464041.jpg" alt="无敌米米小纤女"></span>
+                <div class="name">无敌米米小纤女</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005056105824776" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6105824776.jpg" alt="甜老头儿"></span>
+                <div class="name">甜老头儿</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/2683253575" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/2683253575.jpg" alt="戴鱼丸姐姐"></span>
+                <div class="name">戴鱼丸姐姐</div>
+              </a>
+            </div>
+            <div class="hline"></div>
+            <div class="crow">
+              <a class="creator" href="https://weibo.com/p/1005056066222986" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/6066222986.jpg" alt="Charmin_米米"></span>
+                <div class="name">Charmin_米米</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005051865195047?is_hot=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/1865195047.jpg" alt="irene_irene_"></span>
+                <div class="name">irene_irene_</div>
+              </a>
+              <a class="creator" href="https://weibo.com/u/5802986999?is_hot=1" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5802986999.jpg" alt="Maggieyaaaa"></span>
+                <div class="name">Maggieyaaaa</div>
+              </a>
+              <a class="creator" href="https://weibo.com/p/1005055347513222" target="_blank" rel="noopener">
+                <span class="avatar"><img loading="lazy" decoding="async" src="assets/weibo/5347513222.jpg" alt="苏坡漫-"></span>
+                <div class="name">苏坡漫-</div>
+              </a>
+            </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- 联系区 -->
+  <section class="cta reveal" id="contact">
+    <h2>想一起做点事？</h2>
+    <p>直播代运营 · 达人分销 · 电商视觉与官网</p>
+    <a class="btn" href="contact.html">聊聊联系方式</a>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="links">
+      <a href="index.html">主页</a>
+      <a href="portfolio.html">作品</a>
+      <a href="resume.html">履历</a>
+      <a href="bookmarks.html">导航</a>
+      <a href="downloads.html">下载</a>
+      <a href="collaboration.html">合作</a>
+      <a href="contact.html">联系</a>
+      <a href="sitemap.html">网站地图</a>
+    </div>
+    <div class="copy">Copyright 2026 储涛涛 · 保留所有权利</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    if (reduce) { hero.classList.add('in'); }
+    else { requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('in'); }, 60); }); }
+  }
+
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { menu.classList.remove('open'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+})();
+</script>
+</body>
+</html>
