@@ -34,7 +34,7 @@
   function mount() {
     if (document.getElementById('gsTop')) return;
     if (document.body && document.body.hasAttribute('data-no-top-search')) return;
-    if (/search\.html$/i.test(location.pathname)) return;
+    if (/search(\.html)?$/i.test(location.pathname)) return;
     var hd = document.querySelector('header.nav');
     if (!hd || !hd.parentNode) return;
 
