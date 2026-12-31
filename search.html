@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>搜索</title>
+<style>
+  :root {
+    --ink: #1D1D1F;
+    --sub: #6E6E73;
+    --mute: #86868B;
+    --line: #E8E8ED;
+    --bg2: #F5F5F7;
+    --blue: #0071E3;
+    --link: #0066CC;
+    --r-sm: 22px;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+            "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+                    "Helvetica Neue", "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  /* 导航 */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 12px 0 20px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+  .nav-mid { flex: 1 1 auto; align-self: stretch; min-width: 0; }
+  .icon-btn {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border: 0; background: none; padding: 0;
+    color: var(--ink); cursor: pointer;
+    border-radius: 22px;
+  }
+  .icon-btn:active { background: rgba(0, 0, 0, .06); }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .menu {
+    position: absolute;
+    top: 56px; right: 12px;
+    z-index: 30;
+    min-width: 180px;
+    padding: 8px;
+    border-radius: 18px;
+    background: rgba(250, 250, 252, .9);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    opacity: 0;
+    transform: scale(.92);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity .18s ease-out, transform .2s var(--ease);
+  }
+  .menu.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .menu a { display: block; padding: 11px 14px; border-radius: 12px; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .menu a:active { background: rgba(0, 0, 0, .06); }
+
+  section { padding: 0 20px 40px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .head h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.015em; }
+  .head .more { font-size: 15px; color: var(--link); text-decoration: none; }
+
+  /* 搜索框 */
+  .search { padding: 44px 20px 28px; }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: #F2F2F4;
+  }
+  .field svg.ico { width: 17px; height: 17px; flex: none; color: var(--sub); }
+  .field input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .field input::placeholder { color: #9A9AA0; }
+  .field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .field .clear {
+    flex: none;
+    width: 22px; height: 22px;
+    display: none;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #C7C7CC;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .search.on .field .clear { display: grid; }
+
+  .modes { display: flex; gap: 8px; margin-top: 10px; }
+  .mbtn {
+    flex: 1 1 0;
+    height: 34px;
+    border: 0;
+    border-radius: 980px;
+    background: var(--bg2);
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .16s ease-out, color .16s ease-out;
+  }
+  .mbtn.is-on { background: var(--ink); color: #FFFFFF; }
+  .tip { margin: 10px 2px 0; font-size: 12px; line-height: 18px; color: var(--sub); }
+  .tip a { margin-left: 4px; color: var(--link); text-decoration: none; }
+  .tip.hide { display: none; }
+  .tip a.go-engine {
+    display: block;
+    margin: 0;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .tip a.go-engine:active { background: #3A3A3D; }
+
+  /* 全站概览 */
+  .stat { margin-top: 26px; }
+  .stat h2 { margin: 0 0 12px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.015em; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 980px;
+    background: var(--bg2);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  .pill b { font-weight: 600; color: var(--ink); }
+
+  .kw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .kw button {
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 980px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .16s ease-out;
+  }
+  .kw button:active { background: var(--bg2); }
+  .search.hq .stat, .search.hq .kw { display: none; }
+
+  /* 结果 */
+  .group + .group { margin-top: 24px; }
+  .ghead {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 2px 10px;
+  }
+  .ghead .t { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--mute); }
+  .ghead .c { font-size: 12px; color: var(--mute); }
+
+  .list { border-radius: var(--r-sm); background: var(--bg2); overflow: hidden; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .row + .row { border-top: 1px solid #E2E2E7; }
+  .row:active { background: #EDEDF0; }
+  .row .av {
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: #E4E4E9;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6E6E73;
+  }
+  .row .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .row .av.k-page { background: #E8EEF9; color: #2B5AA8; }
+  .row .av.k-work { background: #EDEAF9; color: #5A44A8; }
+  .row .av.k-host { background: #FCE9EE; color: #A83A5A; }
+  .row .av.k-brand { background: #E9F2EC; color: #2F6B45; }
+  .row .av.k-creator { background: #F4EEE4; color: #8A6430; }
+  .row .av.k-file { background: #EAF3FA; color: #2A6E9C; }
+  .row .av.k-link { background: #F0F0F3; color: #55555C; }
+  .row .col { flex: 1 1 auto; min-width: 0; }
+  .row .t {
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .row .d {
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--sub);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .row .go { flex: none; font-size: 12px; color: var(--link); }
+
+  .more-btn2 {
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
+    background: #FFFFFF;
+    color: var(--link);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .empty { padding: 8px 2px 0; }
+  .empty .t { font-size: 15px; font-weight: 600; }
+  .empty .d { margin-top: 6px; font-size: 13px; line-height: 20px; color: var(--sub); }
+
+  footer { padding: 24px 20px 20px; background: var(--bg2); border-top: 1px solid #D2D2D7; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer .links a { font-size: 13px; color: var(--sub); text-decoration: none; }
+  footer .copy { margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--mute); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="nav">
+    <a class="brand" href="#top">搜索</a>
+    <a class="nav-mid" href="index.html" aria-label="回到主页"></a>
+    <button class="icon-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu"></nav>
+    <script src="nav-menu.js?v=5"></script>
+  </header>
+
+  <main id="top">
+    <section class="search reveal" id="search">
+      <div class="field">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="2"/><path d="M16.2 16.6L21 21.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="搜页面、作品、达人、网站入口" autocomplete="off" enterkeyhint="search" aria-label="全站搜索">
+        <button class="clear" id="clr" type="button" aria-label="清空">×</button>
+      </div>
+      <div class="modes">
+        <button class="mbtn is-on" type="button" data-mode="local">本站</button>
+        <button class="mbtn" type="button" data-mode="baidu">百度</button>
+        <button class="mbtn" type="button" data-mode="google">谷歌</button>
+      </div>
+      <div class="stat" id="stat">
+        <h2>全站</h2>
+        <div class="pills" id="pills"></div>
+      </div>
+      <div class="kw" id="kw">
+        <button type="button" data-q="作品集">作品集</button>
+        <button type="button" data-q="履历">履历</button>
+        <button type="button" data-q="普拉提">普拉提</button>
+        <button type="button" data-q="抖音">抖音</button>
+        <button type="button" data-q="飞书">飞书</button>
+        <button type="button" data-q="百度">百度</button>
+        <button type="button" data-q="PDF">PDF</button>
+        <button type="button" data-q="品牌">品牌</button>
+      </div>
+      <div class="tip hide" id="tip"></div>    </section>
+
+    <section id="out"></section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="footer-nav.js?v=4"></script>
+</div>
+
+<script>
+(function () {
+  var bar = document.getElementById('search');
+  var input = document.getElementById('q');
+  var clr = document.getElementById('clr');
+  var tip = document.getElementById('tip');
+  var out = document.getElementById('out');
+
+  var KIND = {
+    page: '页面', work: '作品', host: '主播', brand: '品牌',
+    creator: '达人', file: '资料', link: '导航'
+  };
+  var ORDER = ['page', 'work', 'host', 'brand', 'creator', 'file', 'link'];
+  var LIMIT = 8;
+
+  var data = null, loading = false, mode = 'local';
+
+  function low(s) { return (s || '').toLowerCase(); }
+
+  var pending = [];
+
+  function flushPending() {
+    var list = pending;
+    pending = [];
+    list.forEach(function (fn) { if (fn) fn(); });
+  }
+
+  function loadData(cb) {
+    if (data) { if (cb) cb(); return; }
+    if (cb) pending.push(cb);
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = 'assets/site-index.js?v=1';
+    s.onload = function () { data = window.SITE_INDEX || []; loading = false; buildStat(); flushPending(); };
+    s.onerror = function () { data = []; loading = false; flushPending(); };
+    document.head.appendChild(s);
+  }
+
+  function buildStat() {
+    var host = document.getElementById('pills');
+    if (!host || !data) return;
+    var counts = {};
+    data.forEach(function (it) { counts[it.k] = (counts[it.k] || 0) + 1; });
+    host.innerHTML = '';
+    ORDER.forEach(function (k) {
+      if (!counts[k]) return;
+      var el = document.createElement('span');
+      el.className = 'pill';
+      el.innerHTML = KIND[k] + ' <b>' + counts[k] + '</b>';
+      host.appendChild(el);
+    });
+  }
+
+  function initials(name) {
+    var t = (name || '').replace(/[^\w\u4e00-\u9fa5 ]/g, ' ').trim();
+    var w = t.split(/\s+/).filter(Boolean);
+    if (!w.length) return '·';
+    if (w.length > 1) return (w[0][0] + w[1][0]).toUpperCase();
+    return w[0].slice(0, 2).toUpperCase();
+  }
+
+  function row(it) {
+    var a = document.createElement('a');
+    a.className = 'row';
+    a.href = it.u;
+    if (/^https?:/i.test(it.u)) { a.target = '_blank'; a.rel = 'noopener'; }
+
+    var av = document.createElement('span');
+    av.className = 'av k-' + it.k;
+    if (it.i) {
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = it.i;
+      img.alt = it.n;
+      img.addEventListener('error', function () {
+        img.remove();
+        av.textContent = initials(it.n);
+      });
+      av.appendChild(img);
+    } else {
+      av.textContent = initials(it.n);
+    }
+
+    var col = document.createElement('div');
+    col.className = 'col';
+    var t = document.createElement('div');
+    t.className = 't';
+    t.textContent = it.n;
+    var d = document.createElement('div');
+    d.className = 'd';
+    d.textContent = it.d;
+    col.appendChild(t);
+    if (it.d) col.appendChild(d);
+
+    a.appendChild(av);
+    a.appendChild(col);
+    return a;
+  }
+
+  function render(q) {
+    out.innerHTML = '';
+    if (!q) return;
+
+    if (!data) {
+      loadData(function () { render(input.value.trim()); });
+      var wait = document.createElement('section');
+      wait.innerHTML = '<div class="empty"><div class="t">正在加载索引…</div></div>';
+      out.appendChild(wait);
+      return;
+    }
+
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var hits = [];
+    data.forEach(function (it, idx) {
+      var name = low(it.n);
+      var hay = name + ' ' + low(it.d + ' ' + (it.g || ''));
+      var ok = tokens.every(function (tk) { return hay.indexOf(tk) !== -1; });
+      if (!ok) return;
+      var sc = 0;
+      tokens.forEach(function (tk) {
+        if (name === tk) sc += 8;
+        else if (name.indexOf(tk) === 0) sc += 5;
+        else if (name.indexOf(tk) !== -1) sc += 3;
+        else sc += 1;
+      });
+      hits.push({ it: it, sc: sc, i: idx });
+    });
+    hits.sort(function (a, b) { return b.sc - a.sc || a.i - b.i; });
+    hits = hits.map(function (x) { return x.it; });
+
+    if (!hits.length) {
+      var sec = document.createElement('section');
+      sec.className = 'empty';
+      var t = document.createElement('div');
+      t.className = 't';
+      t.textContent = '没有找到「' + input.value.trim() + '」';
+      var d = document.createElement('div');
+      d.className = 'd';
+      d.innerHTML = '试试更短的关键词，或者切到「百度 / 谷歌」直接搜网页。';
+      sec.appendChild(t);
+      sec.appendChild(d);
+      out.appendChild(sec);
+      return;
+    }
+
+    ORDER.forEach(function (k) {
+      var group = hits.filter(function (it) { return it.k === k; });
+      if (!group.length) return;
+
+      var sec = document.createElement('section');
+      var head = document.createElement('div');
+      head.className = 'ghead';
+      var ht = document.createElement('span');
+      ht.className = 't';
+      ht.textContent = KIND[k];
+      var hc = document.createElement('span');
+      hc.className = 'c';
+      hc.textContent = group.length + ' 条';
+      head.appendChild(ht);
+      head.appendChild(hc);
+      sec.appendChild(head);
+
+      var list = document.createElement('div');
+      list.className = 'list';
+      var shown = group.slice(0, LIMIT);
+      shown.forEach(function (it) { list.appendChild(row(it)); });
+      sec.appendChild(list);
+
+      if (group.length > LIMIT) {
+        var btn = document.createElement('button');
+        btn.className = 'more-btn2';
+        btn.type = 'button';
+        btn.textContent = '展开另外 ' + (group.length - LIMIT) + ' 条';
+        btn.addEventListener('click', function () {
+          group.slice(LIMIT).forEach(function (it) { list.appendChild(row(it)); });
+          btn.remove();
+        });
+        sec.appendChild(btn);
+      }
+      out.appendChild(sec);
+    });
+  }
+
+  function engineUrl(m, raw) {
+    var q = encodeURIComponent(raw || '');
+    if (m === 'google') return 'https://www.google.com/search?q=' + q;
+    return 'https://www.baidu.com/s?wd=' + q;
+  }
+
+  function apply() {
+    var raw = input.value.trim();
+    var q = low(raw);
+    bar.classList.toggle('on', raw.length > 0);
+    bar.classList.toggle('hq', raw.length > 0);
+
+    if (mode !== 'local') {
+      out.innerHTML = '';
+      var label = mode === 'baidu' ? '百度' : '谷歌';
+      if (!raw) { tip.classList.add('hide'); tip.innerHTML = ''; return; }
+      tip.classList.remove('hide');
+      tip.innerHTML = '';
+      var a = document.createElement('a');
+      a.className = 'go-engine';
+      a.href = engineUrl(mode, raw);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '用' + label + '搜索「' + raw + '」';
+      tip.appendChild(a);
+      return;
+    }
+    tip.classList.add('hide');
+    render(q);
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('focus', function () { loadData(); });
+  clr.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(); input.blur(); return; }
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    var raw = input.value.trim();
+    if (!raw) return;
+    if (mode === 'baidu' || mode === 'google') {
+      window.open(engineUrl(mode, raw), '_blank', 'noopener');
+    } else {
+      input.blur();
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.mbtn'), function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      Array.prototype.forEach.call(document.querySelectorAll('.mbtn'), function (x) {
+        x.classList.toggle('is-on', x === b);
+      });
+      var raw = input.value.trim();
+      /* 手机端没有回车键：有关键词时，点百度/谷歌就直接去搜 */
+      if (mode !== 'local' && raw) {
+        window.open(engineUrl(mode, raw), '_blank', 'noopener');
+      }
+      apply();
+      if (mode === 'local') input.focus();
+    });
+  });
+
+  /* 热门词 */
+  Array.prototype.forEach.call(document.querySelectorAll('#kw button'), function (b) {
+    b.addEventListener('click', function () {
+      if (mode !== 'local') {
+        mode = 'local';
+        Array.prototype.forEach.call(document.querySelectorAll('.mbtn'), function (x) {
+          x.classList.toggle('is-on', x.getAttribute('data-mode') === 'local');
+        });
+      }
+      input.value = b.getAttribute('data-q') || '';
+      apply();
+    });
+  });
+
+  /* 首次进页面就把全站概览的数字填上 */
+  loadData();
+
+  /* 支持 ?q= 直达 */
+  var m = /[?&]q=([^&]+)/.exec(location.search);
+  if (m) {
+    input.value = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    apply();
+  }
+
+  /* 入场动画 + 菜单 */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var menu = document.getElementById('menu');
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { menu.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

@@ -38,9 +38,14 @@
   .intro { padding: 16px 20px 8px; }
   .intro h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
   .intro p { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: var(--sub); }
-  .search { margin-top: 18px; display: flex; align-items: center; gap: 8px; }
-  .search input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg2); font-family: inherit; font-size: 15px; color: var(--ink); outline: none; }
-  .search input:focus { border-color: #B9C3F0; background: #fff; }
+  .search { margin-top: 18px; }
+  .field { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 12px; background: #F2F2F4; }
+  .field .ico-q { width: 17px; height: 17px; flex: none; color: var(--sub); }
+  .field input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font-family: inherit; font-size: 15px; color: var(--ink); }
+  .field input::placeholder { color: #9A9AA0; }
+  .field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .field .clear { flex: none; width: 22px; height: 22px; display: none; place-items: center; border: 0; padding: 0; border-radius: 50%; background: #C7C7CC; color: #FFFFFF; font-size: 14px; line-height: 1; cursor: pointer; }
+  .search.on .field .clear { display: grid; }
 
   /* 天气卡片 */
   .hero { position: relative; overflow: hidden; margin-top: 18px; padding: 20px; background: var(--bg2); border-radius: var(--r-lg); }
@@ -58,9 +63,9 @@
   .hero-sign { margin-top: 10px; font-size: 10px; letter-spacing: .22em; color: var(--mute); }
 
   /* 搜索模式按钮 */
-  .sbtns { display: flex; flex: none; align-items: center; gap: 6px; }
-  .sbtn { height: 30px; padding: 0 10px; border: 1px solid var(--line); background: #fff; border-radius: 980px; font-family: inherit; font-size: 12px; color: var(--sub); cursor: pointer; transition: all .15s; }
-  .sbtn.is-on { color: #fff; background: var(--blue); border-color: var(--blue); font-weight: 600; }
+  .modes { display: flex; gap: 8px; margin-top: 10px; }
+  .mbtn { flex: 1 1 0; height: 34px; border: 0; border-radius: 980px; background: var(--bg2); color: var(--sub); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .16s ease-out, color .16s ease-out; }
+  .mbtn.is-on { background: var(--ink); color: #FFFFFF; }
 
   /* 分区 */
   .zone { padding: 22px 20px 6px; }
@@ -101,7 +106,7 @@
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .card, .menu { transition: none; } }
 </style>
 </head>
-<body>
+<body data-no-top-search>
 <div class="page" id="top">
   <header class="nav">
     <a class="brand" href="#top">导航</a>
@@ -113,7 +118,7 @@
       </button>
     </div>
     <nav class="menu" id="menu"></nav>
-      <script src="nav-menu.js?v=2"></script>
+      <script src="nav-menu.js?v=5"></script>
   </header>
 
   <main>
@@ -125,12 +130,16 @@
           <div class="hero-sub" id="hSub">今日上海</div>
         </div>
       </div>
-      <div class="search">
-        <input id="q" type="search" placeholder="搜索站点、分类或用途" autocomplete="off">
-        <div class="sbtns">
-          <button class="sbtn is-on" id="btnLocal" type="button">本地</button>
-          <button class="sbtn" id="btnBaidu" type="button">百度</button>
-          <button class="sbtn" id="btnGoogle" type="button">谷歌</button>
+      <div class="search" id="searchbox">
+        <div class="field">
+          <svg class="ico-q" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.6" stroke="currentColor" stroke-width="2"/><path d="M16.2 16.6L21 21.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="搜索站点、分类或用途" autocomplete="off" enterkeyhint="search">
+          <button class="clear" id="clr" type="button" aria-label="清空">×</button>
+        </div>
+        <div class="modes">
+          <button class="mbtn is-on" type="button" data-mode="local">本站</button>
+          <button class="mbtn" type="button" data-mode="baidu">百度</button>
+          <button class="mbtn" type="button" data-mode="google">谷歌</button>
         </div>
       </div>
     </section>
@@ -434,7 +443,7 @@
   </main>
 
   <footer id="siteFooter"></footer>
-  <script src="footer-nav.js?v=2"></script>
+  <script src="footer-nav.js?v=4"></script>
 </div>
 
 <script>
@@ -482,16 +491,12 @@
   }
   input.addEventListener('input', apply);
 
-  var btnLocal = document.getElementById('btnLocal');
-  var btnBaidu = document.getElementById('btnBaidu');
-  var btnGoogle = document.getElementById('btnGoogle');
+  var mbtns = Array.prototype.slice.call(document.querySelectorAll('.mbtn'));
   var mode = 'local';
   var PH = { local: '搜索站点、分类或用途', baidu: '输入关键词，用百度搜索', google: '输入关键词，用谷歌搜索' };
   function setMode(m) {
     mode = m;
-    btnLocal.classList.toggle('is-on', m === 'local');
-    btnBaidu.classList.toggle('is-on', m === 'baidu');
-    btnGoogle.classList.toggle('is-on', m === 'google');
+    mbtns.forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-mode') === m); });
     input.placeholder = PH[m];
   }
   function goSearch(engine) {
@@ -502,10 +507,22 @@
       : 'https://www.baidu.com/s?wd=' + encodeURIComponent(kw);
     window.open(url, '_blank', 'noopener');
   }
-  btnLocal.addEventListener('click', function () { setMode('local'); apply(); input.focus(); });
-  btnBaidu.addEventListener('click', function () { goSearch('baidu'); });
-  btnGoogle.addEventListener('click', function () { goSearch('google'); });
+  mbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-mode');
+      if (m === 'local') { setMode('local'); apply(); input.focus(); }
+      else { setMode(m); goSearch(m); }
+    });
+  });
+
+  var clr = document.getElementById('clr');
+  var searchbox = document.getElementById('searchbox');
+  function syncOn() { searchbox.classList.toggle('on', input.value.length > 0); }
+  input.addEventListener('input', syncOn);
+  clr.addEventListener('click', function () { input.value = ''; syncOn(); apply(); input.focus(); });
+
   input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; syncOn(); apply(); input.blur(); return; }
     if (e.key === 'Enter') {
       e.preventDefault();
       if (mode === 'baidu') goSearch('baidu');
