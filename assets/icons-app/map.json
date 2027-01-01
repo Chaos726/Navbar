@@ -1,0 +1,385 @@
+{
+ "AI工具集": null,
+ "BOSS直聘": {
+  "track": "BOSS直聘-招聘求职找工作招人",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/56/16/ed/5616ed70-171b-5aeb-f879-62d2c09cb08f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "Civitai": null,
+ "Cloudflare": {
+  "track": "Cloudflare Workplace",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/80/f7/c5/80f7c5d2-a597-de2d-83b1-99a2c434f438/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg"
+ },
+ "ComfyUI": {
+  "track": "炼图 - ComfyUI手机版·云端工作流",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/be/4e/e7be4e40-6cf0-2732-55da-029ca2c6128a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+ },
+ "DFCine": null,
+ "DeepL": {
+  "track": "DeepL 翻译",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3d/2a/86/3d2a863d-011d-b5c3-7ecc-3555bc41e35f/LiquidGlass-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+ },
+ "DeepSeek": {
+  "track": "DeepSeek - AI 智能助手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/46/6d/84/466d84f3-078e-847c-5334-0df7c9844442/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "GitHub": {
+  "track": "GitHub Homepage Restorer",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/33/60/e4/3360e44b-d8f0-f2a3-adb9-f5819b63df09/AppIcon-1x_U007epad-85-220.png/512x512bb.jpg"
+ },
+ "Google": {
+  "track": "Google Chrome",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9d/73/13/9d73139c-5b2b-1196-dfb9-29c1defe095e/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "Hugging Face": {
+  "track": "Hugging Facer",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/53/52/47/5352473f-0a6b-e4b4-0105-1ffc7d876b80/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+ },
+ "Instagram": {
+  "track": "Instagram",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/98/51/5d98512a-c223-3a97-feee-5a77f92cf44a/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "Kimi": {
+  "track": "Kimi",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/14/3f/8a/143f8a3d-ff3a-250c-ecde-cbb08af36e12/AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "LiblibAI": null,
+ "Link3": {
+  "track": "Link3.0",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/83/15/96/8315967b-ac18-01a2-0b2e-5e8aea36fb56/AppIcon-1x_U007emarketing-0-6-0-85-220-0.png/512x512bb.jpg"
+ },
+ "Midjourney": null,
+ "Notion": {
+  "track": "Notion: 笔记，任务，AI",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/76/b9/0776b948-de2f-a297-6382-c6f48362e57d/AppIconProd-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "Outlook": {
+  "track": "Microsoft Outlook",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/2d/8d/382d8d51-ed49-4eed-3a72-f1d32c0e21d0/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/512x512bb.jpg"
+ },
+ "Pexels": {
+  "track": "Pexels",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/31/62/5a/31625ac1-4d92-3a3e-4f43-26bfd6db5ea1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "Pixabay": {
+  "track": "Pixabay",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/b8/9c/e7b89ce0-561c-f644-f65b-0eeab9be5cc3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+ },
+ "QQ音乐": {
+  "track": "QQ音乐 - 听我想听",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/36/a3/9c36a3bf-36f8-beac-3ff4-eb0352093abd/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "Smallpdf": {
+  "track": "Smallpdf：扫描仪和 PDF 编辑器",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4a/62/81/4a628170-36c6-3c95-1394-7c056c60c57f/AppIcon-0-0-1x_U007emarketing-0-11-0-0-85-220.png/512x512bb.jpg"
+ },
+ "Unsplash": {
+  "track": "Unsplash",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/f3/6e/11f36ea6-3f0b-0ed6-4c2a-f4da82a49546/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "WPS": {
+  "track": "WPS Office - 智能AI办公助手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/c1/8d/b9c18ddb-c6be-bd87-0d10-2c12b1338e46/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-0-85-220.png/512x512bb.jpg"
+ },
+ "YouTube": {
+  "track": "YouTube",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/ba/d3/cfbad38b-4063-8c53-7905-955799cb51fa/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg"
+ },
+ "iCloud": null,
+ "iLovePDF": {
+  "track": "iLovePDF - PDF编辑和扫描工具",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/63/62/3e63620a-a795-63b3-a512-198a695e1b25/logo-ilovepdf-glass-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "iconfont": null,
+ "一刻相册": {
+  "track": "一刻相册-百度网盘出品",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/83/c4/e2/83c4e285-c83d-ba22-3f8e-6e1a2183c727/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "上海人社": null,
+ "上海公积金": null,
+ "上海教育": null,
+ "个人作品集": null,
+ "个人简历": {
+  "track": "个人简历-求职简历模板&一键简历制作",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/68/e6/7c/68e67cd3-7a2d-8a07-72ee-531cf3966b4e/AppIcon-0-0-1x_U007emarketing-0-6-0-0-85-220.png/512x512bb.jpg"
+ },
+ "个人部分作品": null,
+ "中国大学MOOC": {
+  "track": "中国大学MOOC（慕课）",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/02/f7/4f/02f74f48-ee1c-0789-d8f1-9430c412b243/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "京东": {
+  "track": "京东-又好又便宜",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "今日头条": {
+  "track": "今日头条",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/88/54/b98854d0-5cfb-2220-77a1-fb5dc9335f61/AppIcon-News-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "企业微信": {
+  "track": "企业微信",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/ae/3d/18ae3dd3-5808-fa4a-ccdf-1fac368b00f6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "企查查": {
+  "track": "企查查-全国企业信用信息工商征信商标专利查询",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/84/f2/eb84f224-a49d-4df3-0352-86f2cece1492/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "优酷": {
+  "track": "优酷视频-《疾风劲草》全网独播",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg"
+ },
+ "健客": {
+  "track": "方舟健客网上药店",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f0/df/fc/f0dffcd5-0ab7-cb9a-3f4a-423896c55067/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg"
+ },
+ "全国文化市场": null,
+ "前程无忧": {
+  "track": "前程无忧51Job-求职招聘找工作",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/49/3f/d7/493fd7c7-48b6-38c8-39d5-23888e81ef83/AppIcon-0-1x_U007epad-0-1-0-85-220-0.png/512x512bb.jpg"
+ },
+ "剪映": {
+  "track": "剪映 - 抖音官方AI创作神器",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3b/34/11/3b341195-1f98-5afc-b215-83262a7d0065/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "千牛": {
+  "track": "千牛",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/16/05/a5160529-b6d3-5df2-20ff-0b442ba40dbe/AppIcon-0-1x_U007epad-0-1-0-sRGB-85-220-0.png/512x512bb.jpg"
+ },
+ "千面AI": null,
+ "即梦": {
+  "track": "即梦AI - 抖音旗下AI图片和视频工具",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/d1/7e/6cd17efb-231a-5cb9-bb8b-ddf883a8843e/AppIcon-0-0-1x_U007ephone-0-1-P3-85-220.png/512x512bb.jpg"
+ },
+ "可灵": {
+  "track": "可灵AI - AI图片&视频创作工具",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/d3/2d/9dd32d90-5e3e-f8be-2ed6-17b79498eaf0/AppIconKlingapp-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "哔哩哔哩": {
+  "track": "哔哩哔哩-弹幕番剧直播高清视频",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/85/ec/0885ec31-7659-e2be-505b-03b2af2405a1/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "商标网查": null,
+ "天眼查": {
+  "track": "天眼查—全国企业查询查公司工商征信",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a3/c3/40/a3c340ef-3c7e-fb72-eea7-e5fbcc476a32/AppIcon-0-0-1x_U007emarketing-0-3-0-85-220.png/512x512bb.jpg"
+ },
+ "夸克": {
+  "track": "夸克-AI旗舰应用",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/fd/21/92fd211d-f9a6-83d1-2ce6-df75a4ba898b/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "字由": null,
+ "学堂在线": {
+  "track": "学堂在线-清华大学发起的慕课学习平台",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/3d/37/c03d37ef-d8b6-4d56-873e-df992737c5f8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "小云雀": {
+  "track": "小云雀 - 抢先体验Seedance2.5",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/69/56/a0/6956a059-264e-3e4a-05d1-8dc30e76d15a/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg"
+ },
+ "小红书": {
+  "track": "小红书 - 你的生活兴趣社区",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8f/6d/ca/8f6dcab7-4888-a7ef-3846-51463b23df26/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "小红书智库": null,
+ "小红书运营笔记": null,
+ "巨量千川": null,
+ "巨量星图": null,
+ "巨量百应": null,
+ "巨量算数": null,
+ "彩云小译": {
+  "track": "彩云小译 - 全能AI 翻译：懂语境神还原，无痛外文阅读",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e9/70/23/e9702389-25a0-9d84-2f3f-0254017e8b4c/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "得物": {
+  "track": "得物 - 得到美好事物",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b6/c5/5b/b6c55b2d-0117-3ad9-6b66-25c827738983/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "微信": {
+  "track": "微信",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/40/1f/f3401fb5-9ad1-23f8-4494-ab4cdf7931dc/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-85-220.png/512x512bb.jpg"
+ },
+ "微信公众平台": {
+  "track": "微信",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/40/1f/f3401fb5-9ad1-23f8-4494-ab4cdf7931dc/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-85-220.png/512x512bb.jpg"
+ },
+ "微信读书": {
+  "track": "微信读书",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/2d/f2/da2df269-d100-27ef-8ebf-5657524bc02c/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "微医": {
+  "track": "微医-互联网医院",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ef/a2/44/efa244b7-a8d0-d488-38d3-655b1cc0db2e/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "微博": {
+  "track": "微博",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/15/60/46/156046d4-1f59-a033-2f8e-921718005d5f/WeiboAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "快手": {
+  "track": "快手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/9e/c4/389ec42f-9cc1-0a7d-1be1-ad8d15ccaf2b/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "扣子": {
+  "track": "TRAE轻量版 - 原扣子品牌升级",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e7/b0/66/e7b0661a-8fb5-8aa6-c9b9-483068810790/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+ },
+ "抖店": {
+  "track": "抖店-抖音电商商家版",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/40/70/d2/4070d22b-accb-e216-f07f-2a40a2ff6a65/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "抖音": {
+  "track": "抖音",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/10/1b/d6101b5c-1f52-3623-2514-711a1eec0c87/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-85-220.png/512x512bb.jpg"
+ },
+ "拼多多": {
+  "track": "拼多多 - 多多买菜，百亿补贴",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/00/d3/aa/00d3aa9c-1fea-f0e3-ed78-35281d186f82/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg"
+ },
+ "挖象浏览器": {
+  "track": "挖象浏览器助手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/88/04/2d/88042d82-0149-5525-e865-3b9618b69968/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "搜狐号": null,
+ "支付宝": {
+  "track": "支付宝-你的生活伙伴",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3a/58/9e/3a589eaa-0b67-043c-2746-67ad634060f3/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "数字转罗马": null,
+ "文心一言": null,
+ "易可图": {
+  "track": "易可图-智能AI翻译换背景神器",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ff/f5/bd/fff5bdd2-9742-8bd0-7cf1-a61d0f82b8c5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "智慧中小学": {
+  "track": "智慧中小学-国家中小学智慧教育平台",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/18/09/411809a5-870f-bfbf-a15f-417cbce46e76/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg"
+ },
+ "智谱清言": {
+  "track": "智谱清言 - 一站式解放AI生产力",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/e9/97/7fe997ff-9ff7-b383-b326-7c204c31ddd8/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "条形码生成器": {
+  "track": "二维码和条形码生成器",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f2/f9/a2/f2f9a21b-e52c-d16e-d5c7-9c4982033679/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+ },
+ "淘宝": {
+  "track": "淘宝-年货节！",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/3a/7e/ad3a7ee2-b3c3-b25a-d3fa-4e7a38bfacea/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/512x512bb.jpg"
+ },
+ "滴滴出行": {
+  "track": "滴滴车主-滴滴出行官方司机注册",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/17/fe/05/17fe051f-5835-9e44-8ba5-29e4babd944f/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg"
+ },
+ "火山引擎": null,
+ "爱奇艺": {
+  "track": "爱奇艺-《一年一度笑声大会》全网独播",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/fa/53/8efa536f-252c-86ca-39ae-9d83fe61df0c/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "特殊符号网": null,
+ "猎聘": {
+  "track": "猎聘-专业招聘App",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1a/16/d4/1a16d428-c813-3069-273a-9cce93f6692e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "生意参谋": null,
+ "生意管家": null,
+ "百家号": null,
+ "百度": {
+  "track": "百度-AI智能搜索",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/31/e8/8531e89e-7202-c0f2-2629-5af15fcaf13a/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "百度网盘": {
+  "track": "百度网盘",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/3b/24/c43b2484-db05-fa8b-6755-b0a77ac3a69f/AppIcon-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "知乎": {
+  "track": "知乎",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/92/2e/42/922e421a-89a0-b926-f093-59074e167a16/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "稿定设计": {
+  "track": "稿定设计 - 电商社媒封面海报创作神器",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/8d/02/658d027a-f06e-7916-cfd5-a2dd09fb9f81/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "站酷": {
+  "track": "ZCOOL站酷 - 设计师赚钱、找灵感、看资讯社区",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ce/e7/03/cee70388-4fd0-0734-0d57-ac0b76bdf409/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+ },
+ "网上国网": {
+  "track": "网上国网",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/43/a3/63/43a3636e-7943-87ae-0fd3-8953c4058a9f/AppIcon-0-0-1x_U007ephone-0-6-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "网易云课堂": {
+  "track": "网易云课堂 - 悄悄变强大",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/06/d2/b4/06d2b4cf-4ec1-405f-df3a-5d41334d593a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "网易云音乐": {
+  "track": "网易云音乐-数亿音乐畅听",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/07/79/ee/0779eeb1-b4dd-82e4-12a4-ace11e5c3493/appIconNew-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "聚水潭": {
+  "track": "聚水潭SaaS+",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/13/99/46/139946d9-2506-f433-f4ea-3809c003e6d9/AppIcon-1-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "腾讯云": {
+  "track": "COSBrowser-腾讯云对象存储",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/19/11/5d1911b5-8eb0-1821-1d1f-08209cc7167a/AppIcon-0-0-1x_U007emarketing-0-11-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "腾讯元宝": null,
+ "腾讯视频": {
+  "track": "腾讯视频-《喜人奇妙夜3》独播",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/99/5f/f2/995ff246-d5a4-25a1-6187-c6487b866dec/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "航旅纵横": {
+  "track": "航旅纵横-民航官方直销平台",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b3/ba/4a/b3ba4ab4-a90f-cb99-266f-1801ac7d8c8a/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+ },
+ "花瓣": {
+  "track": "花瓣 - 设计师的灵感创意社区",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/9f/bf/5d9fbf82-03b1-f426-ba93-feb350455a4a/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "萤火": {
+  "track": "萤火突击",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/2b/f9/be2bf921-2d2b-818a-a043-baa8bf01e573/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+ },
+ "蝉妈妈": {
+  "track": "蝉妈妈-直播短视频电商AI数据分析",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bd/f7/4e/bdf74e9c-beea-622e-c9e9-aa5276a36a35/AppIcon-0-0-1x_U007emarketing-0-9-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "融资智能": null,
+ "西瓜视频": null,
+ "语雀": {
+  "track": "语雀 - 文档笔记和知识库工具",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/25/0a/e6/250ae6de-f85b-8a5c-2090-3fea908871f5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+ },
+ "豆包": {
+  "track": "豆包 - 生活工作 AI 助手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1d/e1/37/1de13704-7b18-1c4c-0f11-c17d1549f256/AppIcon-0-0-1x_U007epad-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "豆瓣": null,
+ "通义": {
+  "track": "通义听悟 AI录音转文字实时翻译 实时录音转文字总结助手",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a0/6e/06/a06e06ad-0f0c-5f29-3cf6-e66c1a5255e2/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.jpeg/512x512bb.jpg"
+ },
+ "钉钉": {
+  "track": "钉钉",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/01/da/1901da50-e91c-666e-ffc7-142a382ff2f8/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "铁路12306": {
+  "track": "铁路12306",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/05/62/ad056221-9f87-c034-ce27-00c21a921bf3/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "阿里巴巴普惠体": null,
+ "随申办": {
+  "track": "随申办市民云",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/8d/16/a68d16ca-fc09-4fd9-44d3-093e3cf36ccb/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg"
+ },
+ "飞书": {
+  "track": "飞书 - 字节跳动旗下 AI 工作平台",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e4/fd/d2/e4fdd2e8-cf27-1eee-cdc1-33a09ce6fe4d/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg"
+ },
+ "飞瓜数据": {
+  "track": "飞瓜数据-短视频直播电商数据",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e0/b0/35/e0b03596-97c0-8c1b-c567-f65d66cdda46/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg"
+ },
+ "高德地图": {
+  "track": "高德地图-高德打车,导航公交地铁出行",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/ff/13/6bff139a-46ce-b6ef-4fd2-fce0adb49e58/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"
+ }
+}
